@@ -30,8 +30,8 @@ Minden sor egy mért vagy GitHubról olvasott head; a CI-oszlop csak az adott he
 | cic-primitive-forms | #176 `feature/wp4b-numeric-profile` | `6500f77` (aláírt merge a #175-tel) | **nincs**; lokálisan Go zöld, Rust 272/0 |
 | cic-primitive-forms | #178 `feature/adr0007-path-of-phase` | `2647bc4` | docgate, corpus, proof-plan zöld; p1/p1-proof futott a mérés idején |
 | cic-primitive-forms | #179 `docs/finding-noncharacter-parse-parity` | lásd PR | csak doksi |
-| cic-primitive-forms | #180 `feature/wp4cd-materialize-keyed` | `573553c` | **nincs**; lokálisan Go zöld, Rust 275/0, docgate zöld |
-| cic-factory | #100 / #101 | `96fb7f6` / `2b856cd` | gate zöld |
+| cic-primitive-forms | #180 `feature/wp4cd-materialize-keyed` | `94be0b5` | futásban a rögzítés idején; a pontos fej CI-eredménye a PR-ban és a lenti jegyzetben |
+| cic-factory | #100 / #101 / #102 | `8ad9a0d`+ / MERGELVE `2e601dd` (fej `4ffedb8`) / A2-B2 `config_dir` javítás | #101 gate zöld; #102 nyitva |
 | cic-primitives (bemenet) | pin | `73ae4692f0680a31` | – |
 | cic-schema-registry (bemenet) | pin | `6db77d4dca4ce3af` | – |
 
@@ -48,9 +48,9 @@ Lásd `docs/wp4/wp4-owner-decisions.md` (#1 `authored_absent`: `wp4-authored-abs
 | Engine egységes acceptance-head | kész, CI-mért; az equivalent-ellenőrzés dokumentálva (egy mutáns elérhetetlen védőfeltétel, nem szigorúan ekvivalens) |
 | Forms #175 CI-hibák | javítva, CI zöld |
 | ADR 0007 (#178) | PR nyitva |
-| WP-4 C, D | implementálva (#180), CI-ra vár; L2 (Forms→Engine Protocol 2) még nincs |
+| WP-4 C, D | 1b objektum-alak, háromszintű teljesség, kulcsolt receipt (Go+Rust, bájtazonos) a #180-ban; L2 acceptance: `l2-engine` kapu a #180-ban |
 | WP-4 E (capability admission) | HOLD (WP-1) |
-| A2, B2 | jobspec a #101-ben, indítás a #101 merge után, külön szóra |
+| A2, B2 | #101 mergelve; első `run-job.sh` indítás tiszta klónban megállt (`agent.config_dir` `~` nem bővül); javítás: cic-factory #102, A2/B2 a merge után |
 | Relay Engine-pin (#241) | PR nyitva, CI-ra vár |
 
 ## 5. HOLD (kifejezett engedélyig)

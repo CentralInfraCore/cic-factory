@@ -165,10 +165,16 @@ javaslatokat **nem** írják felül, hanem lezárják. Az eredeti szöveg a tör
 
 | # | Döntés |
 |---|---|
-| 2b | A kimeneti útvonal az ADR 0006 szerinti kanonikus útvonal; az `expected_keys` elemei is útvonalak. |
+| 2b | **Pontosítva 2026-12-02-án (1b):** az ADR 0006 az identitás-, megfigyelés-, ítélet- és evidence-útvonalak normatív nyelvtana, **nem** a materializált objektum kötelező tárolási kulcsa. Az objektum felső szintű mezőneveket és strukturált lista-értékeket használ; az elem-szintű provenance a receiptben marad. (Az eredeti „az `expected_keys` elemei is útvonalak” megfogalmazást ez felváltja: az `expected_keys` felső szintű nevek, az elem-/mezőszintű teljességet az `ExpectedPaths` adja.) |
 | 4 | A numerikus profil külön, PoC-validált típuson él, amelyet kizárólag a `ParsePoC` állít elő. A `Parse` szerződése változatlan. |
 | 7 | Második, explicit PoC Engine-pin (a `.pin` fájlok mintája); a történeti production-pin érintetlen, a migráció HOLD. |
 | 1 | **Lezárt.** Dokumentumszintű `authored_absent` jelölő, nem a ManagedEntity mezője; a részletek és az ellenpróbák: `wp4-authored-absent-decision.md`. |
 | ADR 0007 | Külön PR a `codes.yaml`, az ADR 0007 táblázat, a negatív corpus-eset és a runner/gate követelményeivel. |
+
+| 1b | **Objektum-alak: lista-értékű.** A lista egy mező, értéke a rekordok sorozata az elem-identity útvonal bájtsorrendjében. Az Engine-ítélet mért: CONFORMANT (a levél-kulcsos alak DRIFT/NOT_COMPARABLE volt). |
+| receipt | A receipt bővítése GO, a történeti szerződés megőrzésével: motor-formájú receipt + elem-evidence, objektumhoz és receipthez kötve; másik objektum receiptje elutasítandó. Részletek és határ: `wp4-engine-receipt-boundary-finding.md`. |
+| ExpectedKeys | A függetlenség az új alakban is kötelező; ellenpróba mező-, elem-, elemmező-, receipt- és kötési szinten. |
+| üres lista | Az explicit üres lista reprezentációja GO (mező üres sorozattal). Az Engine azonos értékelése külön finding (`wp4-empty-vs-omitted-list-finding.md`), az Engine szerződését nem módosítjuk automatikusan. |
+| L2 | A Forms→Engine L2 acceptance külön, SHA-pinelt cross-repo CI-kaput kap (`l2-engine`), ahol a `CIC_ENGINE_BIN` hiánya FAIL. |
 
 Nyitott marad: #5 (capability forrása, WP-1-től függ), #6 (registry-oldali lépés).
