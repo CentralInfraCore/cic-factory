@@ -1,0 +1,1315 @@
+{
+ "note": "SCRATCH, non-normative: strict JSON (language-neutral); placeholder canonical form; signatures out of scope",
+ "vectors": [
+  {
+   "id": "V01",
+   "description": "not-applicable content is refused",
+   "records": [
+    {
+     "kind": "ReleaseStatus",
+     "subject": {
+      "content": {
+       "schema": "network-space",
+       "content_version": "v0.1.0",
+       "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "artifact": {
+       "file": "network-space.v0.1.0-src2026.yaml",
+       "artifact_digest": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+       "build_hash": "x"
+      }
+     },
+     "status": "not-applicable",
+     "effective_from": "2026-12-02T12:00:00Z",
+     "sequence": 1,
+     "supersedes": null,
+     "issuer": {
+      "capability": "release-status:issue"
+     },
+     "reason": {
+      "class": "security-finding",
+      "id": "REG-2026-001",
+      "summary": "state_surface.modify wider than intended"
+     },
+     "replacement": {
+      "content_version": "v0.1.1",
+      "content_digest": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "artifact_digest": "sha256:e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+     }
+    }
+   ],
+   "head": {
+    "kind": "ReleaseStatusHead",
+    "registry": "cic-schema-registry",
+    "sequence": 9,
+    "prev_head": null,
+    "root_digest": "sha256:e5521397223881b5a1dd2d7f5922ff417cc0ece99d130e4c4fa16199d3c543b8",
+    "record_count": 1,
+    "issued_at": "2026-12-05T06:00:00Z",
+    "valid_until": "2026-12-07T12:00:00Z"
+   },
+   "state": {
+    "high_water_sequence": 0,
+    "high_water_root": null
+   },
+   "policy": {
+    "max_age_hours": 168.0,
+    "minimum_head_sequence": 5
+   },
+   "now": "2026-12-05T12:00:00Z",
+   "probe": {
+    "schema": "network-space",
+    "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+   },
+   "expect_head": "OK",
+   "expect_admit": "REFUSE:not-applicable"
+  },
+  {
+   "id": "V02",
+   "description": "the SAME content re-signed under another artifact digest (-src2027) is still refused (content-scoped)",
+   "records": [
+    {
+     "kind": "ReleaseStatus",
+     "subject": {
+      "content": {
+       "schema": "network-space",
+       "content_version": "v0.1.0",
+       "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "artifact": {
+       "file": "network-space.v0.1.0-src2026.yaml",
+       "artifact_digest": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+       "build_hash": "x"
+      }
+     },
+     "status": "not-applicable",
+     "effective_from": "2026-12-02T12:00:00Z",
+     "sequence": 1,
+     "supersedes": null,
+     "issuer": {
+      "capability": "release-status:issue"
+     },
+     "reason": {
+      "class": "security-finding",
+      "id": "REG-2026-001",
+      "summary": "state_surface.modify wider than intended"
+     },
+     "replacement": {
+      "content_version": "v0.1.1",
+      "content_digest": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "artifact_digest": "sha256:e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+     }
+    }
+   ],
+   "head": {
+    "kind": "ReleaseStatusHead",
+    "registry": "cic-schema-registry",
+    "sequence": 9,
+    "prev_head": null,
+    "root_digest": "sha256:e5521397223881b5a1dd2d7f5922ff417cc0ece99d130e4c4fa16199d3c543b8",
+    "record_count": 1,
+    "issued_at": "2026-12-05T06:00:00Z",
+    "valid_until": "2026-12-07T12:00:00Z"
+   },
+   "state": {
+    "high_water_sequence": 0,
+    "high_water_root": null
+   },
+   "policy": {
+    "max_age_hours": 168.0,
+    "minimum_head_sequence": 5
+   },
+   "now": "2026-12-05T12:00:00Z",
+   "probe": {
+    "schema": "network-space",
+    "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+   },
+   "expect_head": "OK",
+   "expect_admit": "REFUSE:not-applicable"
+  },
+  {
+   "id": "V03",
+   "description": "the fixed content (different content digest) is admitted",
+   "records": [
+    {
+     "kind": "ReleaseStatus",
+     "subject": {
+      "content": {
+       "schema": "network-space",
+       "content_version": "v0.1.0",
+       "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "artifact": {
+       "file": "network-space.v0.1.0-src2026.yaml",
+       "artifact_digest": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+       "build_hash": "x"
+      }
+     },
+     "status": "not-applicable",
+     "effective_from": "2026-12-02T12:00:00Z",
+     "sequence": 1,
+     "supersedes": null,
+     "issuer": {
+      "capability": "release-status:issue"
+     },
+     "reason": {
+      "class": "security-finding",
+      "id": "REG-2026-001",
+      "summary": "state_surface.modify wider than intended"
+     },
+     "replacement": {
+      "content_version": "v0.1.1",
+      "content_digest": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "artifact_digest": "sha256:e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+     }
+    }
+   ],
+   "head": {
+    "kind": "ReleaseStatusHead",
+    "registry": "cic-schema-registry",
+    "sequence": 9,
+    "prev_head": null,
+    "root_digest": "sha256:e5521397223881b5a1dd2d7f5922ff417cc0ece99d130e4c4fa16199d3c543b8",
+    "record_count": 1,
+    "issued_at": "2026-12-05T06:00:00Z",
+    "valid_until": "2026-12-07T12:00:00Z"
+   },
+   "state": {
+    "high_water_sequence": 0,
+    "high_water_root": null
+   },
+   "policy": {
+    "max_age_hours": 168.0,
+    "minimum_head_sequence": 5
+   },
+   "now": "2026-12-05T12:00:00Z",
+   "probe": {
+    "schema": "network-space",
+    "content_digest": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+   },
+   "expect_head": "OK",
+   "expect_admit": "ADMIT"
+  },
+  {
+   "id": "V04",
+   "description": "absence of a record under a valid complete head is 'no restriction'",
+   "records": [],
+   "head": {
+    "kind": "ReleaseStatusHead",
+    "registry": "cic-schema-registry",
+    "sequence": 9,
+    "prev_head": null,
+    "root_digest": "sha256:1b8b4c0b6f6ad1d32565952720bc004eeb1f188f62045e4d5525ae2af8c78432",
+    "record_count": 0,
+    "issued_at": "2026-12-05T06:00:00Z",
+    "valid_until": "2026-12-07T12:00:00Z"
+   },
+   "state": {
+    "high_water_sequence": 0,
+    "high_water_root": null
+   },
+   "policy": {
+    "max_age_hours": 168.0,
+    "minimum_head_sequence": 5
+   },
+   "now": "2026-12-05T12:00:00Z",
+   "probe": {
+    "schema": "network-space",
+    "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+   },
+   "expect_head": "OK",
+   "expect_admit": "ADMIT"
+  },
+  {
+   "id": "V05",
+   "description": "head older than max_age is stale",
+   "records": [
+    {
+     "kind": "ReleaseStatus",
+     "subject": {
+      "content": {
+       "schema": "network-space",
+       "content_version": "v0.1.0",
+       "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "artifact": {
+       "file": "network-space.v0.1.0-src2026.yaml",
+       "artifact_digest": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+       "build_hash": "x"
+      }
+     },
+     "status": "not-applicable",
+     "effective_from": "2026-12-02T12:00:00Z",
+     "sequence": 1,
+     "supersedes": null,
+     "issuer": {
+      "capability": "release-status:issue"
+     },
+     "reason": {
+      "class": "security-finding",
+      "id": "REG-2026-001",
+      "summary": "state_surface.modify wider than intended"
+     },
+     "replacement": {
+      "content_version": "v0.1.1",
+      "content_digest": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "artifact_digest": "sha256:e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+     }
+    }
+   ],
+   "head": {
+    "kind": "ReleaseStatusHead",
+    "registry": "cic-schema-registry",
+    "sequence": 9,
+    "prev_head": null,
+    "root_digest": "sha256:e5521397223881b5a1dd2d7f5922ff417cc0ece99d130e4c4fa16199d3c543b8",
+    "record_count": 1,
+    "issued_at": "2026-11-26T12:00:00Z",
+    "valid_until": "2026-12-06T12:00:00Z"
+   },
+   "state": {
+    "high_water_sequence": 0,
+    "high_water_root": null
+   },
+   "policy": {
+    "max_age_hours": 168.0,
+    "minimum_head_sequence": 5
+   },
+   "now": "2026-12-05T12:00:00Z",
+   "probe": {
+    "schema": "network-space",
+    "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+   },
+   "expect_head": "STALE_AGE",
+   "expect_admit": "FAIL_CLOSED:STALE_AGE"
+  },
+  {
+   "id": "V06",
+   "description": "expired head is stale",
+   "records": [
+    {
+     "kind": "ReleaseStatus",
+     "subject": {
+      "content": {
+       "schema": "network-space",
+       "content_version": "v0.1.0",
+       "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "artifact": {
+       "file": "network-space.v0.1.0-src2026.yaml",
+       "artifact_digest": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+       "build_hash": "x"
+      }
+     },
+     "status": "not-applicable",
+     "effective_from": "2026-12-02T12:00:00Z",
+     "sequence": 1,
+     "supersedes": null,
+     "issuer": {
+      "capability": "release-status:issue"
+     },
+     "reason": {
+      "class": "security-finding",
+      "id": "REG-2026-001",
+      "summary": "state_surface.modify wider than intended"
+     },
+     "replacement": {
+      "content_version": "v0.1.1",
+      "content_digest": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "artifact_digest": "sha256:e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+     }
+    }
+   ],
+   "head": {
+    "kind": "ReleaseStatusHead",
+    "registry": "cic-schema-registry",
+    "sequence": 9,
+    "prev_head": null,
+    "root_digest": "sha256:e5521397223881b5a1dd2d7f5922ff417cc0ece99d130e4c4fa16199d3c543b8",
+    "record_count": 1,
+    "issued_at": "2026-12-03T12:00:00Z",
+    "valid_until": "2026-12-05T11:00:00Z"
+   },
+   "state": {
+    "high_water_sequence": 0,
+    "high_water_root": null
+   },
+   "policy": {
+    "max_age_hours": 168.0,
+    "minimum_head_sequence": 5
+   },
+   "now": "2026-12-05T12:00:00Z",
+   "probe": {
+    "schema": "network-space",
+    "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+   },
+   "expect_head": "STALE_EXPIRED",
+   "expect_admit": "FAIL_CLOSED:STALE_EXPIRED"
+  },
+  {
+   "id": "V07",
+   "description": "REPLAY: an older but still-valid head after a newer one was accepted",
+   "records": [
+    {
+     "kind": "ReleaseStatus",
+     "subject": {
+      "content": {
+       "schema": "network-space",
+       "content_version": "v0.1.0",
+       "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "artifact": {
+       "file": "network-space.v0.1.0-src2026.yaml",
+       "artifact_digest": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+       "build_hash": "x"
+      }
+     },
+     "status": "not-applicable",
+     "effective_from": "2026-12-02T12:00:00Z",
+     "sequence": 1,
+     "supersedes": null,
+     "issuer": {
+      "capability": "release-status:issue"
+     },
+     "reason": {
+      "class": "security-finding",
+      "id": "REG-2026-001",
+      "summary": "state_surface.modify wider than intended"
+     },
+     "replacement": {
+      "content_version": "v0.1.1",
+      "content_digest": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "artifact_digest": "sha256:e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+     }
+    }
+   ],
+   "head": {
+    "kind": "ReleaseStatusHead",
+    "registry": "cic-schema-registry",
+    "sequence": 5,
+    "prev_head": null,
+    "root_digest": "sha256:e5521397223881b5a1dd2d7f5922ff417cc0ece99d130e4c4fa16199d3c543b8",
+    "record_count": 1,
+    "issued_at": "2026-12-05T06:00:00Z",
+    "valid_until": "2026-12-07T12:00:00Z"
+   },
+   "state": {
+    "high_water_sequence": 7,
+    "high_water_root": "sha256:e5521397223881b5a1dd2d7f5922ff417cc0ece99d130e4c4fa16199d3c543b8"
+   },
+   "policy": {
+    "max_age_hours": 168.0,
+    "minimum_head_sequence": 5
+   },
+   "now": "2026-12-05T12:00:00Z",
+   "probe": {
+    "schema": "network-space",
+    "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+   },
+   "expect_head": "REPLAY",
+   "expect_admit": "FAIL_CLOSED:REPLAY"
+  },
+  {
+   "id": "V08",
+   "description": "FORK: same head sequence with a different root",
+   "records": [
+    {
+     "kind": "ReleaseStatus",
+     "subject": {
+      "content": {
+       "schema": "network-space",
+       "content_version": "v0.1.0",
+       "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "artifact": {
+       "file": "network-space.v0.1.0-src2026.yaml",
+       "artifact_digest": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+       "build_hash": "x"
+      }
+     },
+     "status": "not-applicable",
+     "effective_from": "2026-12-02T12:00:00Z",
+     "sequence": 1,
+     "supersedes": null,
+     "issuer": {
+      "capability": "release-status:issue"
+     },
+     "reason": {
+      "class": "security-finding",
+      "id": "REG-2026-001",
+      "summary": "state_surface.modify wider than intended"
+     },
+     "replacement": {
+      "content_version": "v0.1.1",
+      "content_digest": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "artifact_digest": "sha256:e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+     }
+    }
+   ],
+   "head": {
+    "kind": "ReleaseStatusHead",
+    "registry": "cic-schema-registry",
+    "sequence": 7,
+    "prev_head": null,
+    "root_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "record_count": 1,
+    "issued_at": "2026-12-05T06:00:00Z",
+    "valid_until": "2026-12-07T12:00:00Z"
+   },
+   "state": {
+    "high_water_sequence": 7,
+    "high_water_root": "sha256:e5521397223881b5a1dd2d7f5922ff417cc0ece99d130e4c4fa16199d3c543b8"
+   },
+   "policy": {
+    "max_age_hours": 168.0,
+    "minimum_head_sequence": 5
+   },
+   "now": "2026-12-05T12:00:00Z",
+   "probe": {
+    "schema": "network-space",
+    "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+   },
+   "expect_head": "FORK",
+   "expect_admit": "FAIL_CLOSED:FORK"
+  },
+  {
+   "id": "V09",
+   "description": "first admission: head below the trust bundle's minimum sequence",
+   "records": [
+    {
+     "kind": "ReleaseStatus",
+     "subject": {
+      "content": {
+       "schema": "network-space",
+       "content_version": "v0.1.0",
+       "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "artifact": {
+       "file": "network-space.v0.1.0-src2026.yaml",
+       "artifact_digest": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+       "build_hash": "x"
+      }
+     },
+     "status": "not-applicable",
+     "effective_from": "2026-12-02T12:00:00Z",
+     "sequence": 1,
+     "supersedes": null,
+     "issuer": {
+      "capability": "release-status:issue"
+     },
+     "reason": {
+      "class": "security-finding",
+      "id": "REG-2026-001",
+      "summary": "state_surface.modify wider than intended"
+     },
+     "replacement": {
+      "content_version": "v0.1.1",
+      "content_digest": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "artifact_digest": "sha256:e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+     }
+    }
+   ],
+   "head": {
+    "kind": "ReleaseStatusHead",
+    "registry": "cic-schema-registry",
+    "sequence": 3,
+    "prev_head": null,
+    "root_digest": "sha256:e5521397223881b5a1dd2d7f5922ff417cc0ece99d130e4c4fa16199d3c543b8",
+    "record_count": 1,
+    "issued_at": "2026-12-05T06:00:00Z",
+    "valid_until": "2026-12-07T12:00:00Z"
+   },
+   "state": {
+    "high_water_sequence": 0,
+    "high_water_root": null
+   },
+   "policy": {
+    "max_age_hours": 168.0,
+    "minimum_head_sequence": 5
+   },
+   "now": "2026-12-05T12:00:00Z",
+   "probe": {
+    "schema": "network-space",
+    "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+   },
+   "expect_head": "UNVERIFIED_FRESHNESS",
+   "expect_admit": "FAIL_CLOSED:UNVERIFIED_FRESHNESS"
+  },
+  {
+   "id": "V10",
+   "description": "first admission without any head",
+   "records": [
+    {
+     "kind": "ReleaseStatus",
+     "subject": {
+      "content": {
+       "schema": "network-space",
+       "content_version": "v0.1.0",
+       "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "artifact": {
+       "file": "network-space.v0.1.0-src2026.yaml",
+       "artifact_digest": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+       "build_hash": "x"
+      }
+     },
+     "status": "not-applicable",
+     "effective_from": "2026-12-02T12:00:00Z",
+     "sequence": 1,
+     "supersedes": null,
+     "issuer": {
+      "capability": "release-status:issue"
+     },
+     "reason": {
+      "class": "security-finding",
+      "id": "REG-2026-001",
+      "summary": "state_surface.modify wider than intended"
+     },
+     "replacement": {
+      "content_version": "v0.1.1",
+      "content_digest": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "artifact_digest": "sha256:e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+     }
+    }
+   ],
+   "head": null,
+   "state": {
+    "high_water_sequence": 0,
+    "high_water_root": null
+   },
+   "policy": {
+    "max_age_hours": 168.0,
+    "minimum_head_sequence": 5
+   },
+   "now": "2026-12-05T12:00:00Z",
+   "probe": {
+    "schema": "network-space",
+    "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+   },
+   "expect_head": "UNVERIFIED_FRESHNESS",
+   "expect_admit": "FAIL_CLOSED:UNVERIFIED_FRESHNESS"
+  },
+  {
+   "id": "V11",
+   "description": "chain break: supersedes does not match the previous record",
+   "records": [
+    {
+     "kind": "ReleaseStatus",
+     "subject": {
+      "content": {
+       "schema": "network-space",
+       "content_version": "v0.1.0",
+       "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "artifact": {
+       "file": "network-space.v0.1.0-src2026.yaml",
+       "artifact_digest": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+       "build_hash": "x"
+      }
+     },
+     "status": "not-applicable",
+     "effective_from": "2026-12-02T12:00:00Z",
+     "sequence": 1,
+     "supersedes": null,
+     "issuer": {
+      "capability": "release-status:issue"
+     },
+     "reason": {
+      "class": "security-finding",
+      "id": "REG-2026-001",
+      "summary": "state_surface.modify wider than intended"
+     },
+     "replacement": {
+      "content_version": "v0.1.1",
+      "content_digest": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "artifact_digest": "sha256:e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+     }
+    },
+    {
+     "kind": "ReleaseStatus",
+     "subject": {
+      "content": {
+       "schema": "network-space",
+       "content_version": "v0.1.0",
+       "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "artifact": {
+       "file": "network-space.v0.1.0-src2026.yaml",
+       "artifact_digest": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+       "build_hash": "x"
+      }
+     },
+     "status": "applicable",
+     "effective_from": "2026-12-02T12:00:00Z",
+     "sequence": 2,
+     "supersedes": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
+     "issuer": {
+      "capability": "release-status:issue"
+     }
+    }
+   ],
+   "head": {
+    "kind": "ReleaseStatusHead",
+    "registry": "cic-schema-registry",
+    "sequence": 9,
+    "prev_head": null,
+    "root_digest": "sha256:cc1e56e6254f671f1496b296358661e81c2255c3c599b353ed3697717479063e",
+    "record_count": 2,
+    "issued_at": "2026-12-05T06:00:00Z",
+    "valid_until": "2026-12-07T12:00:00Z"
+   },
+   "state": {
+    "high_water_sequence": 0,
+    "high_water_root": null
+   },
+   "policy": {
+    "max_age_hours": 168.0,
+    "minimum_head_sequence": 5
+   },
+   "now": "2026-12-05T12:00:00Z",
+   "probe": {
+    "schema": "network-space",
+    "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+   },
+   "expect_head": "BAD_CHAIN",
+   "expect_admit": "FAIL_CLOSED:BAD_CHAIN"
+  },
+  {
+   "id": "V12",
+   "description": "sequence gap 1 -> 3",
+   "records": [
+    {
+     "kind": "ReleaseStatus",
+     "subject": {
+      "content": {
+       "schema": "network-space",
+       "content_version": "v0.1.0",
+       "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "artifact": {
+       "file": "network-space.v0.1.0-src2026.yaml",
+       "artifact_digest": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+       "build_hash": "x"
+      }
+     },
+     "status": "not-applicable",
+     "effective_from": "2026-12-02T12:00:00Z",
+     "sequence": 1,
+     "supersedes": null,
+     "issuer": {
+      "capability": "release-status:issue"
+     },
+     "reason": {
+      "class": "security-finding",
+      "id": "REG-2026-001",
+      "summary": "state_surface.modify wider than intended"
+     },
+     "replacement": {
+      "content_version": "v0.1.1",
+      "content_digest": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "artifact_digest": "sha256:e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+     }
+    },
+    {
+     "kind": "ReleaseStatus",
+     "subject": {
+      "content": {
+       "schema": "network-space",
+       "content_version": "v0.1.0",
+       "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "artifact": {
+       "file": "network-space.v0.1.0-src2026.yaml",
+       "artifact_digest": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+       "build_hash": "x"
+      }
+     },
+     "status": "applicable",
+     "effective_from": "2026-12-02T12:00:00Z",
+     "sequence": 3,
+     "supersedes": "sha256:2fc808e6006f89320088c87478619a6413b1bdb3bdfb9cba3703b8e3a6323868",
+     "issuer": {
+      "capability": "release-status:issue"
+     }
+    }
+   ],
+   "head": {
+    "kind": "ReleaseStatusHead",
+    "registry": "cic-schema-registry",
+    "sequence": 9,
+    "prev_head": null,
+    "root_digest": "sha256:e6d6a0979e3196d70ca1051d7182e86ae541a3c94b77dfcb829ded00d1dd02e6",
+    "record_count": 2,
+    "issued_at": "2026-12-05T06:00:00Z",
+    "valid_until": "2026-12-07T12:00:00Z"
+   },
+   "state": {
+    "high_water_sequence": 0,
+    "high_water_root": null
+   },
+   "policy": {
+    "max_age_hours": 168.0,
+    "minimum_head_sequence": 5
+   },
+   "now": "2026-12-05T12:00:00Z",
+   "probe": {
+    "schema": "network-space",
+    "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+   },
+   "expect_head": "BAD_CHAIN",
+   "expect_admit": "FAIL_CLOSED:BAD_CHAIN"
+  },
+  {
+   "id": "V13",
+   "description": "record issued without the release-status:issue capability",
+   "records": [
+    {
+     "kind": "ReleaseStatus",
+     "subject": {
+      "content": {
+       "schema": "network-space",
+       "content_version": "v0.1.0",
+       "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "artifact": {
+       "file": "network-space.v0.1.0-src2026.yaml",
+       "artifact_digest": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+       "build_hash": "x"
+      }
+     },
+     "status": "not-applicable",
+     "effective_from": "2026-12-02T12:00:00Z",
+     "sequence": 1,
+     "supersedes": null,
+     "issuer": {
+      "capability": "schema:release"
+     },
+     "reason": {
+      "class": "security-finding",
+      "id": "REG-2026-001",
+      "summary": "state_surface.modify wider than intended"
+     },
+     "replacement": {
+      "content_version": "v0.1.1",
+      "content_digest": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "artifact_digest": "sha256:e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+     }
+    }
+   ],
+   "head": {
+    "kind": "ReleaseStatusHead",
+    "registry": "cic-schema-registry",
+    "sequence": 9,
+    "prev_head": null,
+    "root_digest": "sha256:ec645d47cfa052f24c872236706f64fddf2bdee9ae375c4aee9dbf471757b495",
+    "record_count": 1,
+    "issued_at": "2026-12-05T06:00:00Z",
+    "valid_until": "2026-12-07T12:00:00Z"
+   },
+   "state": {
+    "high_water_sequence": 0,
+    "high_water_root": null
+   },
+   "policy": {
+    "max_age_hours": 168.0,
+    "minimum_head_sequence": 5
+   },
+   "now": "2026-12-05T12:00:00Z",
+   "probe": {
+    "schema": "network-space",
+    "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+   },
+   "expect_head": "INVALID_ISSUER",
+   "expect_admit": "FAIL_CLOSED:INVALID_ISSUER"
+  },
+  {
+   "id": "V14",
+   "description": "withheld record: the head's root covers a record the presenter omitted",
+   "records": [],
+   "head": {
+    "kind": "ReleaseStatusHead",
+    "registry": "cic-schema-registry",
+    "sequence": 9,
+    "prev_head": null,
+    "root_digest": "sha256:e5521397223881b5a1dd2d7f5922ff417cc0ece99d130e4c4fa16199d3c543b8",
+    "record_count": 1,
+    "issued_at": "2026-12-05T06:00:00Z",
+    "valid_until": "2026-12-07T12:00:00Z"
+   },
+   "state": {
+    "high_water_sequence": 0,
+    "high_water_root": null
+   },
+   "policy": {
+    "max_age_hours": 168.0,
+    "minimum_head_sequence": 5
+   },
+   "now": "2026-12-05T12:00:00Z",
+   "probe": {
+    "schema": "network-space",
+    "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+   },
+   "expect_head": "ROOT_MISMATCH",
+   "expect_admit": "FAIL_CLOSED:ROOT_MISMATCH"
+  },
+  {
+   "id": "V15",
+   "description": "a not-applicable record without a reason is invalid",
+   "records": [
+    {
+     "kind": "ReleaseStatus",
+     "subject": {
+      "content": {
+       "schema": "network-space",
+       "content_version": "v0.1.0",
+       "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "artifact": {
+       "file": "network-space.v0.1.0-src2026.yaml",
+       "artifact_digest": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+       "build_hash": "x"
+      }
+     },
+     "status": "not-applicable",
+     "effective_from": "2026-12-02T12:00:00Z",
+     "sequence": 1,
+     "supersedes": null,
+     "issuer": {
+      "capability": "release-status:issue"
+     },
+     "reason": null,
+     "replacement": {
+      "content_version": "v0.1.1",
+      "content_digest": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "artifact_digest": "sha256:e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+     }
+    }
+   ],
+   "head": {
+    "kind": "ReleaseStatusHead",
+    "registry": "cic-schema-registry",
+    "sequence": 9,
+    "prev_head": null,
+    "root_digest": "sha256:84b1aac47b48627115bf5c5693ac002e3bc2246294dce4fbffb749ac77554dd2",
+    "record_count": 1,
+    "issued_at": "2026-12-05T06:00:00Z",
+    "valid_until": "2026-12-07T12:00:00Z"
+   },
+   "state": {
+    "high_water_sequence": 0,
+    "high_water_root": null
+   },
+   "policy": {
+    "max_age_hours": 168.0,
+    "minimum_head_sequence": 5
+   },
+   "now": "2026-12-05T12:00:00Z",
+   "probe": {
+    "schema": "network-space",
+    "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+   },
+   "expect_head": "INVALID_RECORD",
+   "expect_admit": "FAIL_CLOSED:INVALID_RECORD"
+  },
+  {
+   "id": "V16",
+   "description": "malformed artifact digest is invalid",
+   "records": [
+    {
+     "kind": "ReleaseStatus",
+     "subject": {
+      "content": {
+       "schema": "network-space",
+       "content_version": "v0.1.0",
+       "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "artifact": {
+       "file": "network-space.v0.1.0-src2026.yaml",
+       "artifact_digest": "sha256:xyz",
+       "build_hash": "x"
+      }
+     },
+     "status": "not-applicable",
+     "effective_from": "2026-12-02T12:00:00Z",
+     "sequence": 1,
+     "supersedes": null,
+     "issuer": {
+      "capability": "release-status:issue"
+     },
+     "reason": {
+      "class": "security-finding",
+      "id": "REG-2026-001",
+      "summary": "state_surface.modify wider than intended"
+     },
+     "replacement": {
+      "content_version": "v0.1.1",
+      "content_digest": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "artifact_digest": "sha256:e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+     }
+    }
+   ],
+   "head": {
+    "kind": "ReleaseStatusHead",
+    "registry": "cic-schema-registry",
+    "sequence": 9,
+    "prev_head": null,
+    "root_digest": "sha256:0f5ddeb668798ed4445218416c4d7d10fab0f37018f3e6d9fe40b354f944c5a0",
+    "record_count": 1,
+    "issued_at": "2026-12-05T06:00:00Z",
+    "valid_until": "2026-12-07T12:00:00Z"
+   },
+   "state": {
+    "high_water_sequence": 0,
+    "high_water_root": null
+   },
+   "policy": {
+    "max_age_hours": 168.0,
+    "minimum_head_sequence": 5
+   },
+   "now": "2026-12-05T12:00:00Z",
+   "probe": {
+    "schema": "network-space",
+    "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+   },
+   "expect_head": "INVALID_RECORD",
+   "expect_admit": "FAIL_CLOSED:INVALID_RECORD"
+  },
+  {
+   "id": "V17",
+   "description": "head issued in the future beyond the clock skew",
+   "records": [
+    {
+     "kind": "ReleaseStatus",
+     "subject": {
+      "content": {
+       "schema": "network-space",
+       "content_version": "v0.1.0",
+       "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "artifact": {
+       "file": "network-space.v0.1.0-src2026.yaml",
+       "artifact_digest": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+       "build_hash": "x"
+      }
+     },
+     "status": "not-applicable",
+     "effective_from": "2026-12-02T12:00:00Z",
+     "sequence": 1,
+     "supersedes": null,
+     "issuer": {
+      "capability": "release-status:issue"
+     },
+     "reason": {
+      "class": "security-finding",
+      "id": "REG-2026-001",
+      "summary": "state_surface.modify wider than intended"
+     },
+     "replacement": {
+      "content_version": "v0.1.1",
+      "content_digest": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "artifact_digest": "sha256:e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+     }
+    }
+   ],
+   "head": {
+    "kind": "ReleaseStatusHead",
+    "registry": "cic-schema-registry",
+    "sequence": 9,
+    "prev_head": null,
+    "root_digest": "sha256:e5521397223881b5a1dd2d7f5922ff417cc0ece99d130e4c4fa16199d3c543b8",
+    "record_count": 1,
+    "issued_at": "2026-12-05T14:00:00Z",
+    "valid_until": "2026-12-08T12:00:00Z"
+   },
+   "state": {
+    "high_water_sequence": 0,
+    "high_water_root": null
+   },
+   "policy": {
+    "max_age_hours": 168.0,
+    "minimum_head_sequence": 5
+   },
+   "now": "2026-12-05T12:00:00Z",
+   "probe": {
+    "schema": "network-space",
+    "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+   },
+   "expect_head": "NOT_YET_VALID",
+   "expect_admit": "FAIL_CLOSED:NOT_YET_VALID"
+  },
+  {
+   "id": "V18",
+   "description": "a head at the high-water sequence with the same root is accepted",
+   "records": [
+    {
+     "kind": "ReleaseStatus",
+     "subject": {
+      "content": {
+       "schema": "network-space",
+       "content_version": "v0.1.0",
+       "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "artifact": {
+       "file": "network-space.v0.1.0-src2026.yaml",
+       "artifact_digest": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+       "build_hash": "x"
+      }
+     },
+     "status": "not-applicable",
+     "effective_from": "2026-12-02T12:00:00Z",
+     "sequence": 1,
+     "supersedes": null,
+     "issuer": {
+      "capability": "release-status:issue"
+     },
+     "reason": {
+      "class": "security-finding",
+      "id": "REG-2026-001",
+      "summary": "state_surface.modify wider than intended"
+     },
+     "replacement": {
+      "content_version": "v0.1.1",
+      "content_digest": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "artifact_digest": "sha256:e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+     }
+    }
+   ],
+   "head": {
+    "kind": "ReleaseStatusHead",
+    "registry": "cic-schema-registry",
+    "sequence": 7,
+    "prev_head": null,
+    "root_digest": "sha256:e5521397223881b5a1dd2d7f5922ff417cc0ece99d130e4c4fa16199d3c543b8",
+    "record_count": 1,
+    "issued_at": "2026-12-05T06:00:00Z",
+    "valid_until": "2026-12-07T12:00:00Z"
+   },
+   "state": {
+    "high_water_sequence": 7,
+    "high_water_root": "sha256:e5521397223881b5a1dd2d7f5922ff417cc0ece99d130e4c4fa16199d3c543b8"
+   },
+   "policy": {
+    "max_age_hours": 168.0,
+    "minimum_head_sequence": 5
+   },
+   "now": "2026-12-05T12:00:00Z",
+   "probe": {
+    "schema": "network-space",
+    "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+   },
+   "expect_head": "OK",
+   "expect_admit": "REFUSE:not-applicable"
+  },
+  {
+   "id": "V19",
+   "description": "a head newer than the high-water mark advances the state",
+   "records": [
+    {
+     "kind": "ReleaseStatus",
+     "subject": {
+      "content": {
+       "schema": "network-space",
+       "content_version": "v0.1.0",
+       "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "artifact": {
+       "file": "network-space.v0.1.0-src2026.yaml",
+       "artifact_digest": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+       "build_hash": "x"
+      }
+     },
+     "status": "not-applicable",
+     "effective_from": "2026-12-02T12:00:00Z",
+     "sequence": 1,
+     "supersedes": null,
+     "issuer": {
+      "capability": "release-status:issue"
+     },
+     "reason": {
+      "class": "security-finding",
+      "id": "REG-2026-001",
+      "summary": "state_surface.modify wider than intended"
+     },
+     "replacement": {
+      "content_version": "v0.1.1",
+      "content_digest": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "artifact_digest": "sha256:e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+     }
+    }
+   ],
+   "head": {
+    "kind": "ReleaseStatusHead",
+    "registry": "cic-schema-registry",
+    "sequence": 12,
+    "prev_head": null,
+    "root_digest": "sha256:e5521397223881b5a1dd2d7f5922ff417cc0ece99d130e4c4fa16199d3c543b8",
+    "record_count": 1,
+    "issued_at": "2026-12-05T06:00:00Z",
+    "valid_until": "2026-12-07T12:00:00Z"
+   },
+   "state": {
+    "high_water_sequence": 7,
+    "high_water_root": "sha256:e5521397223881b5a1dd2d7f5922ff417cc0ece99d130e4c4fa16199d3c543b8"
+   },
+   "policy": {
+    "max_age_hours": 168.0,
+    "minimum_head_sequence": 5
+   },
+   "now": "2026-12-05T12:00:00Z",
+   "probe": {
+    "schema": "network-space",
+    "content_digest": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+   },
+   "expect_head": "OK",
+   "expect_admit": "ADMIT"
+  },
+  {
+   "id": "V20",
+   "description": "restricted status refuses by default",
+   "records": [
+    {
+     "kind": "ReleaseStatus",
+     "subject": {
+      "content": {
+       "schema": "network-space",
+       "content_version": "v0.1.0",
+       "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "artifact": {
+       "file": "network-space.v0.1.0-src2026.yaml",
+       "artifact_digest": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+       "build_hash": "x"
+      }
+     },
+     "status": "restricted",
+     "effective_from": "2026-12-02T12:00:00Z",
+     "sequence": 1,
+     "supersedes": null,
+     "issuer": {
+      "capability": "release-status:issue"
+     },
+     "reason": {
+      "class": "security-finding",
+      "id": "REG-2026-001",
+      "summary": "state_surface.modify wider than intended"
+     },
+     "replacement": {
+      "content_version": "v0.1.1",
+      "content_digest": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "artifact_digest": "sha256:e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+     }
+    }
+   ],
+   "head": {
+    "kind": "ReleaseStatusHead",
+    "registry": "cic-schema-registry",
+    "sequence": 9,
+    "prev_head": null,
+    "root_digest": "sha256:722b2981a9cc9a8ceb9f1b2044914087be1793418e45614a37c52e6be64cee00",
+    "record_count": 1,
+    "issued_at": "2026-12-05T06:00:00Z",
+    "valid_until": "2026-12-07T12:00:00Z"
+   },
+   "state": {
+    "high_water_sequence": 0,
+    "high_water_root": null
+   },
+   "policy": {
+    "max_age_hours": 168.0,
+    "minimum_head_sequence": 5
+   },
+   "now": "2026-12-05T12:00:00Z",
+   "probe": {
+    "schema": "network-space",
+    "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+   },
+   "expect_head": "OK",
+   "expect_admit": "REFUSE:restricted"
+  },
+  {
+   "id": "V21",
+   "description": "a later 'applicable' record in a valid chain re-admits the content",
+   "records": [
+    {
+     "kind": "ReleaseStatus",
+     "subject": {
+      "content": {
+       "schema": "network-space",
+       "content_version": "v0.1.0",
+       "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "artifact": {
+       "file": "network-space.v0.1.0-src2026.yaml",
+       "artifact_digest": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+       "build_hash": "x"
+      }
+     },
+     "status": "not-applicable",
+     "effective_from": "2026-12-02T12:00:00Z",
+     "sequence": 1,
+     "supersedes": null,
+     "issuer": {
+      "capability": "release-status:issue"
+     },
+     "reason": {
+      "class": "security-finding",
+      "id": "REG-2026-001",
+      "summary": "state_surface.modify wider than intended"
+     },
+     "replacement": {
+      "content_version": "v0.1.1",
+      "content_digest": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "artifact_digest": "sha256:e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+     }
+    },
+    {
+     "kind": "ReleaseStatus",
+     "subject": {
+      "content": {
+       "schema": "network-space",
+       "content_version": "v0.1.0",
+       "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "artifact": {
+       "file": "network-space.v0.1.0-src2026.yaml",
+       "artifact_digest": "sha256:c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+       "build_hash": "x"
+      }
+     },
+     "status": "applicable",
+     "effective_from": "2026-12-02T12:00:00Z",
+     "sequence": 2,
+     "supersedes": "sha256:2fc808e6006f89320088c87478619a6413b1bdb3bdfb9cba3703b8e3a6323868",
+     "issuer": {
+      "capability": "release-status:issue"
+     }
+    }
+   ],
+   "head": {
+    "kind": "ReleaseStatusHead",
+    "registry": "cic-schema-registry",
+    "sequence": 9,
+    "prev_head": null,
+    "root_digest": "sha256:86d8b4deea11ecbc9167fe4347cd58f6610a670f95f2efbae00db974c9c80428",
+    "record_count": 2,
+    "issued_at": "2026-12-05T06:00:00Z",
+    "valid_until": "2026-12-07T12:00:00Z"
+   },
+   "state": {
+    "high_water_sequence": 0,
+    "high_water_root": null
+   },
+   "policy": {
+    "max_age_hours": 168.0,
+    "minimum_head_sequence": 5
+   },
+   "now": "2026-12-05T12:00:00Z",
+   "probe": {
+    "schema": "network-space",
+    "content_digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+   },
+   "expect_head": "OK",
+   "expect_admit": "ADMIT"
+  }
+ ]
+}
