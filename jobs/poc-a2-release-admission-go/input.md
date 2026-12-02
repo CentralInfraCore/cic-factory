@@ -1,4 +1,4 @@
-# poc-a2-release-admission-go — A2: a release-admission Go csomag a Relayben (A1–A4, differenciális vektorok)
+# poc-a2-release-admission-go — A2 (gap analysis): a release-admission Go csomag a Relayben (A1–A4, differenciális vektorok)
 
 **Függőség:** nincs (fixture-alapú); a `pkg/trustbundle` az `integration/o1`-en van.
 
@@ -26,7 +26,7 @@ Indításkor ellenőrizd a távoli fejet; ha eltér, **állj meg és jelentsd**;
 ## Normatív bemenetek (a klónodban, `jobs/poc-a2-release-admission-go/ref/`)
 
 - `ref/release-admission-contract-draft.md`: az A1–A4 szerződés (3. és 9. szakasz irányadó); **tervezet**: ahol nyitott, ott te sem döntesz.
-- `ref/reference/`: a Python referencia-modell (`admission.py`, `admission_scenarios.py`, `verify_status.py`) és a vektorok (`admission-vectors.json`: 33 admission + 7 rotation; `vectors.json`: 21 ReleaseStatus). A referencia **absztrakt aláírást** használ: a valós kriptográfia és a normatív kanonizálás **nincs** a modellben.
+- `ref/reference/`: a Python referencia-modell (`admission.py`, `admission_scenarios.py`, `verify_status.py`) és a vektorok (`admission-vectors.json`: 33 admission + 7 rotation **ELAVULT másolat**: a hatályos a Relay `pkg/releaseadmission/testdata`-ban van, 37 + 9, lásd `ref/gap-analysis-2026-12-02.md`; `vectors.json`: 21 ReleaseStatus). A referencia **absztrakt aláírást** használ: a valós kriptográfia és a normatív kanonizálás **nincs** a modellben.
 - `ref/trust-bundle-implementation-contract-2026-11-28.md`: a már megvalósított `pkg/trustbundle` szerződése (a Relay `integration/o1` ágán). Erre építs, ne duplikáld.
 - `ref/next-cycle-plan-2026-11-29.md` (A2 sor), `ref/meta-schema-ownership-and-validity.md`.
 
@@ -72,31 +72,24 @@ Dokumentáció, jelentés: **magyarul**. Forráskód, teszt, YAML, JSON, shell, 
 
 Csak a feature branch-re pusholsz (`feature/poc-a2-release-admission-go` a cél-repóban, és a `cic-factory` klónban az `output/`-hoz). **Draft PR**-t nyiss a cél-repóra, `--base integration/o1` kifejezetten megadva (a `gh pr create` alapértelmezése `main`). Merge nem a te dolgod. Ne amendelj, ne rebase-elj aláírt commitot; force push tilos.
 
-## Feladat
+## Feladat (gap analysis, nem újraimplementálás)
 
-Valósítsd meg a **tulajdonos által eldöntött formát: Go csomag a Relayben** (`pkg/releaseadmission`), a meglévő `pkg/trustbundle`-ra építve, a `release-admission-contract-draft.md` A1–A4 felosztása szerint (A1 hitelesség/aláíró-jogosultság a trust bundle-ből, A2 identitás, A3 frissesség/head, A4 alkalmazhatóság).
+1. **Ellenőrizd a gap-analysist a klónodban** (`ref/gap-analysis-2026-12-02.md`): futtasd a felsorolt parancsokat, és rögzítsd a kimenetet. Ha a mért állapot eltér, **állj meg és jelentsd**.
+2. **Mutációs mérés** a `pkg/releaseadmission` és a `pkg/trustbundle` csomagra a Relay saját eszközével (`scripts/mutation_plan.py`, `mutation.yml`, gremlins): killed / survived / timeout / non-viable bontásban, a parancs és a nevező megadásával. Minden túlélőt osztályozz (gap / equivalent, indoklással a kódból); **csak teszt** adható a gap-ekhez, a production kód nem változik.
+3. **Acceptance-összevetés:** a lenti AC-ket soronként a MEGLÉVŐ tesztekre képezd le (`file:line`), és jelöld, melyik nincs fedve (ezek a valódi hiányok). Csak a hiányzót egészítsd ki.
+4. **Reachability:** add meg `file:line`-nal, hogy a `pkg/releaseadmission`-nak nincs production-hívója (`scaffold`), és nevezd meg azt a pontot a Relay runtime-ban, ahová a híd később kerül. **Ne kösd be.**
+5. Új szerep/mező/wire-formátum szükségletét ne vezesd be: jelentsd, mi kell és miért.
 
-- A Python referencia **differenciális orákulum**: mind a 21 + 33 + 7 vektor Go-ban ugyanazt az eredményt adja (kód, `ADMIT`/`REFUSE`/`FAIL_CLOSED`), vektoronként. A vektorokat vendorold manifesttel védett másolatként, a referenciával együtt, és a CI futtassa.
-- A befogadás csak akkor sikeres, ha **minden** kötelező állítás sikeres (a szerződés 3. szakaszának invariánsa); az első hibakód kiválasztása diagnosztikai, nem helyettesíti az összes állítás kiértékelését.
-- **Nem találsz ki** semmit a szerződés nyitott pontjaira: a normatív kanonizálás (A2 `CONTENT_DIGEST_UNDETERMINED`), a valós aláírás-ellenőrzés és a bundle/státusz wire formátuma `BLOCKED`/`UNVERIFIED`; ahol a referencia placeholdert használ, ugyanazt a placeholder-szemantikát kövesd, és jelöld.
-- Új trust-bundle szerep vagy mező (pl. `release-status:issue`) a szerződés-kiegészítés, **tulajdonosi döntés**: ha a megvalósításhoz kell, ne vezesd be; jelentsd, mi kell és miért.
-- Tesztkulcsok, nincs Vault, nincs valódi release-artifact. A csomag production-hívója nincs bekötve (a production aktiválás HOLD): ezt **kimondva** jelezd `scaffold` státusszal, és add meg a hívási láncot, amelybe később kerül.
-
-**Nem része:** a Registry- és Forms-oldali verifier; wire formátum; valós aláírás; Forms-pin migráció; új szerep/mező a bundle-ben.
+**Nem része:** a Registry- és Forms-oldali verifier; wire formátum; valós aláírás; Forms-pin migráció; production-bekötés.
 
 ## Elfogadási kapu (a job akkor `done`, ha mind PASS, vagy a FAIL/BLOCKED indokolt és jelentett)
 
-Minden sor: bizonyíték (parancs + kimenet + `file:line`); minden negatív teszt **bevetett hibával és a megnevezett okkal** mérve.
-
 | # | Kritérium |
 |---|---|
-| AC-A2-01 | a 21 ReleaseStatus-vektor Go-ban egyezik a Python referenciával (vektoronként, differenciálisan) |
-| AC-A2-02 | a 33 admission és 7 rotation vektor egyezik |
-| AC-A2-03 | az A1: a saját beágyazott root nem elegendő; nem jogosult aláíró elutasított; a bundle (nem a rekord) adja a kibocsátói jogot |
-| AC-A2-04 | az A3: replay, fork, stale (határértékek: `valid_until == now`, `age == max_age`, ±1 s) |
-| AC-A2-05 | több egyidejű hiba: determinisztikus eredmény, **minden** állítás kiértékelve |
-| AC-A2-06 | a trust bundle nem hitelesítheti önmagát a benne lévő gyökérrel (bootstrap, pinelt digest) |
-| AC-A2-07 | gate-érvényesség: minden negatív esetre mutáció/bevetett hiba, amely bizonyítja, hogy a teszt tud bukni; a mutációs eredmény külön oszlopban, killed/survived/timeout/non-viable bontásban |
-| AC-A2-08 | reachability: a csomag hívási lánca `file:line`; ha nincs production-hívó, `scaffold` és ez kimondva |
-| AC-A2-09 | a CI zöld a **pontos head SHA-ra** (check-run `headSha` == a push SHA), a draft PR base `integration/o1` |
-| AC-A2-10 | UNVERIFIED/BLOCKED lista: a nyitott szerződési pontok név szerint |
+| AC-A2-G1 | a gap-analysis minden sora újramérve a klónban (parancs + kimenet); eltérés jelentve |
+| AC-A2-G2 | a 21 + **37 + 9** vektor differenciális egyezése: a meglévő teszt futása idézve, a vektorfájl sha256-ja egyezik a `testdata/README.md`-vel |
+| AC-A2-G3 | a korábbi AC-A2-03..06 (A1 jogosultság, A3 replay/fork/stale határértékek, többhiba, bootstrap) soronként a meglévő tesztre leképezve `file:line`; a fedetlen sor megnevezve |
+| AC-A2-G4 | mutációs eredmény csomagonként, bontásban; minden túlélő osztályozva; gap-hez teszt, bevetett hibával mérve, hogy a megnevezett okból bukik |
+| AC-A2-G5 | reachability: production-hívó hiánya `file:line` / `grep` kimenettel; `scaffold`, kimondva |
+| AC-A2-G6 | a CI zöld a **pontos head SHA-ra** (check-run `headSha` == a push SHA), a draft PR base `integration/o1`; ha nincs változás (nincs gap), a jelentés ezt mondja ki és nincs PR |
+| AC-A2-G7 | UNVERIFIED/BLOCKED lista: a nyitott szerződési pontok név szerint |

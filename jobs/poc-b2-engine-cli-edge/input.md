@@ -1,6 +1,6 @@
-# poc-b2-engine-cli-edge — B2: a Relay→Engine él pinelt parancssori Engine-híváson
+# poc-b2-engine-cli-edge — B2 (gap analysis): a Relay→Engine él pinelt parancssori Engine-híváson
 
-**Függőség:** független az A2-től és a B1-től (fixture-párhuzamos); az Engine a pinelt `ba41861`.
+**Függőség:** független az A2-től és a B1-től (fixture-párhuzamos); az Engine PoC-pinje: `ba41861` (PR #70) a Relay #240 kapujában, `109d3e2` (Engine #73 egységes acceptance-head, `engine/src` azonos) a Relay #241-ben; a pint ez a job nem mozgatja.
 
 ## Ki vagy: olvasd el először
 
@@ -19,7 +19,7 @@ base_ref: integration/o1
 base_commit: 44ec7c607488728d12a0d86150a63427d83555b9
 allow_main_fallback: false
 feature_branch: feature/poc-b2-engine-cli-edge
-engine_poc_pin: CentralInfraCore/cic-primitive-engine ba41861884c3ef8e (PR #70; a második, explicit PoC Engine-pin; a történeti production-pin érintetlen)
+engine_poc_pin: CentralInfraCore/cic-primitive-engine ba41861884c3ef8e (PR #70; a második, explicit PoC Engine-pin; a történeti production-pin érintetlen); a Relay #241 a pint 109d3e2b57b7b21b-re mozgatja (Engine #73), a klónban mindig a workflow aktuális ENGINE_COMMIT értéke az irányadó
 ```
 
 Indításkor ellenőrizd a távoli fejet; ha eltér, **állj meg és jelentsd**; `main`-re visszaesni tilos.
@@ -72,28 +72,23 @@ Dokumentáció, jelentés: **magyarul**. Forráskód, teszt, YAML, JSON, shell, 
 
 Csak a feature branch-re pusholsz (`feature/poc-b2-engine-cli-edge` a cél-repóban, és a `cic-factory` klónban az `output/`-hoz). **Draft PR**-t nyiss a cél-repóra, `--base integration/o1` kifejezetten megadva (a `gh pr create` alapértelmezése `main`). Merge nem a te dolgod. Ne amendelj, ne rebase-elj aláírt commitot; force push tilos.
 
-## Feladat
+## Feladat (gap analysis, nem újraimplementálás)
 
-Valósítsd meg a Relay→Engine élt **pinelt parancssori Engine-hívásként**: a Relay a materializált objektumot és a megfigyelést adja, az **Engine adja a verdictet**; a verdict a Relay oldalán **nem újraszámolt**.
+1. **Ellenőrizd a gap-analysist a klónodban** (`ref/gap-analysis-2026-12-02.md`); eltérésnél állj meg és jelentsd.
+2. **Valódi Engine-bináris:** építsd a binárist az Engine **pinelt** commitjából a Relay `scripts/engine_cross_repo_v2.sh` szerint, és futtasd a `TestRealEngine*` tesztet (a lokális `SKIP` nem bizonyíték). A pin: a Relay `engine-cross-repo-v2.yml` `ENGINE_COMMIT` értéke a klónban; a #241 az `109d3e2`-re mozgatja, az a job nem módosítja.
+3. **Acceptance-összevetés:** az AC-B2 sorokat képezd le a MEGLÉVŐ tesztekre (`file:line`); a fedetlen sor a valódi hiány. Csak azt egészítsd ki.
+4. **Mutációs mérés** a `pkg/enginecli` csomagra (gremlins, a Relay eszközével), killed/survived/timeout/non-viable bontásban; a túlélők osztályozva, gap-hez csak teszt.
+5. **Reachability:** a `pkg/enginecli`-nek nincs production-hívója (`scaffold`); nevezd meg a hiányzó hidat (B1 observation-elfogadó, a Relay runtime), **ne kösd be**.
 
-- A hívó csomag csak az Engine CLI bemeneti/kimeneti szerződését használja (a pinelt `ba41861` szerint), a binárist a pinelt commitból építi a cross-repo workflow mintájára; a pin ellenőrzése: a checkout HEAD == a pin.
-- **Fail-closed:** ismeretlen verdict-szókészlet, hiányzó vagy hamis coverage, nem nulla kilépési kód, nem értelmezhető kimenet, protokollverzió-eltérés: mind elutasítás. **Nincs automatikus legacy fallback** (Protocol 1 és 2 külön szerződés).
-- A Relay-saját `iac.Evaluate` referencia marad; ne írd újra és ne helyettesítsd (a paritás külön csomag).
-- A teszt valódi, pinelt Engine-binárison fut. Egy hatástalan negatív eset nem bizonyíték: minden negatívnál mérd, hogy a kapu tud-e bukni.
-- A production-hívó bekötése a megfigyelés-elfogadóhoz (B1) **nincs ebben a csomagban**; ezt `scaffold` státusszal és a későbbi hívási lánccal jelezd.
-
-**Nem része:** B1 (observation-elfogadó), a Forms-pin migráció, az Engine módosítása, a production aktiválás.
+**Nem része:** B1, a Forms-pin migráció, az Engine módosítása, a production aktiválás, a Relay-saját `iac.Evaluate` cseréje.
 
 ## Elfogadási kapu (a job akkor `done`, ha mind PASS, vagy a FAIL/BLOCKED indokolt és jelentett)
 
-Minden sor: bizonyíték (parancs + kimenet + `file:line`); minden negatív teszt **bevetett hibával és a megnevezett okkal** mérve.
-
 | # | Kritérium |
 |---|---|
-| AC-B2-01 | a hívó a pinelt Engine-binárist építi és használja; a pin-ellenőrzés mérve (eltérő HEAD → elutasítás) |
-| AC-B2-02 | pozitív: a valódi Engine verdictje változtatás nélkül jut a Relay-eredménybe (nincs újraszámolás: hívási út `file:line`) |
-| AC-B2-03 | negatív, valódi binárison: ismeretlen verdict-szó, hiányzó coverage, hamis coverage, nem nulla kilépés, értelmezhetetlen kimenet, protokollverzió-eltérés: mind fail-closed, a megnevezett hibakóddal |
-| AC-B2-04 | nincs legacy fallback: Protocol 1 kimenet Protocol 2 kérésre elutasított |
-| AC-B2-05 | gate-érvényesség: minden negatív eset kontroll-mutációval bizonyítottan tud bukni |
-| AC-B2-06 | a CI zöld a **pontos head SHA-ra**, a draft PR base `integration/o1` |
-| AC-B2-07 | reachability: hívási lánc `file:line`; production-hívó nélkül `scaffold`, kimondva |
+| AC-B2-G1 | a gap-analysis minden sora újramérve; eltérés jelentve |
+| AC-B2-G2 | valódi, pinelt Engine-binárison a `TestRealEngine*` **fut és PASS** (nem SKIP); a bináris sha256-ja és a pin rögzítve |
+| AC-B2-G3 | az AC-B2-01..05 soronként a meglévő tesztre leképezve `file:line` (pin-ellenőrzés, nincs újraszámolás, fail-closed esetek, nincs legacy fallback, gate-érvényesség); a fedetlen megnevezve |
+| AC-B2-G4 | mutációs eredmény a `pkg/enginecli`-re bontásban; minden túlélő osztályozva; gap-hez teszt, bevetett hibával mérve |
+| AC-B2-G5 | reachability: production-hívó hiánya `grep` kimenettel; `scaffold`, kimondva |
+| AC-B2-G6 | a CI zöld a **pontos head SHA-ra**, a draft PR base `integration/o1`; ha nincs változás, a jelentés ezt mondja ki és nincs PR |
