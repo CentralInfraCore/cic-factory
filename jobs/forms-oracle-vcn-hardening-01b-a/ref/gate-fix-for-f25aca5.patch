@@ -1,0 +1,181 @@
+--- a/module/module_loadtest_test.go
++++ b/module/module_loadtest_test.go
+@@ -19,6 +19,7 @@
+ import (
+ 	"context"
+ 	"encoding/json"
++	"fmt"
+ 	"os"
+ 	"strings"
+ 	"testing"
+@@ -53,6 +54,28 @@
+ 	return wasmPath
+ }
+ 
++// guestBinaryBytes reads the guest binary the host-load tests execute and says
++// what to do when it cannot be read.
++//
++//   - CIC_MODULE_WASM_PATH set: the caller asked for THAT binary, so any failure
++//     to read it is an error and the test must FAIL. Skipping would turn a
++//     mistyped or missing path into a green run that exercised nothing.
++//   - unset: the committed module.wasm. "Not built yet" (the file does not
++//     exist) is the one case that skips; any other read error is still an error.
++//
++// skip is non-empty only for that one case; skip and err are never both set.
++func guestBinaryBytes() (wasm []byte, skip string, err error) {
++	path := wasmBinaryPath()
++	b, rerr := os.ReadFile(path)
++	if rerr == nil {
++		return b, "", nil
++	}
++	if os.Getenv(wasmPathEnv) == "" && os.IsNotExist(rerr) {
++		return nil, "guest binary not built — run `make wasm.build` first (path: " + path + ")", nil
++	}
++	return nil, "", fmt.Errorf("cannot read the guest binary %s (%s is %q): %w", path, wasmPathEnv, os.Getenv(wasmPathEnv), rerr)
++}
++
+ // envelope mirrors the host's GuestResult (cicwasm.go:346): {data, error}.
+ type envelope struct {
+ 	Data  json.RawMessage `json:"data"`
+@@ -71,13 +94,12 @@
+ func loadModule(t *testing.T) (context.Context, api.Module, api.Function, api.Function, api.Function) {
+ 	t.Helper()
+ 
+-	path := wasmBinaryPath()
+-	wasmBytes, err := os.ReadFile(path)
+-	if os.IsNotExist(err) {
+-		t.Skipf("guest binary not built — run `make wasm.build` first (path: %s)", path)
++	wasmBytes, skip, err := guestBinaryBytes()
++	if skip != "" {
++		t.Skip(skip)
+ 	}
+ 	if err != nil {
+-		t.Fatalf("failed to read %s: %v", path, err)
++		t.Fatal(err)
+ 	}
+ 
+ 	ctx := context.Background()
+--- a/module/cicflow_mock_test.go
++++ b/module/cicflow_mock_test.go
+@@ -25,7 +25,6 @@
+ 	"context"
+ 	"encoding/base64"
+ 	"encoding/json"
+-	"os"
+ 	"testing"
+ 
+ 	"github.com/tetratelabs/wazero"
+@@ -160,9 +159,12 @@
+ 	t.Helper()
+ 
+ 	path := wasmBinaryPath()
+-	wasmBytes, err := os.ReadFile(path)
++	wasmBytes, skip, err := guestBinaryBytes()
++	if skip != "" {
++		t.Skip(skip)
++	}
+ 	if err != nil {
+-		t.Skipf("guest binary not readable (%v) — run `make wasm.build`, or point %s at a built binary", err, wasmPathEnv)
++		t.Fatal(err)
+ 	}
+ 
+ 	ctx := context.Background()
+--- /dev/null
++++ b/module/guest_binary_gate_test.go
+@@ -0,0 +1,96 @@
++//go:build !wasip1
++
++package main
++
++// guest_binary_gate_test.go pins the skip-versus-fail rule of guestBinaryBytes.
++//
++// The WASM Call tests are evidence only if they really ran against a binary
++// built from the current sources. So the one thing that must never happen is a
++// skip caused by a binary the caller EXPLICITLY asked for but that cannot be
++// read: that would be a green run that executed nothing. A skip stays allowed
++// in the two intended cases (the variable is unset and the committed binary is
++// not built; or the variable is unset and the individual test needs a fresh
++// guest, see requireFreshGuest).
++
++import (
++	"os"
++	"path/filepath"
++	"testing"
++)
++
++// inDir runs the rest of a test with dir as the working directory, so a relative
++// "module.wasm" resolves inside it.
++func inDir(t *testing.T, dir string) {
++	t.Helper()
++	t.Chdir(dir)
++}
++
++func TestGuestBinaryBytesExplicitPathIsNeverSkipped(t *testing.T) {
++	dir := t.TempDir()
++	cases := []struct{ name, path string }{
++		{"a path that does not exist", filepath.Join(dir, "typo.wasm")},
++		{"a directory instead of a file", dir},
++	}
++	for _, tc := range cases {
++		t.Run(tc.name, func(t *testing.T) {
++			t.Setenv(wasmPathEnv, tc.path)
++			b, skip, err := guestBinaryBytes()
++			if err == nil {
++				t.Errorf("err = nil, want an error: an explicit but unreadable binary must fail the test")
++			}
++			if skip != "" {
++				t.Errorf("skip = %q, want no skip for an explicit path", skip)
++			}
++			if b != nil {
++				t.Errorf("returned %d bytes for an unreadable path", len(b))
++			}
++		})
++	}
++}
++
++func TestGuestBinaryBytesExplicitReadablePathIsLoaded(t *testing.T) {
++	f := filepath.Join(t.TempDir(), "fresh.wasm")
++	if err := os.WriteFile(f, []byte("\x00asm-fake"), 0o600); err != nil {
++		t.Fatal(err)
++	}
++	t.Setenv(wasmPathEnv, f)
++	b, skip, err := guestBinaryBytes()
++	if err != nil || skip != "" || string(b) != "\x00asm-fake" {
++		t.Fatalf("got (%q, %q, %v), want the file's bytes with no skip and no error", b, skip, err)
++	}
++}
++
++func TestGuestBinaryBytesUnsetAndNotBuiltSkips(t *testing.T) {
++	inDir(t, t.TempDir()) // no module.wasm here
++	t.Setenv(wasmPathEnv, "")
++	b, skip, err := guestBinaryBytes()
++	if err != nil || skip == "" || b != nil {
++		t.Fatalf("got (%d bytes, skip %q, err %v), want a skip and no error", len(b), skip, err)
++	}
++}
++
++func TestGuestBinaryBytesUnsetButUnreadableIsAnError(t *testing.T) {
++	dir := t.TempDir()
++	if err := os.Mkdir(filepath.Join(dir, wasmPath), 0o700); err != nil { // "module.wasm" exists but is a directory
++		t.Fatal(err)
++	}
++	inDir(t, dir)
++	t.Setenv(wasmPathEnv, "")
++	_, skip, err := guestBinaryBytes()
++	if err == nil || skip != "" {
++		t.Fatalf("got skip %q, err %v, want an error: only 'does not exist' may skip", skip, err)
++	}
++}
++
++func TestGuestBinaryBytesUnsetUsesTheCommittedBinary(t *testing.T) {
++	dir := t.TempDir()
++	if err := os.WriteFile(filepath.Join(dir, wasmPath), []byte("committed"), 0o600); err != nil {
++		t.Fatal(err)
++	}
++	inDir(t, dir)
++	t.Setenv(wasmPathEnv, "")
++	b, skip, err := guestBinaryBytes()
++	if err != nil || skip != "" || string(b) != "committed" {
++		t.Fatalf("got (%q, %q, %v), want the committed binary's bytes", b, skip, err)
++	}
++}
