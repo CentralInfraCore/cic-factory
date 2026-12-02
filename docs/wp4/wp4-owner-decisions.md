@@ -7,7 +7,7 @@ Pinek: Forms `main` `c183e76` (+ PR #175, #176), Engine `ba41861` (+ PR #71, #72
 
 | # | Kérdés | Állapot |
 |---|---|---|
-| 1 | Authored absence: reprezentáció és levezetési szabály | **részben lezárt**, a levezetés és a jelölő nyitott |
+| 1 | Authored absence: reprezentáció és levezetési szabály | **lezárt 2026-12-02**: dokumentumszintű jelölő (`wp4-authored-absent-decision.md`); a defaultos mező esete fail-closed REFUSE |
 | 2 | Belépési pont a kulcsolt lista anyagosításához | **lezárt** (külön belépési pont); a kimeneti kulcsforma **lezárt 2026-12-02**: ADR 0006 kanonikus útvonal |
 | 3 | Provenance elnevezés | **lezárt** (`schema_default`) |
 | 4 | A numerikus profil helye az anyagosítási útvonalon | **lezárt 2026-12-02**: külön PoC-validált típus, amelyet a `ParsePoC` állít elő |
@@ -168,7 +168,7 @@ javaslatokat **nem** írják felül, hanem lezárják. Az eredeti szöveg a tör
 | 2b | A kimeneti útvonal az ADR 0006 szerinti kanonikus útvonal; az `expected_keys` elemei is útvonalak. |
 | 4 | A numerikus profil külön, PoC-validált típuson él, amelyet kizárólag a `ParsePoC` állít elő. A `Parse` szerződése változatlan. |
 | 7 | Második, explicit PoC Engine-pin (a `.pin` fájlok mintája); a történeti production-pin érintetlen, a migráció HOLD. |
-| 1 | **Nyitott.** Az `authored_absent` explicit szintaxisát nem az opció betűjele alapján döntjük: rövid, valós sémapéldákkal és méréssel alátámasztott előterjesztés készül. |
+| 1 | **Lezárt.** Dokumentumszintű `authored_absent` jelölő, nem a ManagedEntity mezője; a részletek és az ellenpróbák: `wp4-authored-absent-decision.md`. |
 | ADR 0007 | Külön PR a `codes.yaml`, az ADR 0007 táblázat, a negatív corpus-eset és a runner/gate követelményeivel. |
 
-Nyitott marad: #1 (jelölő szintaxis), #5 (capability forrása, WP-1-től függ), #6 (registry-oldali lépés).
+Nyitott marad: #5 (capability forrása, WP-1-től függ), #6 (registry-oldali lépés).
