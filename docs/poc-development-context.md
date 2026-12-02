@@ -16,35 +16,42 @@ Pillanatkép, nem élő állapot. A job-állapot kanonikus forrása a `jobs/inde
 A csomag **nincs** a repóban: az aláíratlan jelöltek és a teszt-változatok nem release-ek, a `session/` napló utólagos
 rekonstrukció, és repóba kerülése előtt tartalmi és adatvédelmi review kell.
 
-## 2. Pinek és állapot (2026-12-02, GitHub GET)
+## 2. Verziókészlet (PoC acceptance) — 2026-12-02 késő
 
-| Repo | Ág / PR | Head | Megjegyzés |
+Minden sor egy mért vagy GitHubról olvasott head; a CI-oszlop csak az adott headre kötött futást jelenti.
+
+| Repo | Ág / PR | Head | CI ugyanazon a headen |
 |---|---|---|---|
-| cic-primitive-engine | #70 `feature/wp3b-paths` | `ba41861884c3ef8e` | a PoC Engine-pin; mergeletlen; a lánc `main` ← #67 ← #69 ← #70 ← {#71, #72} |
-| cic-primitive-engine | #71 / #72 | `205ee0a` / `c9a30c5` | testvér-ágak; egységes acceptance-head: lásd 4. |
-| CIC_Relay | `integration/o1` (#236) | `44ec7c607488728d` | Protocol 2 kapu: #240 `9365c1c`, `ENGINE_COMMIT` = `ba41861` |
-| cic-primitive-forms | #175 / #176 | `0471c1e` / `9d708e7` | `main` `c183e76`; a #175 CI a diagnózis idején piros (`proof/fuzz`, `proof-compare`) |
-| cic-schema-registry | `main` | `3d493d591b86` | #167 (draft): O-6 policy-check, aláíratlan |
-| cic-factory | `main` | `e805831` | |
+| cic-primitive-engine | #73 `integration/wp3-acceptance` (#70+#71+#72) | `fd11d8f` (kód: `109d3e2`) | `109d3e2`: gate, docgate, mutation (324/3/0/28) zöld; `fd11d8f` csak doksi |
+| CIC_Relay | #240 `wp3-protocol2-gate` | `9365c1c` (`ENGINE_COMMIT` `ba41861`) | zöld a korábbi mérésben |
+| CIC_Relay | #241 `chore/engine-pin-wp3-acceptance` | `cdcaf9a` (`ENGINE_COMMIT` `109d3e2`) | **nincs**; lokálisan a kapu PASS |
+| CIC_Relay | `integration/o1` (#236) | `44ec7c6` | változatlan |
+| cic-primitive-forms | #175 `feature/wp4a-elemid-vectors` | `897d2f1` | mind zöld (p1, p1-proof, docgate, corpus, proof-plan) |
+| cic-primitive-forms | #176 `feature/wp4b-numeric-profile` | `6500f77` (aláírt merge a #175-tel) | **nincs**; lokálisan Go zöld, Rust 272/0 |
+| cic-primitive-forms | #178 `feature/adr0007-path-of-phase` | `2647bc4` | docgate, corpus, proof-plan zöld; p1/p1-proof futott a mérés idején |
+| cic-primitive-forms | #179 `docs/finding-noncharacter-parse-parity` | lásd PR | csak doksi |
+| cic-primitive-forms | #180 `feature/wp4cd-materialize-keyed` | `573553c` | **nincs**; lokálisan Go zöld, Rust 275/0, docgate zöld |
+| cic-factory | #100 / #101 | `96fb7f6` / `2b856cd` | gate zöld |
+| cic-primitives (bemenet) | pin | `73ae4692f0680a31` | – |
+| cic-schema-registry (bemenet) | pin | `6db77d4dca4ce3af` | – |
+
+Forms vektorpinek: `elemid-vectors.pin` = Engine `ba41861`, `numeric-profile-vectors.pin` = `6d4f178`; a két vendorolt fájl sha256-ja azonos az Engine `109d3e2` fájljaival (mérve), tehát a pin-mozgatás tartalmilag nem változtat; a production `engine-pin.txt` (`a6a0680`) érintetlen (HOLD).
 
 ## 3. Tulajdonosi döntések 2026-12-02
 
-Lásd `docs/wp4/wp4-owner-decisions.md` utolsó blokkját (#2b, #4, #7, ADR 0007, #1 nyitott). Továbbá: Engine egységes
-integrációs acceptance ág; Forms #175 hibáinak feltárása és javítása; A2 = Go admission csomag a Relayben; B2 =
-parancssori Engine-hívás; a Factory-core migráció, a #38 és a régi Relay PR-ok backlog.
+Lásd `docs/wp4/wp4-owner-decisions.md` (#1 `authored_absent`: `wp4-authored-absent-decision.md`; #2b, #4, #7 lezárva) és a `docs/poc-merge-review-factory-101.md`. Továbbá: Engine egységes integrációs acceptance ág; Forms #175 javítás; A2/B2 a Factory `run-job.sh`-val (a #101 merge a tulajdonosé); a Go–Rust `Parse`-eltérés külön finding (Forms #179); a Factory-core migráció, a #38 és a régi Relay PR-ok backlog.
 
-## 4. Munkacsomagok és függőségek
+## 4. Munkacsomagok
 
-| Csomag | Függ | Állapot |
-|---|---|---|
-| Engine egységes acceptance-head (#70 + #71 + #72) | – | indítva |
-| Forms #175 CI-hibák | – | indítva |
-| A2 `pkg/releaseadmission` (Relay, `integration/o1` bázison) | – | jobspec |
-| B2 parancssori Engine-hívás (Relay) | – | jobspec |
-| `authored_absent` döntési előterjesztés | – | indítva |
-| ADR 0007 külön PR | a #175 javítása | tervezett |
-| WP-4 C, D (kulcsolt lista, `expected_keys`) | #1 döntés | HOLD |
-| WP-4 E (capability admission) | WP-1 | HOLD |
+| Csomag | Állapot |
+|---|---|
+| Engine egységes acceptance-head | kész, CI-mért; az equivalent-ellenőrzés dokumentálva (egy mutáns elérhetetlen védőfeltétel, nem szigorúan ekvivalens) |
+| Forms #175 CI-hibák | javítva, CI zöld |
+| ADR 0007 (#178) | PR nyitva |
+| WP-4 C, D | implementálva (#180), CI-ra vár; L2 (Forms→Engine Protocol 2) még nincs |
+| WP-4 E (capability admission) | HOLD (WP-1) |
+| A2, B2 | jobspec a #101-ben, indítás a #101 merge után, külön szóra |
+| Relay Engine-pin (#241) | PR nyitva, CI-ra vár |
 
 ## 5. HOLD (kifejezett engedélyig)
 
