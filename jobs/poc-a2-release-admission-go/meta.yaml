@@ -20,13 +20,13 @@ workplace:
     - "CIC_Relay"
   branch: "feature/poc-a2-release-admission-go"
 status: "error"
-error_message: ""
+error_message: "wrapper exited before finalizing — see the job log; the agent may have kept running"
 timestamps:
   created: "2026-12-02T20:00:00Z"
-  started: "2026-12-03T08:09:13Z"
-  completed: "2026-12-03T08:19:01Z"
-attempt: "2"
-run_id: "5138577b-4a76-4f0d-b2f5-27a5662f726c"
+  started: "2026-12-03T09:12:39Z"
+  completed: "2026-12-03T09:12:40Z"
+attempt: "3"
+run_id: "0aef31b1-eba4-47f8-8037-fdcfe4576907"
 spec_gate: "passed"
 lease_expires: ""
 usage:
