@@ -1,0 +1,427 @@
+++ echo '########## SEED 1: releaseadmission.go:41 Skew = 5 * time.Minute -> 5 / time.Minute'
+########## SEED 1: releaseadmission.go:41 Skew = 5 * time.Minute -> 5 / time.Minute
+++ sed -i 's|Skew = 5 \* time.Minute|Skew = 5 / time.Minute|' CIC-Relay/pkg/releaseadmission/releaseadmission.go
+++ grep -n 'Skew = ' CIC-Relay/pkg/releaseadmission/releaseadmission.go
+++ local _cc_a
+++ for _cc_a in ${1+"$@"}
+++ case "$_cc_a" in
+++ for _cc_a in ${1+"$@"}
+++ case "$_cc_a" in
+++ for _cc_a in ${1+"$@"}
+++ case "$_cc_a" in
+++ [[ -x /home/sinkog/.local/share/claude/versions/2.1.335 ]]
+++ [[ -n '' ]]
+++ [[ -n '' ]]
+++ [[ linux-gnu == msys ]]
+++ [[ linux-gnu == cygwin ]]
+++ [[ linux-gnu == win32 ]]
+++ local +r -x BUN_ENABLE_CRASH_REPORTING
+++ BUN_ENABLE_CRASH_REPORTING=0
+++ exec -a ugrep /home/sinkog/.local/share/claude/versions/2.1.335 -G --ignore-files --hidden -I --encoding=UTF-8 --exclude-dir=.git --exclude-dir=.svn --exclude-dir=.hg --exclude-dir=.bzr --exclude-dir=.jj --exclude-dir=.sl -n 'Skew = ' CIC-Relay/pkg/releaseadmission/releaseadmission.go
+41:	Skew = 5 / time.Minute
+++ tail -20
+++ ./docker-go.sh go test -count=1 ./pkg/releaseadmission/
+            	            	+NOT_YET_VALID
+            	Test:       	TestAdmissionVectorsMatchTheReference/AD21
+--- FAIL: TestHeadChecksAreFailClosed (0.00s)
+    releaseadmission_test.go:325: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:325
+        	Error:      	Not equal: 
+        	            	expected: "OK"
+        	            	actual  : "NOT_YET_VALID"
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-OK
+        	            	+NOT_YET_VALID
+        	Test:       	TestHeadChecksAreFailClosed
+        	Messages:   	inside the skew
+FAIL
+FAIL	centralrelay/pkg/releaseadmission	0.300s
+FAIL
+++ git -C CIC-Relay checkout -- pkg/releaseadmission/releaseadmission.go
+++ echo '########## SEED 2: trustbundle.go:58 MaxClockSkew = 5 * time.Minute -> 5 / time.Minute'
+########## SEED 2: trustbundle.go:58 MaxClockSkew = 5 * time.Minute -> 5 / time.Minute
+++ sed -i 's|MaxClockSkew = 5 \* time.Minute|MaxClockSkew = 5 / time.Minute|' CIC-Relay/pkg/trustbundle/trustbundle.go
+++ grep -n 'MaxClockSkew = ' CIC-Relay/pkg/trustbundle/trustbundle.go
+++ local _cc_a
+++ for _cc_a in ${1+"$@"}
+++ case "$_cc_a" in
+++ for _cc_a in ${1+"$@"}
+++ case "$_cc_a" in
+++ for _cc_a in ${1+"$@"}
+++ case "$_cc_a" in
+++ [[ -x /home/sinkog/.local/share/claude/versions/2.1.335 ]]
+++ [[ -n '' ]]
+++ [[ -n '' ]]
+++ [[ linux-gnu == msys ]]
+++ [[ linux-gnu == cygwin ]]
+++ [[ linux-gnu == win32 ]]
+++ local +r -x BUN_ENABLE_CRASH_REPORTING
+++ BUN_ENABLE_CRASH_REPORTING=0
+++ exec -a ugrep /home/sinkog/.local/share/claude/versions/2.1.335 -G --ignore-files --hidden -I --encoding=UTF-8 --exclude-dir=.git --exclude-dir=.svn --exclude-dir=.hg --exclude-dir=.bzr --exclude-dir=.jj --exclude-dir=.sl -n 'MaxClockSkew = ' CIC-Relay/pkg/trustbundle/trustbundle.go
+58:const MaxClockSkew = 5 / time.Minute
+++ tail -20
+++ ./docker-go.sh go test -count=1 ./pkg/trustbundle/
+--- FAIL: TestIssuedInTheFuture (0.00s)
+    trustbundle_test.go:189: 
+        	Error Trace:	/src/pkg/trustbundle/trustbundle_test.go:189
+        	Error:      	Received unexpected error:
+        	            	BUNDLE_EXPIRED: issued_at 2026-11-28T12:05:00Z is in the future
+        	Test:       	TestIssuedInTheFuture
+        	Messages:   	within the clock skew
+FAIL
+FAIL	centralrelay/pkg/trustbundle	0.041s
+FAIL
+++ git -C CIC-Relay checkout -- pkg/trustbundle/trustbundle.go
+++ echo '########## SEED 3: strictyaml.go:32 Refusal.Error drops the CICYAMLv1 prefix'
+########## SEED 3: strictyaml.go:32 Refusal.Error drops the CICYAMLv1 prefix
+++ sed -i 's|return "CICYAMLv1: " + r.Code|return r.Code|' CIC-Relay/pkg/releaseadmission/strictyaml.go
+++ grep -n 'func (r \*Refusal) Error' CIC-Relay/pkg/releaseadmission/strictyaml.go
+++ local _cc_a
+++ for _cc_a in ${1+"$@"}
+++ case "$_cc_a" in
+++ for _cc_a in ${1+"$@"}
+++ case "$_cc_a" in
+++ for _cc_a in ${1+"$@"}
+++ case "$_cc_a" in
+++ [[ -x /home/sinkog/.local/share/claude/versions/2.1.335 ]]
+++ [[ -n '' ]]
+++ [[ -n '' ]]
+++ [[ linux-gnu == msys ]]
+++ [[ linux-gnu == cygwin ]]
+++ [[ linux-gnu == win32 ]]
+++ local +r -x BUN_ENABLE_CRASH_REPORTING
+++ BUN_ENABLE_CRASH_REPORTING=0
+++ exec -a ugrep /home/sinkog/.local/share/claude/versions/2.1.335 -G --ignore-files --hidden -I --encoding=UTF-8 --exclude-dir=.git --exclude-dir=.svn --exclude-dir=.hg --exclude-dir=.bzr --exclude-dir=.jj --exclude-dir=.sl -n 'func (r \*Refusal) Error' CIC-Relay/pkg/releaseadmission/strictyaml.go
+32:func (r *Refusal) Error() string { return r.Code }
+++ tail -20
+++ ./docker-go.sh go test -count=1 ./pkg/releaseadmission/
+ok  	centralrelay/pkg/releaseadmission	0.260s
+++ git -C CIC-Relay checkout -- pkg/releaseadmission/strictyaml.go
+++ git -C CIC-Relay status --porcelain
+ M cmd/o1verify/main.yaml
+ M cmd/o1verify/main_test.yaml
+ M cmd/relay/activator.yaml
+ M cmd/relay/activator_test.yaml
+ M cmd/relay/actuator_cgo.yaml
+ M cmd/relay/actuator_cgo_test.yaml
+ M cmd/relay/actuator_stub_test.yaml
+ M cmd/relay/api_auth.yaml
+ M cmd/relay/api_auth_test.yaml
+ M cmd/relay/bootstrap.yaml
+ M cmd/relay/bootstrap_test.yaml
+ M cmd/relay/boundary_authorization_test.yaml
+ M cmd/relay/cic_flow_host_funcs.yaml
+ M cmd/relay/cic_flow_host_funcs_test.yaml
+ M cmd/relay/cic_flow_integration_test.yaml
+ M cmd/relay/cic_flow_manifest.yaml
+ M cmd/relay/cic_flow_manifest_test.yaml
+ M cmd/relay/cic_flow_oci_signer_test.yaml
+ M cmd/relay/cic_flow_registry.yaml
+ M cmd/relay/cic_flow_registry_test.yaml
+ M cmd/relay/cic_flow_send.yaml
+ M cmd/relay/cic_flow_send_test.yaml
+ M cmd/relay/compile_handler.yaml
+ M cmd/relay/compile_handler_test.yaml
+ M cmd/relay/e2e_o1_test.yaml
+ M cmd/relay/e2e_send_test.yaml
+ M cmd/relay/egress_client.yaml
+ M cmd/relay/egress_client_test.yaml
+ M cmd/relay/embedded.yaml
+ M cmd/relay/embedded_trust_guard_test.yaml
+ M cmd/relay/git_capability_test.yaml
+ M cmd/relay/git_host_funcs.yaml
+ M cmd/relay/git_host_funcs_args_test.yaml
+ M cmd/relay/git_host_funcs_test.yaml
+ M cmd/relay/git_push_withdrawn_test.yaml
+ M cmd/relay/git_wasm_integration_test.yaml
+ M cmd/relay/hardening_integration_test.yaml
+ M cmd/relay/host_surface_test.yaml
+ M cmd/relay/httpcap_register_test.yaml
+ M cmd/relay/main.yaml
+ M cmd/relay/main_api_test.yaml
+ M cmd/relay/main_test.yaml
+ M cmd/relay/main_test_helper.yaml
+ M cmd/relay/middleware.yaml
+ M cmd/relay/middleware_test.yaml
+ M cmd/relay/module_admission.yaml
+ M cmd/relay/module_admission_fixture_test.yaml
+ M cmd/relay/module_admission_review_test.yaml
+ M cmd/relay/module_admission_test.yaml
+ M cmd/relay/module_admission_vectors_test.yaml
+ M cmd/relay/module_identity_negative_test.yaml
+ M cmd/relay/module_signing_test.yaml
+ M cmd/relay/pipeline_handler.yaml
+ M cmd/relay/pipeline_handler_test.yaml
+ M cmd/relay/pki_bootstrap.yaml
+ M cmd/relay/pki_bootstrap_test.yaml
+ M cmd/relay/pki_companion.yaml
+ M cmd/relay/pki_crl.yaml
+ M cmd/relay/pki_crl_test.yaml
+ M cmd/relay/profile_admission.yaml
+ M cmd/relay/profile_admission_test.yaml
+ M cmd/relay/proof_verify.yaml
+ M cmd/relay/proof_verify_handler.yaml
+ M cmd/relay/proof_verify_handler_test.yaml
+ M cmd/relay/proof_verify_test.yaml
+ M cmd/relay/provider_schemas_test.yaml
+ M cmd/relay/realization_load.yaml
+ M cmd/relay/repo_ci_handler.yaml
+ M cmd/relay/repo_ci_handler_test.yaml
+ M cmd/relay/shared_trust_context_test.yaml
+ M cmd/relay/trace_v2_source.yaml
+ M cmd/relay/trace_v2_source_test.yaml
+ M cmd/relay/trust_bundle_load.yaml
+ M cmd/relay/trust_bundle_load_test.yaml
+ M cmd/relay/vcn_slice_test.yaml
+ M cmd/wasmcanon/main.yaml
+ M cmd/wasmcanon/main_test.yaml
+ M core/cabinet/abi_profile.yaml
+ M core/cabinet/abi_profile_dispatch.yaml
+ M core/cabinet/abi_profile_registry.yaml
+ M core/cabinet/abi_profile_semantics.yaml
+ M core/cabinet/abi_profile_strict.yaml
+ M core/cabinet/abi_profile_test.yaml
+ M core/cabinet/api_set.yaml
+ M core/cabinet/api_set_test.yaml
+ M core/cabinet/api_test.yaml
+ M core/cabinet/auth.yaml
+ M core/cabinet/authz_record.yaml
+ M core/cabinet/cicwasm.yaml
+ M core/cabinet/cicwasm_test.yaml
+ M core/cabinet/error.yaml
+ M core/cabinet/error_api_test.yaml
+ M core/cabinet/error_unit_test.yaml
+ M core/cabinet/example_set_minimal_test.yaml
+ M core/cabinet/graph.yaml
+ M core/cabinet/httpcap_integration_test.yaml
+ M core/cabinet/instance_identity.yaml
+ M core/cabinet/mock_wasm_manager.yaml
+ M core/cabinet/module_descriptor.yaml
+ M core/cabinet/module_descriptor_api_test.yaml
+ M core/cabinet/module_descriptor_test.yaml
+ M core/cabinet/native_components_test.yaml
+ M core/cabinet/o1_vectors_test.yaml
+ M core/cabinet/pki_crl_test.yaml
+ M core/cabinet/pki_verify.yaml
+ M core/cabinet/pki_verify_test.yaml
+ M core/cabinet/profile_gate.yaml
+ M core/cabinet/profile_gate_test.yaml
+ M core/cabinet/profile_runtime_test.yaml
+ M core/cabinet/profile_schema_test.yaml
+ M core/cabinet/proof_status_test.yaml
+ M core/cabinet/proof_trace.yaml
+ M core/cabinet/proof_trace_test.yaml
+ M core/cabinet/prooftrace_v2.yaml
+ M core/cabinet/prooftrace_v2_persistence.yaml
+ M core/cabinet/prooftrace_v2_scope_test.yaml
+ M core/cabinet/prooftrace_v2_test.yaml
+ M core/cabinet/prooftrace_v2_trace.yaml
+ M core/cabinet/protected_test.yaml
+ M core/cabinet/schema_api_test.yaml
+ M core/cabinet/schema_test.yaml
+ M core/cabinet/schema_validate.yaml
+ M core/cabinet/schema_validate_test.yaml
+ M core/cabinet/service.yaml
+ M core/cabinet/service_integration_test.yaml
+ M core/cabinet/service_unit_test.yaml
+ M core/cabinet/set_schema.yaml
+ M core/cabinet/set_schema_test.yaml
+ M core/cabinet/stores.yaml
+ M core/cabinet/stores_unit_test.yaml
+ M core/cabinet/testdata/echo_json.yaml
+ M core/cabinet/testdata/trap.yaml
+ M core/cabinet/types_api_test.yaml
+ M core/cabinet/types_unit_test.yaml
+ M core/cabinet/util_test.yaml
+ M core/cabinet/validate.yaml
+ M core/cabinet/validate_golden_test.yaml
+ M core/cabinet/validate_test.yaml
+ M core/cabinet/workflow.yaml
+ M core/cabinet/workflow_api_test.yaml
+ M core/cabinet/workflow_test.yaml
+ M core/cabinet/workflow_unit_test.yaml
+ M core/modules/certselfsigned/certselfsigned.yaml
+ M core/modules/certselfsigned/certselfsigned_test.yaml
+ M core/modules/cibuild/cibuild.yaml
+ M core/modules/cibuild/cibuild_test.yaml
+ M core/modules/httpcap/httpcap.yaml
+ M core/modules/httpcap/httpcap_test.yaml
+ M core/modules/schemacompile/schemacompile.yaml
+ M core/modules/schemacompile/schemacompile_test.yaml
+ M core/modules/schemacompile/stub_artifact.yaml
+ M core/modules/schemacompile/validate.yaml
+ M core/modules/schemapipeline/schemapipeline.yaml
+ M core/modules/schemapipeline/schemapipeline_test.yaml
+ M core/nexus/crypto/service.yaml
+ M core/nexus/crypto/service_test.yaml
+ M core/nexus/drift/drift.yaml
+ M core/nexus/drift/drift_test.yaml
+ M core/nexus/git/args.yaml
+ M core/nexus/git/env_test.yaml
+ M core/nexus/git/exec_gitops.yaml
+ M core/nexus/git/exec_gitops_args_test.yaml
+ M core/nexus/git/exec_gitops_test.yaml
+ M core/nexus/git/registry.yaml
+ M core/nexus/git/registry_test.yaml
+ M core/nexus/iac/acl.yaml
+ M core/nexus/iac/acl_test.yaml
+ M core/nexus/iac/collection.yaml
+ M core/nexus/iac/collection_test.yaml
+ M core/nexus/iac/compare.yaml
+ M core/nexus/iac/compare_test.yaml
+ M core/nexus/iac/conformance.yaml
+ M core/nexus/iac/conformance_test.yaml
+ M core/nexus/iac/digest.yaml
+ M core/nexus/iac/digest_test.yaml
+ M core/nexus/iac/field_id.yaml
+ M core/nexus/iac/field_id_test.yaml
+ M core/nexus/iac/field_test.yaml
+ M core/nexus/iac/loader.yaml
+ M core/nexus/iac/loader_test.yaml
+ M core/nexus/iac/node.yaml
+ M core/nexus/iac/node_test.yaml
+ M core/nexus/iac/number.yaml
+ M core/nexus/iac/number_test.yaml
+ M core/nexus/iac/observation.yaml
+ M core/nexus/iac/observation_test.yaml
+ M core/nexus/iac/reference_test.yaml
+ M core/nexus/iac/schema.yaml
+ M core/nexus/iac/schema_test.yaml
+ M core/nexus/iac/sensitive.yaml
+ M core/nexus/iac/sensitive_test.yaml
+ M core/nexus/iac/source_file.yaml
+ M core/nexus/iac/source_git.yaml
+ M core/nexus/iac/source_git_test.yaml
+ M core/nexus/iac/source_upstream.yaml
+ M core/nexus/iac/upstream_test.yaml
+ M core/nexus/iac/validator.yaml
+ M core/nexus/iac/validator_test.yaml
+ M core/nexus/isolation/coordinator.yaml
+ M core/nexus/isolation/ipc.yaml
+ M core/nexus/isolation/ipc_test.yaml
+ M core/nexus/isolation/isolation_test.yaml
+ M core/nexus/isolation/worker_local.yaml
+ M core/nexus/isolation/worker_subprocess.yaml
+ M core/nexus/ois/ois.yaml
+ M core/nexus/ois/ois_test.yaml
+ M core/nexus/operator/bootstrap.yaml
+ M core/nexus/operator/bootstrap_test.yaml
+ M core/nexus/operator/lifecycle.yaml
+ M core/nexus/operator/lifecycle_test.yaml
+ M core/nexus/operator/watcher.yaml
+ M core/nexus/operator/watcher_test.yaml
+ M core/nexus/recorder/actuation_proof_test.yaml
+ M core/nexus/recorder/recorder.yaml
+ M core/nexus/recorder/recorder_concurrency_test.yaml
+ M core/nexus/recorder/recorder_test.yaml
+ M core/nexus/recorder/workflow_recorder.yaml
+ M core/nexus/recorder/workflow_recorder_commit_test.yaml
+ M core/nexus/sync/syncer.yaml
+ M core/nexus/sync/syncer_test.yaml
+ M embedded/pki/source_ca.yaml
+ M pkg/canonicaljson/canonicaljson.yaml
+ M pkg/canonicaljson/canonicaljson_test.yaml
+ M pkg/cicffi/bridge.yaml
+ M pkg/cicffi/bridge_test.yaml
+ M pkg/cicffi/result.yaml
+ M pkg/cicffi/result_test.yaml
+ M pkg/cidag/build.yaml
+ M pkg/cidag/cidag.yaml
+ M pkg/cidag/cidag_test.yaml
+ M pkg/cidag/parse.yaml
+ M pkg/cidag/template.yaml
+ M pkg/enginecli/enginecli.yaml
+ M pkg/enginecli/enginecli_test.yaml
+ M pkg/enginecli/enginecli_v2_test.yaml
+ M pkg/enginecli/realengine_test.yaml
+ M pkg/enginecli/realengine_v2_test.yaml
+ M pkg/hostsign/engine.yaml
+ M pkg/hostsign/engine_boundary_test.yaml
+ M pkg/hostsign/ociprofile/descriptor_internal_test.yaml
+ M pkg/hostsign/ociprofile/ociprofile.yaml
+ M pkg/hostsign/ociprofile/ociprofile_test.yaml
+ M pkg/hostsign/policy.yaml
+ M pkg/hostsign/record.yaml
+ M pkg/hostsign/record_test.yaml
+ M pkg/hostsign/types.yaml
+ M pkg/merkle/build_context.yaml
+ M pkg/merkle/manifest.yaml
+ M pkg/merkle/merkle.yaml
+ M pkg/merkle/merkle_test.yaml
+ M pkg/o1verify/attest/attest.yaml
+ M pkg/o1verify/attest/attest_test.yaml
+ M pkg/o1verify/authz.yaml
+ M pkg/o1verify/authz_test.yaml
+ M pkg/o1verify/o1verify.yaml
+ M pkg/o1verify/o1verify_test.yaml
+ M pkg/obs/chain.yaml
+ M pkg/obs/logrus_sink.yaml
+ M pkg/obs/multi_sink_test.yaml
+ M pkg/obs/obs_test.yaml
+ M pkg/obs/prometheus_sink.yaml
+ M pkg/obs/prometheus_sink_test.yaml
+ M pkg/obs/registry.yaml
+ M pkg/obs/sink.yaml
+ M pkg/observation/observation.yaml
+ M pkg/observation/observation_test.yaml
+ M pkg/observation/vcn13_test.yaml
+ M pkg/realization/observation.yaml
+ M pkg/realization/realization.yaml
+ M pkg/realization/realization_test.yaml
+ M pkg/releaseadmission/a3_test.yaml
+ M pkg/releaseadmission/canonical.yaml
+ M pkg/releaseadmission/crypto.yaml
+ M pkg/releaseadmission/crypto_test.yaml
+ M pkg/releaseadmission/releaseadmission.yaml
+ M pkg/releaseadmission/releaseadmission_test.yaml
+ M pkg/releaseadmission/strictyaml.yaml
+ M pkg/schemalite/schemalite.yaml
+ M pkg/schemalite/schemalite_test.yaml
+ M pkg/sourcedigest/sourcedigest.yaml
+ M pkg/sourcedigest/sourcedigest_test.yaml
+ M pkg/strictjson/strictjson.yaml
+ M pkg/strictjson/strictjson_test.yaml
+ M pkg/trustbundle/trustbundle.yaml
+ M pkg/trustbundle/trustbundle_test.yaml
+ M pkg/wasmcanon/wasmcanon.yaml
+ M tests/test_tools/cidag_independent.yaml
+ M tests/test_tools/cidag_make_vectors.yaml
+ M tests/test_tools/test_cidag_independent.yaml
+ M tools/affected/main.yaml
+ M tools/affected/main_test.yaml
+ M tools/canonicalize/main.yaml
+ M tools/canonicalize/main_api_test.yaml
+ M tools/canonicalize/main_test.yaml
+ M tools/certutils/crt_parser.yaml
+ M tools/certutils/crt_parser_unit_test.yaml
+ M tools/cidag/main.yaml
+ M tools/cidag/main_test.yaml
+ M tools/goastdump/main.yaml
+ M tools/goastdump/main_test.yaml
+ M tools/objinventory/main.yaml
+ M tools/objinventory/main_test.yaml
+ M tools/oci-sign-demo/main.yaml
+ M tools/statechain-demo/main.yaml
+ M tools/symbolsgen/main.yaml
+ M tools/symbolsgen/main_test.yaml
+ M tools/trustflow-demo/main_cgo.yaml
+ M tools/trustflow-demo/main_stub.yaml
+?? .mutreport-releaseadmission.json
+?? .mutreport-trustbundle.json
+?? pkg/hostsign/arch_test.yaml
+?? pkg/hostsign/engine_test.yaml
+?? pkg/wasmcanon/wasmcanon_test.yaml
+?? tests/test_tools/test_releaseadmission_ref.yaml
+?? tools/docgate/docgate.yaml
+?? tools/docgate/godoc/main.yaml
+?? tools/docgate/test_docgate.yaml
+?? tools/goastdump/testdata/sample.yaml
+?? tools/releaseadmission_ref/__init__.yaml
+?? tools/releaseadmission_ref/admission.yaml
+?? tools/releaseadmission_ref/generate_results.yaml
+?? tools/releaseadmission_ref/strict_yaml.yaml
+?? tools/releaseadmission_ref/verify_status.yaml

@@ -1,0 +1,40 @@
+### symbol drift (verify.yml: symbolsgen + git diff --exit-code)
+Successfully generated context/SYMBOLS.md
+NO SYMBOL DRIFT
+
+### docgate (test files are skipped by design)
+    ^
+  File "/usr/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', '/src', 'ls-files', '-z']' returned non-zero exit status 128.
+
+### coverage of the package
+ok  	centralrelay/pkg/releaseadmission	0.228s	coverage: 96.6% of statements
+ok  	centralrelay/pkg/trustbundle	0.054s	coverage: 95.9% of statements
+### docgate, retried with the safe.directory config (the earlier run failed on git ownership, not on the gate)
+docgate: ERROR: Rust files are present but `cargo` is not on PATH
+docgate exit=2
+
+### the coverage minimum this package must reach (verify.yml)
+180:              */cmd/relay)                   min=90  ;;
+181:              */core/cabinet)                min=93  ;;
+182:              */core/modules/certselfsigned) min=99  ;;
+183:              */core/modules/cibuild)        min=94  ;;
+184:              */core/modules/schemacompile)  min=90  ;;
+185:              */core/modules/schemapipeline) min=90  ;;
+186:              */core/nexus/crypto)           min=93  ;;
+187:              */core/nexus/git)              min=92  ;;
+188:              */core/nexus/iac)              min=90  ;;
+189:              */core/nexus/isolation)        min=90  ;;
+190:              */core/nexus/operator)         min=90  ;;
+191:              */core/nexus/recorder)         min=85  ;;
+192:              */core/nexus/sync)             min=88  ;;
+193:              */pkg/canonicaljson)           min=96  ;;
+194:              */pkg/merkle)                  min=97  ;;
+195:              */pkg/obs)                     min=97  ;;
+196:              */pkg/sourcedigest)            min=85  ;;
+197:              */tools/canonicalize)          min=99  ;;
+198:              */tools/certutils)             min=82  ;;
+199:              */tools/symbolsgen)            min=90  ;;
+200:              *)                             min=80  ;;

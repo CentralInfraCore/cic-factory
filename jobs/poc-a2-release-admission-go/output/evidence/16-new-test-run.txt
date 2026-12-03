@@ -1,0 +1,15 @@
+### gofmt
+(nothing listed = clean)
+
+### go vet
+vet ok
+
+### the new test, verbose
+=== RUN   TestARefusalRendersTheProfileAndItsCategory
+--- PASS: TestARefusalRendersTheProfileAndItsCategory (0.00s)
+PASS
+ok  	centralrelay/pkg/releaseadmission	0.003s
+
+### the whole package
+ok  	centralrelay/pkg/releaseadmission	0.240s
+ok  	centralrelay/pkg/trustbundle	0.047s

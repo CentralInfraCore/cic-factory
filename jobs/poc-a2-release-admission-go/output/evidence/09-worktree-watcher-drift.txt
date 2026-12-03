@@ -1,0 +1,10 @@
+### the watcher that rewrites the companion yaml sidecars in the working tree
+sinkog    340073  5.6  7.5 12189140 2406160 ?    Sl   Dec02  43:48 /home/sinkog/sync/git.partners/CentralInfraCore/MCPs/base/p_venv/bin/python /home/sinkog/sync/git.partners/CentralInfraCore/MCPs/base/mcp-server/kb_watch.py --source /home/sinkog/sync/claude_factory/CIC/workdir --kb-dir /home/sinkog/sync/git.partners/CentralInfraCore/MCPs/cic-relay-mcp/kb_data/pkl
+sinkog    345908  5.6  5.9 12161356 1901292 pts/33 Sl+ Dec02  43:42 /home/sinkog/sync/git.partners/CentralInfraCore/MCPs/base/p_venv/bin/python /home/sinkog/sync/git.partners/CentralInfraCore/MCPs/base/mcp-server/kb_watch.py --source /home/sinkog/sync/claude_factory/CIC/workdir --kb-dir /home/sinkog/sync/git.partners/CentralInfraCore/MCPs/cic-relay-mcp/kb_data/pkl
+sinkog    764592 86.7  6.4 12214728 2057832 pts/37 Sl+ 08:26  43:39 /home/sinkog/sync/git.partners/CentralInfraCore/MCPs/base/p_venv/bin/python /home/sinkog/sync/git.partners/CentralInfraCore/MCPs/base/mcp-server/kb_watch.py --source /home/sinkog/sync/claude_factory/CIC/workdir --kb-dir /home/sinkog/sync/git.partners/CentralInfraCore/MCPs/cic-relay-mcp/kb_data/pkl
+sinkog    797744  333 10.8 10575900 3474936 ?    Sl   09:09  23:46 /home/sinkog/sync/git.partners/CentralInfraCore/MCPs/base/p_venv/bin/python /home/sinkog/sync/git.partners/CentralInfraCore/MCPs/base/mcp-server/kb_watch.py --source /tmp/claude-1000/-home-sinkog-sync-claude-factory-CIC-workdir/7818c813-55e5-4eb0-ae13-ef5b5ecd625e/scratchpad/factory-run --kb-dir /home/sinkog/sync/git.partners/CentralInfraCore/MCPs/cic-relay-mcp/kb_data/pkl
+
+### non-.go drift it caused (count)
+321
+### .go / testdata drift (must be 0)
+0

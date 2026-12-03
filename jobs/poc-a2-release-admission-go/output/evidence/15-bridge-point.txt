@@ -1,0 +1,18 @@
+### the production chain that admits an artifact today (non-test)
+cmd/relay/trust_bundle_load.go:30:// loadTrustBundle admits the operator-pinned trust bundle into pkiAssets. Unset (CIC_TRUST_BUNDLE empty): nothing
+cmd/relay/trust_bundle_load.go:35:func loadTrustBundle(pkiAssets *PKIAssets, logger *logrus.Logger, now time.Time) error {
+cmd/relay/main.go:831:	if err := loadTrustBundle(pkiAssets, logger, time.Now()); err != nil {
+cmd/relay/module_admission.go:382:// admitModuleArtifact decides the trust state of a module whose signer certificate already verified against the
+cmd/relay/module_admission.go:394:func admitModuleArtifact(fsys fs.FS, yamlPath, moduleID, wasmDigestHex string, manifest, rawWasm, executedWasm []byte, cert *x509.Certificate, pkiAssets *PKIAssets, logger *logrus.Entry) (string, string, error) {
+cmd/relay/bootstrap.go:470:			loadErr = loadModule(ctx, svc, fsys, path, content, pkiAssets, maxWasmModuleSize, logger)
+cmd/relay/bootstrap.go:521:func loadModule(ctx context.Context, svc cabinet.Cabinet, fsys fs.FS, yamlPath string, yamlContent []byte, pkiAssets *PKIAssets, maxWasmModuleSize int64, logger *logrus.Logger) error {
+cmd/relay/bootstrap.go:623:		trustState, envelopeDigest, admErr := admitModuleArtifact(fsys, yamlPath, moduleID, calculatedDigest, yamlContent, wasmCode, moduleDesc.WasmCode, cert, pkiAssets, auditLogger)
+
+### where the admitted bundle is produced (non-test)
+cmd/relay/trust_bundle_load.go:78:	adm, err := trustbundle.Admit(raw, pol, st, now)
+cmd/relay/trust_bundle_load.go:82:	if _, err := trustbundle.Commit(statePath, st, adm); err != nil {
+cmd/o1verify/main.go:107:	var adm *trustbundle.Admitted
+cmd/o1verify/main.go:113:		if adm, err = trustbundle.Admit(raw, trustbundle.Policy{PinnedDigest: *bundlePin}, trustbundle.State{}, now); err != nil {
+
+### does any ReleaseStatus head/record source exist in the Relay (non-test)?
+pkg/trustbundle/trustbundle.go:49:// RoleReleaseStatusIssue is the authority a key must hold to issue ReleaseStatus records and heads (O-6): the applicability of a
