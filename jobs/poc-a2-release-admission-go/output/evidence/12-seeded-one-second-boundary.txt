@@ -1,0 +1,50 @@
+=== positive control: unseeded tree ===
+ok  	centralrelay/pkg/releaseadmission	0.030s
+
+########## SEED: S4: STALE_AGE gets 1 s of extra slack (now.Sub(issued) > pol.MaxAge -> > pol.MaxAge+time.Second)
+279:	if now.Sub(issued) > pol.MaxAge+time.Second {
+            	            	actual  : "ADMIT"
+            	            	
+            	            	Diff:
+            	            	--- Expected
+            	            	+++ Actual
+            	            	@@ -1 +1 @@
+            	            	-STALE_AGE
+            	            	+ADMIT
+            	Test:       	TestAdmissionVectorsMatchTheReference/AD20
+FAIL
+FAIL	centralrelay/pkg/releaseadmission	0.033s
+FAIL
+
+########## SEED: S5: NOT_YET_VALID gets 1 s of extra skew (now.Add(Skew) -> now.Add(Skew+time.Second))
+273:	if issued.After(now.Add(Skew+time.Second)) {
+            	            	actual  : "ADMIT"
+            	            	
+            	            	Diff:
+            	            	--- Expected
+            	            	+++ Actual
+            	            	@@ -1 +1 @@
+            	            	-NOT_YET_VALID
+            	            	+ADMIT
+            	Test:       	TestAdmissionVectorsMatchTheReference/AD22
+FAIL
+FAIL	centralrelay/pkg/releaseadmission	0.029s
+FAIL
+
+########## SEED: S6: STALE_EXPIRED gets 1 s of extra slack (now.After(validUntil) -> now.After(validUntil.Add(time.Second)))
+276:	if now.After(validUntil.Add(time.Second)) {
+        	            	actual  : "OK"
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-STALE_EXPIRED
+        	            	+OK
+        	Test:       	TestHeadChecksAreFailClosed
+FAIL
+FAIL	centralrelay/pkg/releaseadmission	0.034s
+FAIL
+
+=== tree restored ===
+0

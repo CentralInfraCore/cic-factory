@@ -1,0 +1,40 @@
+### the repo's companion generator, run outside its py-builder image, is LOSSY: it deletes existing entries
+### (recorded so the hand-written minimal addition below is justified, and NOT committed)
+ pkg/releaseadmission/releaseadmission_test.yaml | 40 +++----------------------
+ 1 file changed, 4 insertions(+), 36 deletions(-)
+-  - Decode
+-- name: Verify
+-  kind: method
+-  receiver: abstractVerifier
+-  description: ''
+-  references: []
+-  calls: []
+-  - ParseTS
+-  - Float64
+-  - Applicability
+-  - CheckHead
+-  - String
+-  calls: []
+-  - ParseBundle
+-  - Admit
+-  - AcceptRotation
+-  - ParseBundle
+-  - Admit
+-  - CanonicalDigest
+-  - Decode
+-  - CanonicalDigest
+-  calls: []
+-  - ParseTS
+-  - RootDigest
+-  - CheckHead
+-  - RootDigest
+-  - Applicability
+-  - Admit
+-  - Digest
+-  - ParseBundle
+-  - Applicability
+-  - Digest
+-  - ParseBundle
+-  - ContentDigest
+-  - Decode
+-  - ContentDigest

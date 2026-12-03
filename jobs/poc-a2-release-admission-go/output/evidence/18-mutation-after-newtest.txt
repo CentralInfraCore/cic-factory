@@ -1,0 +1,8 @@
+### gremlins_gate.py (the Relay's own ratchet), after the new test
+ok   ./pkg/releaseadmission: killed 137, timed out 0, lived 0, not covered 1; efficacy 100.00 (need 90.0), coverage 99.28 (need 90.0) [default]
+
+### per-mutant: is strictyaml.go:32 still NOT COVERED?
+ NOT COVERED ARITHMETIC_BASE at releaseadmission.go:41:11
+      KILLED ARITHMETIC_BASE at strictyaml.go:32:57
+Killed: 137, Lived: 0, Not covered: 1
+Timed out: 0, Not viable: 0, Skipped: 0

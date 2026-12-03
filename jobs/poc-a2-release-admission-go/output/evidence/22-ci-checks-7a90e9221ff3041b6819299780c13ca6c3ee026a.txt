@@ -1,0 +1,42 @@
+### pushed head SHA
+7a90e9221ff3041b6819299780c13ca6c3ee026a
+
+### the branch head on the remote
+7a90e9221ff3041b6819299780c13ca6c3ee026a	refs/heads/feature/poc-a2-release-admission-go
+
+### the PR
+{"baseRefName":"integration/o1","headRefName":"feature/poc-a2-release-admission-go","headRefOid":"7a90e9221ff3041b6819299780c13ca6c3ee026a","isDraft":true,"number":243,"state":"OPEN","url":"https://github.com/CentralInfraCore/CIC_Relay/pull/243"}
+
+### EVERY check-run on the commit, with its headSha (the AC-A2-G6 binding)
+baseline-guard	completed	success	headSha=7a90e9221ff3041b6819299780c13ca6c3ee026a
+completeness	completed	success	headSha=7a90e9221ff3041b6819299780c13ca6c3ee026a
+coverage	completed	success	headSha=7a90e9221ff3041b6819299780c13ca6c3ee026a
+docgate	completed	success	headSha=7a90e9221ff3041b6819299780c13ca6c3ee026a
+evaluator-boundary	completed	success	headSha=7a90e9221ff3041b6819299780c13ca6c3ee026a
+ffi	completed	success	headSha=7a90e9221ff3041b6819299780c13ca6c3ee026a
+go (chunk 0)	completed	success	headSha=7a90e9221ff3041b6819299780c13ca6c3ee026a
+manifest	completed	success	headSha=7a90e9221ff3041b6819299780c13ca6c3ee026a
+mutation-pr	completed	success	headSha=7a90e9221ff3041b6819299780c13ca6c3ee026a
+object-evidence	completed	success	headSha=7a90e9221ff3041b6819299780c13ca6c3ee026a
+plan	completed	success	headSha=7a90e9221ff3041b6819299780c13ca6c3ee026a
+producer-to-admission	completed	success	headSha=7a90e9221ff3041b6819299780c13ca6c3ee026a
+python	completed	success	headSha=7a90e9221ff3041b6819299780c13ca6c3ee026a
+rust	completed	failure	headSha=7a90e9221ff3041b6819299780c13ca6c3ee026a
+rust (shard ${{ matrix.shard }}/${{ needs.plan.outputs.rust_shards }})	completed	skipped	headSha=7a90e9221ff3041b6819299780c13ca6c3ee026a
+verify	completed	success	headSha=7a90e9221ff3041b6819299780c13ca6c3ee026a
+
+### do all check-runs carry the pushed SHA?
+["7a90e9221ff3041b6819299780c13ca6c3ee026a"]
+
+### conclusion histogram
+{"failure":1,"skipped":1,"success":14}
+
+### the one failure, and why it is not mine
+diff vs base (complete):
+pkg/releaseadmission/releaseadmission_test.go
+pkg/releaseadmission/releaseadmission_test.yaml
+Rust inputs touched by this branch:
+0
+the base commit 44ec7c6 verify.yml run of 2026-11-30: success (run 46490351263)
+cargo-deny error: 'error[yanked]: detected yanked crate (try cargo update -p pin-project-lite)'
+the base's committed Cargo.lock pins pin-project-lite 0.2.17; crates.io now marks 0.2.12-0.2.18 YANKED, only 0.2.19 is ok

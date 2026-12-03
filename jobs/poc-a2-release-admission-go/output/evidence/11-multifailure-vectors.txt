@@ -1,0 +1,15 @@
+admission n= 37
+ failing-claim-count histogram: {0: 10, 1: 15, 2: 10, 3: 1, 4: 1}
+ vectors with >=2 failing claims: 12
+    ('AD07', ['freshness', 'applicability'], 'INVALID_ISSUER')
+    ('AD12', ['identity', 'applicability'], 'CONTENT_DIGEST_UNDETERMINED')
+    ('AD13', ['bundle', 'authenticity', 'freshness', 'applicability'], 'BUNDLE_STALE')
+    ('AD14', ['authenticity', 'freshness', 'applicability'], 'SIGNATURE_INVALID')
+    ('AD15', ['freshness', 'applicability'], 'STALE_AGE')
+    ('AD18', ['freshness', 'applicability'], 'STALE_EXPIRED')
+    ('AD20', ['freshness', 'applicability'], 'STALE_AGE')
+    ('AD22', ['freshness', 'applicability'], 'NOT_YET_VALID')
+    ('AD30', ['freshness', 'applicability'], 'UNVERIFIED_FRESHNESS')
+    ('AD31', ['freshness', 'applicability'], 'REPLAY')
+    ('AD32', ['freshness', 'applicability'], 'BAD_CHAIN')
+    ('AD36', ['bundle', 'authenticity'], 'BUNDLE_INVALID')

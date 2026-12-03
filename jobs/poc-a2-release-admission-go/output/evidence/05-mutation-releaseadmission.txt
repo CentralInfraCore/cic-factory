@@ -1,0 +1,1 @@
+ok   ./pkg/releaseadmission: killed 136, timed out 0, lived 0, not covered 2; efficacy 100.00 (need 90.0), coverage 98.55 (need 90.0) [default]
