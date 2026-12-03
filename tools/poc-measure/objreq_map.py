@@ -48,7 +48,16 @@ def element_path(field, key_names, record, key_types):
     parts = []
     for name in key_names:
         v = record[name]
-        parts.append("%s=%s" % (name, str(v) if key_types[name] == "integer" else _json_string(v)))
+        if name not in record:
+            raise ValueError("%s: an element without its key %s" % (field, name))
+        if key_types[name] == "integer":
+            if not isinstance(v, int) or isinstance(v, bool):
+                raise ValueError("%s: key %s is not an integer" % (field, name))
+            parts.append("%s=%d" % (name, v))
+        else:
+            if not isinstance(v, str):
+                raise ValueError("%s: key %s is not a string" % (field, name))
+            parts.append("%s=%s" % (name, _json_string(v)))
     return "$.%s[{%s}]" % (field, ",".join(parts))
 
 
@@ -63,6 +72,8 @@ def schema_shape(schema_text):
             items = n["item_fields"]
             keys = [f["name"] for f in items if f.get("role") == "key"]
             types = {f["name"]: f["scalar_type"] for f in items if f.get("role") == "key"}
+            if not keys or any(t not in ("string", "integer") for t in types.values()):
+                raise ValueError("%s: a list without a key, or a key of an unsupported type" % n["name"])
             shape[n["name"]] = ("list", {"keys": keys, "key_types": types, "fields": [f["name"] for f in items]})
         else:
             raise ValueError("%s: a shape the map does not cover (%s)" % (n["name"], n.get("shape_type")))
@@ -73,6 +84,9 @@ def map_object(schema_text, projection):
     """Returns (intent, plan, leaf_paths): the intent member, the plan member and the observation paths of the intent."""
     shape = schema_shape(schema_text)
     intent, scalars, collections, leaves = {}, [], [], []
+    names = [f["key"] for f in projection["fields"]]
+    if len(set(names)) != len(names):
+        raise ValueError("a field is repeated")
     for f in sorted(projection["fields"], key=lambda x: x["key"]):
         key = f["key"]
         kind, desc = shape[key]
@@ -93,8 +107,12 @@ def map_object(schema_text, projection):
             }
         )
         records = f["value"] if has_value else []
+        if not isinstance(records, list):
+            raise ValueError("%s: the value of a list is not a list" % key)
         intent[key] = records
         for rec in records:
+            if not isinstance(rec, dict) or any(n not in desc["fields"] for n in rec):
+                raise ValueError("%s: an element that is not an object of the schema's fields" % key)
             base = element_path(key, desc["keys"], rec, desc["key_types"])
             for n in desc["fields"]:
                 if n not in desc["keys"] and n in rec:
@@ -116,6 +134,12 @@ def plan_paths(schema_text, projection):
             base = element_path(f["key"], desc["keys"], rec, desc["key_types"])
             out.extend("%s.%s" % (base, n) for n in desc["fields"] if n not in desc["keys"])
     return out
+
+
+def canonical(intent, plan, leaves, plan_paths):
+    """The byte form both implementations must agree on: sorted keys, no spaces, characters as they are."""
+    doc = {"intent": intent, "plan": plan, "leaf_paths": leaves, "plan_paths": plan_paths}
+    return json.dumps(doc, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 
 
 def build_request(schema_text, projection, observed, observation):

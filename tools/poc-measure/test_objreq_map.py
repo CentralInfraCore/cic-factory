@@ -21,15 +21,21 @@ class Vectors(unittest.TestCase):
 
     def test_positive_vectors_reproduce(self):
         """Intent, plan, observation paths and plan paths equal the recorded ones."""
-        self.assertEqual(len(VECTORS["positive"]), 7)
+        self.assertEqual(len(VECTORS["positive"]), 8)
         for v in VECTORS["positive"]:
             intent, plan, leaves = M.map_object(v["schema"], v["projection"])
             got = {"intent": intent, "plan": plan, "leaf_paths": leaves, "plan_paths": M.plan_paths(v["schema"], v["projection"])}
             self.assertEqual(got, v["expect"], v["id"])
 
+    def test_the_canonical_bytes_are_reproduced(self):
+        """The canonical document of every positive vector is the one the Go implementation must reproduce byte for byte."""
+        for v in VECTORS["positive"]:
+            intent, plan, leaves = M.map_object(v["schema"], v["projection"])
+            self.assertEqual(M.canonical(intent, plan, leaves, M.plan_paths(v["schema"], v["projection"])), v["canonical"], v["id"])
+
     def test_negative_vectors_are_refused(self):
         """A shape or a field the map does not cover is an error, never a partial request."""
-        self.assertGreaterEqual(len(VECTORS["negative"]), 3)
+        self.assertEqual(len(VECTORS["negative"]), 10)
         for v in VECTORS["negative"]:
             with self.assertRaises((ValueError, KeyError), msg=v["id"]):
                 M.map_object(v["schema"], v["projection"])

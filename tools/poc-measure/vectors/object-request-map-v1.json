@@ -52,10 +52,134 @@
     ]
    },
    "schema": "spec:\n  identity:\n    atomic_ref: \"cic:core:Identity@v0.2.0\"\n    kind: Demo\n    namespace: \"cic:demo\"\n    version: v1.0.0\n  config_surface:\n    aggregate_ref: \"cic:core:ConfigSurface@v0.2.0\"\n    nodes:\n      - name: type\n        shape_type: scalar\n        scalar_type: string\n        mandatory: true\n      - name: note\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n      - name: label\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n        default: x\n      - name: routes\n        shape_type: collection\n        collection_variant: list\n        optional: true\n        item_fields:\n          - name: to\n            shape_type: scalar\n            scalar_type: string\n            role: key\n          - name: via\n            shape_type: scalar\n            scalar_type: string\n            optional: true\n          - name: metric\n            shape_type: scalar\n            scalar_type: integer\n            optional: true\n            default: 100\n"
+  },
+  {
+   "expect": {
+    "refused": true
+   },
+   "id": "refused.element-field-not-in-schema",
+   "projection": {
+    "fields": [
+     {
+      "key": "routes",
+      "provenance": "authored",
+      "value": [
+       {
+        "nope": "x",
+        "to": "a"
+       }
+      ]
+     }
+    ]
+   },
+   "schema": "spec:\n  identity:\n    atomic_ref: \"cic:core:Identity@v0.2.0\"\n    kind: Demo\n    namespace: \"cic:demo\"\n    version: v1.0.0\n  config_surface:\n    aggregate_ref: \"cic:core:ConfigSurface@v0.2.0\"\n    nodes:\n      - name: type\n        shape_type: scalar\n        scalar_type: string\n        mandatory: true\n      - name: note\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n      - name: label\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n        default: x\n      - name: routes\n        shape_type: collection\n        collection_variant: list\n        optional: true\n        item_fields:\n          - name: to\n            shape_type: scalar\n            scalar_type: string\n            role: key\n          - name: via\n            shape_type: scalar\n            scalar_type: string\n            optional: true\n          - name: metric\n            shape_type: scalar\n            scalar_type: integer\n            optional: true\n            default: 100\n"
+  },
+  {
+   "expect": {
+    "refused": true
+   },
+   "id": "refused.repeated-field",
+   "projection": {
+    "fields": [
+     {
+      "key": "type",
+      "value": "t"
+     },
+     {
+      "key": "type",
+      "value": "u"
+     }
+    ]
+   },
+   "schema": "spec:\n  identity:\n    atomic_ref: \"cic:core:Identity@v0.2.0\"\n    kind: Demo\n    namespace: \"cic:demo\"\n    version: v1.0.0\n  config_surface:\n    aggregate_ref: \"cic:core:ConfigSurface@v0.2.0\"\n    nodes:\n      - name: type\n        shape_type: scalar\n        scalar_type: string\n        mandatory: true\n      - name: note\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n      - name: label\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n        default: x\n      - name: routes\n        shape_type: collection\n        collection_variant: list\n        optional: true\n        item_fields:\n          - name: to\n            shape_type: scalar\n            scalar_type: string\n            role: key\n          - name: via\n            shape_type: scalar\n            scalar_type: string\n            optional: true\n          - name: metric\n            shape_type: scalar\n            scalar_type: integer\n            optional: true\n            default: 100\n"
+  },
+  {
+   "expect": {
+    "refused": true
+   },
+   "id": "refused.element-without-key",
+   "projection": {
+    "fields": [
+     {
+      "key": "routes",
+      "value": [
+       {
+        "via": "g"
+       }
+      ]
+     }
+    ]
+   },
+   "schema": "spec:\n  identity:\n    atomic_ref: \"cic:core:Identity@v0.2.0\"\n    kind: Demo\n    namespace: \"cic:demo\"\n    version: v1.0.0\n  config_surface:\n    aggregate_ref: \"cic:core:ConfigSurface@v0.2.0\"\n    nodes:\n      - name: type\n        shape_type: scalar\n        scalar_type: string\n        mandatory: true\n      - name: note\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n      - name: label\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n        default: x\n      - name: routes\n        shape_type: collection\n        collection_variant: list\n        optional: true\n        item_fields:\n          - name: to\n            shape_type: scalar\n            scalar_type: string\n            role: key\n          - name: via\n            shape_type: scalar\n            scalar_type: string\n            optional: true\n          - name: metric\n            shape_type: scalar\n            scalar_type: integer\n            optional: true\n            default: 100\n"
+  },
+  {
+   "expect": {
+    "refused": true
+   },
+   "id": "refused.list-value-not-a-list",
+   "projection": {
+    "fields": [
+     {
+      "key": "routes",
+      "value": "x"
+     }
+    ]
+   },
+   "schema": "spec:\n  identity:\n    atomic_ref: \"cic:core:Identity@v0.2.0\"\n    kind: Demo\n    namespace: \"cic:demo\"\n    version: v1.0.0\n  config_surface:\n    aggregate_ref: \"cic:core:ConfigSurface@v0.2.0\"\n    nodes:\n      - name: type\n        shape_type: scalar\n        scalar_type: string\n        mandatory: true\n      - name: note\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n      - name: label\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n        default: x\n      - name: routes\n        shape_type: collection\n        collection_variant: list\n        optional: true\n        item_fields:\n          - name: to\n            shape_type: scalar\n            scalar_type: string\n            role: key\n          - name: via\n            shape_type: scalar\n            scalar_type: string\n            optional: true\n          - name: metric\n            shape_type: scalar\n            scalar_type: integer\n            optional: true\n            default: 100\n"
+  },
+  {
+   "expect": {
+    "refused": true
+   },
+   "id": "refused.list-without-key",
+   "projection": {
+    "fields": [
+     {
+      "key": "type",
+      "value": "t"
+     }
+    ]
+   },
+   "schema": "spec:\n  identity:\n    atomic_ref: \"cic:core:Identity@v0.2.0\"\n    kind: Demo\n    namespace: \"cic:demo\"\n    version: v1.0.0\n  config_surface:\n    aggregate_ref: \"cic:core:ConfigSurface@v0.2.0\"\n    nodes:\n      - name: type\n        shape_type: scalar\n        scalar_type: string\n        mandatory: true\n      - name: note\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n      - name: label\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n        default: x\n      - name: routes\n        shape_type: collection\n        collection_variant: list\n        optional: true\n        item_fields:\n          - name: to\n            shape_type: scalar\n            scalar_type: string\n            role: plain\n          - name: via\n            shape_type: scalar\n            scalar_type: string\n            optional: true\n          - name: metric\n            shape_type: scalar\n            scalar_type: integer\n            optional: true\n            default: 100\n"
+  },
+  {
+   "expect": {
+    "refused": true
+   },
+   "id": "refused.integer-key-not-integer",
+   "projection": {
+    "fields": [
+     {
+      "key": "routes",
+      "value": [
+       {
+        "to": 1.5
+       }
+      ]
+     }
+    ]
+   },
+   "schema": "spec:\n  identity:\n    atomic_ref: \"cic:core:Identity@v0.2.0\"\n    kind: Demo\n    namespace: \"cic:demo\"\n    version: v1.0.0\n  config_surface:\n    aggregate_ref: \"cic:core:ConfigSurface@v0.2.0\"\n    nodes:\n      - name: type\n        shape_type: scalar\n        scalar_type: string\n        mandatory: true\n      - name: note\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n      - name: label\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n        default: x\n      - name: routes\n        shape_type: collection\n        collection_variant: list\n        optional: true\n        item_fields:\n          - name: to\n            shape_type: scalar\n            scalar_type: integer\n            role: key\n          - name: via\n            shape_type: scalar\n            scalar_type: string\n            optional: true\n          - name: metric\n            shape_type: scalar\n            scalar_type: integer\n            optional: true\n            default: 100\n"
+  },
+  {
+   "expect": {
+    "refused": true
+   },
+   "id": "refused.key-of-unsupported-type",
+   "projection": {
+    "fields": [
+     {
+      "key": "type",
+      "value": "t"
+     }
+    ]
+   },
+   "schema": "spec:\n  identity:\n    atomic_ref: \"cic:core:Identity@v0.2.0\"\n    kind: Demo\n    namespace: \"cic:demo\"\n    version: v1.0.0\n  config_surface:\n    aggregate_ref: \"cic:core:ConfigSurface@v0.2.0\"\n    nodes:\n      - name: type\n        shape_type: scalar\n        scalar_type: string\n        mandatory: true\n      - name: note\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n      - name: label\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n        default: x\n      - name: ports\n        shape_type: collection\n        collection_variant: list\n        optional: true\n        item_fields:\n          - name: port\n            shape_type: scalar\n            scalar_type: boolean\n            role: key\n          - name: zone\n            shape_type: scalar\n            scalar_type: string\n            role: key\n          - name: proto\n            shape_type: scalar\n            scalar_type: string\n            optional: true\n"
   }
  ],
  "positive": [
   {
+   "canonical": "{\"intent\":{\"label\":\"x\",\"type\":\"t\"},\"leaf_paths\":[\"$.label\",\"$.type\"],\"plan\":{\"collections\":[],\"scalars\":[{\"compare\":\"exact\",\"path\":\"$.label\"},{\"compare\":\"exact\",\"path\":\"$.type\"}]},\"plan_paths\":[\"$.label\",\"$.type\"]}",
    "expect": {
     "intent": {
      "label": "x",
@@ -103,6 +227,7 @@
    "schema": "spec:\n  identity:\n    atomic_ref: \"cic:core:Identity@v0.2.0\"\n    kind: Demo\n    namespace: \"cic:demo\"\n    version: v1.0.0\n  config_surface:\n    aggregate_ref: \"cic:core:ConfigSurface@v0.2.0\"\n    nodes:\n      - name: type\n        shape_type: scalar\n        scalar_type: string\n        mandatory: true\n      - name: note\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n      - name: label\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n        default: x\n      - name: routes\n        shape_type: collection\n        collection_variant: list\n        optional: true\n        item_fields:\n          - name: to\n            shape_type: scalar\n            scalar_type: string\n            role: key\n          - name: via\n            shape_type: scalar\n            scalar_type: string\n            optional: true\n          - name: metric\n            shape_type: scalar\n            scalar_type: integer\n            optional: true\n            default: 100\n"
   },
   {
+   "canonical": "{\"intent\":{\"label\":\"x\",\"routes\":[{\"metric\":100,\"to\":\"10.0.0.0/8\",\"via\":\"g\"},{\"metric\":100,\"to\":\"192.168.0.0/16\"}],\"type\":\"t\"},\"leaf_paths\":[\"$.label\",\"$.routes[{to=\\\"10.0.0.0/8\\\"}].via\",\"$.routes[{to=\\\"10.0.0.0/8\\\"}].metric\",\"$.routes[{to=\\\"192.168.0.0/16\\\"}].metric\",\"$.type\"],\"plan\":{\"collections\":[{\"elements\":[{\"compare\":\"exact\",\"path\":\"$.via\"},{\"compare\":\"exact\",\"path\":\"$.metric\"}],\"keys\":[{\"name\":\"to\",\"type\":\"string\"}],\"path\":\"$.routes\"}],\"scalars\":[{\"compare\":\"exact\",\"path\":\"$.label\"},{\"compare\":\"exact\",\"path\":\"$.type\"}]},\"plan_paths\":[\"$.label\",\"$.routes[{to=\\\"10.0.0.0/8\\\"}].via\",\"$.routes[{to=\\\"10.0.0.0/8\\\"}].metric\",\"$.routes[{to=\\\"192.168.0.0/16\\\"}].via\",\"$.routes[{to=\\\"192.168.0.0/16\\\"}].metric\",\"$.type\"]}",
    "expect": {
     "intent": {
      "label": "x",
@@ -204,6 +329,7 @@
    "schema": "spec:\n  identity:\n    atomic_ref: \"cic:core:Identity@v0.2.0\"\n    kind: Demo\n    namespace: \"cic:demo\"\n    version: v1.0.0\n  config_surface:\n    aggregate_ref: \"cic:core:ConfigSurface@v0.2.0\"\n    nodes:\n      - name: type\n        shape_type: scalar\n        scalar_type: string\n        mandatory: true\n      - name: note\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n      - name: label\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n        default: x\n      - name: routes\n        shape_type: collection\n        collection_variant: list\n        optional: true\n        item_fields:\n          - name: to\n            shape_type: scalar\n            scalar_type: string\n            role: key\n          - name: via\n            shape_type: scalar\n            scalar_type: string\n            optional: true\n          - name: metric\n            shape_type: scalar\n            scalar_type: integer\n            optional: true\n            default: 100\n"
   },
   {
+   "canonical": "{\"intent\":{\"label\":\"x\",\"routes\":[{\"metric\":100,\"to\":\"10.0.0.0/8\",\"via\":\"g\"},{\"metric\":100,\"to\":\"192.168.0.0/16\"}],\"type\":\"t\"},\"leaf_paths\":[\"$.label\",\"$.routes[{to=\\\"10.0.0.0/8\\\"}].via\",\"$.routes[{to=\\\"10.0.0.0/8\\\"}].metric\",\"$.routes[{to=\\\"192.168.0.0/16\\\"}].metric\",\"$.type\"],\"plan\":{\"collections\":[{\"elements\":[{\"compare\":\"exact\",\"path\":\"$.via\"},{\"compare\":\"exact\",\"path\":\"$.metric\"}],\"keys\":[{\"name\":\"to\",\"type\":\"string\"}],\"path\":\"$.routes\"}],\"scalars\":[{\"compare\":\"exact\",\"path\":\"$.label\"},{\"compare\":\"exact\",\"path\":\"$.type\"}]},\"plan_paths\":[\"$.label\",\"$.routes[{to=\\\"10.0.0.0/8\\\"}].via\",\"$.routes[{to=\\\"10.0.0.0/8\\\"}].metric\",\"$.routes[{to=\\\"192.168.0.0/16\\\"}].via\",\"$.routes[{to=\\\"192.168.0.0/16\\\"}].metric\",\"$.type\"]}",
    "expect": {
     "intent": {
      "label": "x",
@@ -305,6 +431,7 @@
    "schema": "spec:\n  identity:\n    atomic_ref: \"cic:core:Identity@v0.2.0\"\n    kind: Demo\n    namespace: \"cic:demo\"\n    version: v1.0.0\n  config_surface:\n    aggregate_ref: \"cic:core:ConfigSurface@v0.2.0\"\n    nodes:\n      - name: type\n        shape_type: scalar\n        scalar_type: string\n        mandatory: true\n      - name: note\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n      - name: label\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n        default: x\n      - name: routes\n        shape_type: collection\n        collection_variant: list\n        optional: true\n        item_fields:\n          - name: to\n            shape_type: scalar\n            scalar_type: string\n            role: key\n          - name: via\n            shape_type: scalar\n            scalar_type: string\n            optional: true\n          - name: metric\n            shape_type: scalar\n            scalar_type: integer\n            optional: true\n            default: 100\n"
   },
   {
+   "canonical": "{\"intent\":{\"label\":\"x\",\"routes\":[],\"type\":\"t\"},\"leaf_paths\":[\"$.label\",\"$.type\"],\"plan\":{\"collections\":[{\"elements\":[{\"compare\":\"exact\",\"path\":\"$.via\"},{\"compare\":\"exact\",\"path\":\"$.metric\"}],\"keys\":[{\"name\":\"to\",\"type\":\"string\"}],\"path\":\"$.routes\"}],\"scalars\":[{\"compare\":\"exact\",\"path\":\"$.label\"},{\"compare\":\"exact\",\"path\":\"$.note\"},{\"compare\":\"exact\",\"path\":\"$.type\"}]},\"plan_paths\":[\"$.label\",\"$.note\",\"$.type\"]}",
    "expect": {
     "intent": {
      "label": "x",
@@ -388,6 +515,7 @@
    "schema": "spec:\n  identity:\n    atomic_ref: \"cic:core:Identity@v0.2.0\"\n    kind: Demo\n    namespace: \"cic:demo\"\n    version: v1.0.0\n  config_surface:\n    aggregate_ref: \"cic:core:ConfigSurface@v0.2.0\"\n    nodes:\n      - name: type\n        shape_type: scalar\n        scalar_type: string\n        mandatory: true\n      - name: note\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n      - name: label\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n        default: x\n      - name: routes\n        shape_type: collection\n        collection_variant: list\n        optional: true\n        item_fields:\n          - name: to\n            shape_type: scalar\n            scalar_type: string\n            role: key\n          - name: via\n            shape_type: scalar\n            scalar_type: string\n            optional: true\n          - name: metric\n            shape_type: scalar\n            scalar_type: integer\n            optional: true\n            default: 100\n"
   },
   {
+   "canonical": "{\"intent\":{\"label\":\"x\",\"routes\":[],\"type\":\"t\"},\"leaf_paths\":[\"$.label\",\"$.type\"],\"plan\":{\"collections\":[{\"elements\":[{\"compare\":\"exact\",\"path\":\"$.via\"},{\"compare\":\"exact\",\"path\":\"$.metric\"}],\"keys\":[{\"name\":\"to\",\"type\":\"string\"}],\"path\":\"$.routes\"}],\"scalars\":[{\"compare\":\"exact\",\"path\":\"$.label\"},{\"compare\":\"exact\",\"path\":\"$.type\"}]},\"plan_paths\":[\"$.label\",\"$.type\"]}",
    "expect": {
     "intent": {
      "label": "x",
@@ -462,6 +590,7 @@
    "schema": "spec:\n  identity:\n    atomic_ref: \"cic:core:Identity@v0.2.0\"\n    kind: Demo\n    namespace: \"cic:demo\"\n    version: v1.0.0\n  config_surface:\n    aggregate_ref: \"cic:core:ConfigSurface@v0.2.0\"\n    nodes:\n      - name: type\n        shape_type: scalar\n        scalar_type: string\n        mandatory: true\n      - name: note\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n      - name: label\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n        default: x\n      - name: routes\n        shape_type: collection\n        collection_variant: list\n        optional: true\n        item_fields:\n          - name: to\n            shape_type: scalar\n            scalar_type: string\n            role: key\n          - name: via\n            shape_type: scalar\n            scalar_type: string\n            optional: true\n          - name: metric\n            shape_type: scalar\n            scalar_type: integer\n            optional: true\n            default: 100\n"
   },
   {
+   "canonical": "{\"intent\":{\"label\":\"x\",\"routes\":[{\"metric\":100,\"to\":\"a\"}],\"type\":\"t\"},\"leaf_paths\":[\"$.label\",\"$.routes[{to=\\\"a\\\"}].metric\",\"$.type\"],\"plan\":{\"collections\":[{\"elements\":[{\"compare\":\"exact\",\"path\":\"$.via\"},{\"compare\":\"exact\",\"path\":\"$.metric\"}],\"keys\":[{\"name\":\"to\",\"type\":\"string\"}],\"path\":\"$.routes\"}],\"scalars\":[{\"compare\":\"exact\",\"path\":\"$.label\"},{\"compare\":\"exact\",\"path\":\"$.type\"}]},\"plan_paths\":[\"$.label\",\"$.routes[{to=\\\"a\\\"}].via\",\"$.routes[{to=\\\"a\\\"}].metric\",\"$.type\"]}",
    "expect": {
     "intent": {
      "label": "x",
@@ -549,6 +678,7 @@
    "schema": "spec:\n  identity:\n    atomic_ref: \"cic:core:Identity@v0.2.0\"\n    kind: Demo\n    namespace: \"cic:demo\"\n    version: v1.0.0\n  config_surface:\n    aggregate_ref: \"cic:core:ConfigSurface@v0.2.0\"\n    nodes:\n      - name: type\n        shape_type: scalar\n        scalar_type: string\n        mandatory: true\n      - name: note\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n      - name: label\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n        default: x\n      - name: routes\n        shape_type: collection\n        collection_variant: list\n        optional: true\n        item_fields:\n          - name: to\n            shape_type: scalar\n            scalar_type: string\n            role: key\n          - name: via\n            shape_type: scalar\n            scalar_type: string\n            optional: true\n          - name: metric\n            shape_type: scalar\n            scalar_type: integer\n            optional: true\n            default: 100\n"
   },
   {
+   "canonical": "{\"intent\":{\"label\":\"x\",\"routes\":[{\"metric\":100,\"to\":\"a\\\"b\\\\c\"}],\"type\":\"t\"},\"leaf_paths\":[\"$.label\",\"$.routes[{to=\\\"a\\\\\\\"b\\\\\\\\c\\\"}].metric\",\"$.type\"],\"plan\":{\"collections\":[{\"elements\":[{\"compare\":\"exact\",\"path\":\"$.via\"},{\"compare\":\"exact\",\"path\":\"$.metric\"}],\"keys\":[{\"name\":\"to\",\"type\":\"string\"}],\"path\":\"$.routes\"}],\"scalars\":[{\"compare\":\"exact\",\"path\":\"$.label\"},{\"compare\":\"exact\",\"path\":\"$.type\"}]},\"plan_paths\":[\"$.label\",\"$.routes[{to=\\\"a\\\\\\\"b\\\\\\\\c\\\"}].via\",\"$.routes[{to=\\\"a\\\\\\\"b\\\\\\\\c\\\"}].metric\",\"$.type\"]}",
    "expect": {
     "intent": {
      "label": "x",
@@ -634,6 +764,89 @@
     ]
    },
    "schema": "spec:\n  identity:\n    atomic_ref: \"cic:core:Identity@v0.2.0\"\n    kind: Demo\n    namespace: \"cic:demo\"\n    version: v1.0.0\n  config_surface:\n    aggregate_ref: \"cic:core:ConfigSurface@v0.2.0\"\n    nodes:\n      - name: type\n        shape_type: scalar\n        scalar_type: string\n        mandatory: true\n      - name: note\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n      - name: label\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n        default: x\n      - name: routes\n        shape_type: collection\n        collection_variant: list\n        optional: true\n        item_fields:\n          - name: to\n            shape_type: scalar\n            scalar_type: string\n            role: key\n          - name: via\n            shape_type: scalar\n            scalar_type: string\n            optional: true\n          - name: metric\n            shape_type: scalar\n            scalar_type: integer\n            optional: true\n            default: 100\n"
+  },
+  {
+   "canonical": "{\"intent\":{\"ports\":[{\"port\":443,\"proto\":\"tcp\",\"zone\":\"a\\\"b\"},{\"port\":-80,\"zone\":\"\u00e9\\n\"}],\"type\":\"t\"},\"leaf_paths\":[\"$.ports[{port=443,zone=\\\"a\\\\\\\"b\\\"}].proto\",\"$.type\"],\"plan\":{\"collections\":[{\"elements\":[{\"compare\":\"exact\",\"path\":\"$.proto\"}],\"keys\":[{\"name\":\"port\",\"type\":\"integer\"},{\"name\":\"zone\",\"type\":\"string\"}],\"path\":\"$.ports\"}],\"scalars\":[{\"compare\":\"exact\",\"path\":\"$.type\"}]},\"plan_paths\":[\"$.ports[{port=443,zone=\\\"a\\\\\\\"b\\\"}].proto\",\"$.ports[{port=-80,zone=\\\"\u00e9\\\\n\\\"}].proto\",\"$.type\"]}",
+   "expect": {
+    "intent": {
+     "ports": [
+      {
+       "port": 443,
+       "proto": "tcp",
+       "zone": "a\"b"
+      },
+      {
+       "port": -80,
+       "zone": "\u00e9\n"
+      }
+     ],
+     "type": "t"
+    },
+    "leaf_paths": [
+     "$.ports[{port=443,zone=\"a\\\"b\"}].proto",
+     "$.type"
+    ],
+    "plan": {
+     "collections": [
+      {
+       "elements": [
+        {
+         "compare": "exact",
+         "path": "$.proto"
+        }
+       ],
+       "keys": [
+        {
+         "name": "port",
+         "type": "integer"
+        },
+        {
+         "name": "zone",
+         "type": "string"
+        }
+       ],
+       "path": "$.ports"
+      }
+     ],
+     "scalars": [
+      {
+       "compare": "exact",
+       "path": "$.type"
+      }
+     ]
+    },
+    "plan_paths": [
+     "$.ports[{port=443,zone=\"a\\\"b\"}].proto",
+     "$.ports[{port=-80,zone=\"\u00e9\\n\"}].proto",
+     "$.type"
+    ]
+   },
+   "id": "keyed.integer-key-with-a-composite-identity",
+   "projection": {
+    "fields": [
+     {
+      "key": "type",
+      "provenance": "authored",
+      "value": "t"
+     },
+     {
+      "key": "ports",
+      "provenance": "authored",
+      "value": [
+       {
+        "port": 443,
+        "proto": "tcp",
+        "zone": "a\"b"
+       },
+       {
+        "port": -80,
+        "zone": "\u00e9\n"
+       }
+      ]
+     }
+    ]
+   },
+   "schema": "spec:\n  identity:\n    atomic_ref: \"cic:core:Identity@v0.2.0\"\n    kind: Demo\n    namespace: \"cic:demo\"\n    version: v1.0.0\n  config_surface:\n    aggregate_ref: \"cic:core:ConfigSurface@v0.2.0\"\n    nodes:\n      - name: type\n        shape_type: scalar\n        scalar_type: string\n        mandatory: true\n      - name: note\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n      - name: label\n        shape_type: scalar\n        scalar_type: string\n        optional: true\n        default: x\n      - name: ports\n        shape_type: collection\n        collection_variant: list\n        optional: true\n        item_fields:\n          - name: port\n            shape_type: scalar\n            scalar_type: integer\n            role: key\n          - name: zone\n            shape_type: scalar\n            scalar_type: string\n            role: key\n          - name: proto\n            shape_type: scalar\n            scalar_type: string\n            optional: true\n"
   }
  ]
 }
