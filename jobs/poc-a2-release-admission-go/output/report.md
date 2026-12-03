@@ -464,3 +464,35 @@ mérésnél ugyanígy jelen lesz, ezért rögzítem.
 | AC-A2-G5 | reachability: production-hívó hiánya `file:line`/`grep` kimenettel; `scaffold` kimondva | **PASS** | 4. szakasz: grep (nulla találat) + `deadcode` 37 szimbólum + pozitív kontroll; `scaffold` kimondva; a híd helye `module_admission.go:394`, bekötés nélkül |
 | AC-A2-G6 | CI zöld a pontos head SHA-ra; draft PR base `integration/o1` | **FAIL (indokolt, jelentett)** | SHA-kötés **PASS**: mind a 16 check-run `head_sha`-ja == a push SHA (`7a90e922…`); draft PR #243 base **`integration/o1`** — **PASS**. CI: 14 success, 1 skipped, **1 failure** (`rust`). A bukás a `cargo-deny` *yanked crate* kapuja a bázis változatlan `Cargo.lock`-ján (`pin-project-lite 0.2.17`, ma yanked); az ág **0** Rust bemenetet érint, és a bázis 2026-11-30-i futása zöld volt. Minden Go-oldali kapu zöld. 6. szakasz. |
 | AC-A2-G7 | UNVERIFIED/BLOCKED lista: a nyitott szerződési pontok név szerint | **PASS** | 7. szakasz: O1–O9 nyitott pont, D-A..D-D nevesített eltérés, U1–U5 nem mért |
+
+---
+
+## 10. Bizonyíték-index (`output/evidence/`)
+
+Minden napló a parancsot és a nyers kimenetet tartalmazza, abban a sorrendben,
+ahogy a mérés történt.
+
+| Fájl | Mit bizonyít | Hivatkozó szakasz |
+|---|---|---|
+| `01-gotest-summary.txt` | a két (+`enginecli`) csomag `ok` a klónon | C2, 2. |
+| `02-gotest-verbose.txt` | 149 teszteset nevesítve; a 21 + 37 + 9 vektor alteszt-névvel | C3–C6, C11, 2. |
+| `03-reachability-grep.txt` | nulla production-importáló a `releaseadmission`-ra és az `enginecli`-re; a `trustbundle` három importálója | C14, C15, C17, 4. |
+| `04-mutation-plan-all.txt` | mindkét csomag a teljes `mutation.yml` tervben (chunk 5 / chunk 4), `go_full=true` | C19, 5. |
+| `05-mutation-releaseadmission.txt` | `gremlins_gate.py` verdikt: killed 136, lived 0, not covered 2, efficacy 100.00 | C20, 5. |
+| `06-mutation-trustbundle.txt` | `gremlins_gate.py` verdikt: killed 46, lived 0, not covered 1 | C21, 5. |
+| `07-mutation-per-mutant.txt` | a három `NOT COVERED` mutáns pontos helye, és hogy `Lived: 0`, `Not viable: 0`, `Timed out: 0` | 5. |
+| `08-seeded-notcovered.txt` | a három `NOT COVERED` mutáns bevetett hibával: kettő elbuktatja a meglévő teszteket (equivalent), egy **nem** (gap) | C22, C23, 5. |
+| `09-worktree-watcher-drift.txt` | a `kb_watch.py` watcher 321 sidecart átírt; `.go`/`.json` drift 0 | C31, 8. |
+| `10-ac-mapping-grep.txt` | az AC-A2-03..06 leképezése `file:line`-nal | 3. |
+| `11-multifailure-vectors.txt` | a hibaszám-hisztogram: 12 vektor ≥2 egyidejű hibával, `AD13` néggyel | AC-A2-05, 3. |
+| `12-seeded-one-second-boundary.txt` | a `±1 s` határ három bevetett hibája, mind a megnevezett okból bukik | AC-A2-04, 3. |
+| `13-contract-code-coverage.txt` | a 20 szerződéses eredménykód jelenléte production / teszt / vektor bontásban; `ARTIFACT_HASH_MISMATCH` = 0/0/0 | C28, C29, D-A, 7. |
+| `14-deadcode.txt` | `deadcode -test=false ./...`: 37 + 10 elérhetetlen szimbólum, és a `trustbundle` pozitív kontrollja | C16–C18, 4. |
+| `15-bridge-point.txt` | a mai production artifact-befogadási lánc `file:line`-nal, és hogy nincs `ReleaseStatus` forrás | 4. |
+| `16-new-test-run.txt` | `gofmt`, `go vet`, az új teszt verbose futása, a két csomag `ok` | C24, C26, 6. |
+| `17-seeded-new-test.txt` | az új teszt 3 bevetett hibája + pozitív kontroll; a bukás helye és oka | C25, 5. |
+| `18-mutation-after-newtest.txt` | a mutáns `NOT COVERED` → `KILLED`; killed 137, coverage 99.28 | C24, 5. |
+| `19-local-gates.txt` | szimbólum-drift (`NO SYMBOL DRIFT`), `docgate` lokális fail-closed oka, lefedettség 96.6% / 95.9% | 6., U1 |
+| `20-companion-generator-lossy.txt` | a repó companion-generátora a `py-builder`-en kívül 36 sort törölt → kézi bejegyzés indokolva | 6. |
+| `21-gap-row-enginecli-and-a3.txt` | az A3 három sémája; a `pkg/enginecli` 22 PASS + 6 `SKIP` (`TestRealEngine*`) | C10, C12, C13, 2. |
+| `22-ci-checks-7a90e9221ff3041b6819299780c13ca6c3ee026a.txt` | mind a 16 check-run `head_sha` == a push SHA; 14 success / 1 skipped / 1 failure; a `rust` bukás mért oka | AC-A2-G6, 6. |
