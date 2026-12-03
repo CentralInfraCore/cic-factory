@@ -58,3 +58,8 @@ Az információ megőrzése tehát **az objektumban, a receiptben és a kötési
 1. A kötési rekord formája és helye (Relay) — szerződés + vektorok.
 2. Az objektum → kérés leképezés mint normatív szerződés.
 3. Protocol 3 szükséges-e (csak ha az Engine-nek értelmeznie kell `[]`/`authored_absent` különbséget).
+
+## Kiegészítés (2026-12-03, tulajdonosi döntések után)
+- A G4 mérése konkrét megfigyelésekkel megtörtént; eredmény és szabály: `object-request-map-contract.md` ("Mért alap"). Az Engine a **terv tagságával** különbözteti meg a "nincs elvárás" és a "deklaráltan üres" állapotot; a három szerzői állapot azonos verdiktje a tervben lévő listákra konzisztens az Access/Shape primitív-szerződésekkel.
+- A G2 kötési rekord szerződéstervezete: `bound-request-record-contract-draft.md` (bemeneti és eredménykötés külön, kapcsolatokkal, az Oracle nyers válaszának digestjével és az identitás-bizonyítékkal). A G1: protocol 2 változatlan, protocol 3 HOLD.
+- Az L7 felmérés és az additív ProofTrace-javaslat: `prooftrace-verdict-integration-contract-draft.md`.
