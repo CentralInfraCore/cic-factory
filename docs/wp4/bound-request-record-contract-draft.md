@@ -45,3 +45,8 @@ Minden kapcsolat: `{kind, digest, locator, verifier:{id, version, source_pin}, o
 1. Hol tárolódik a nyers Oracle-válasz és az objektum/receipt/evidence (tárolási hely, megőrzési idő): a Relay/ProofTrace döntése.
 2. A rekord aláírása (ki írja alá, melyik kulccsal): a ProofTrace-integráció része.
 3. Az `engine.source` mező ma az Engine válaszából jön; a bináris digestjét a Relay `BinaryNotPinned` ellenőrzése adja (a mezőt egy mérés erősítse meg).
+
+## Go-implementáció és mért hibakódok (2026-12-03)
+Relay ág `feature/wp4-request-map-bound-record` (`pkg/objreqmap`, `pkg/boundrecord`). A kód `Verify` sorrendje: teljesség → séma → objektum → receipt → evidence → térkép → megfigyelés → kérés; a bemeneti és az eredménykötés külön ellenőrizhető (`VerifyInput`, `VerifyResult`), a `binding_digest` utolsó.
+Kódok (mindegyikre negatív teszt, mérve): `BOUND_RECORD_INCOMPLETE`, `BOUND_SCHEMA_MISMATCH`, `BOUND_OBJECT_MISMATCH`, `BOUND_RECEIPT_MISMATCH`, `BOUND_EVIDENCE_MISMATCH`, `BOUND_MAP_MISMATCH`, `BOUND_OBSERVATION_MISMATCH` (az alsó réteg kódja a `Cause`-ban: `OBSERVATION_RESOURCE_MISMATCH` / `_SCOPE_MISMATCH` / `_IDENTITY_MISSING`), `BOUND_OBSERVATION_COVERAGE`, `BOUND_REQUEST_MISMATCH`, `BOUND_RESULT_INPUT_MISMATCH`, `BOUND_REQUEST_DIGEST`, `BOUND_VERDICT_MISMATCH`, `BOUND_ENGINE_MISMATCH`, `BOUND_RECORD_DIGEST`.
+Leletek: a Relay lefedettségi útvonala `/név`, az Engine-é `$.név`; a híd csak a felső szintű skalárokra létezik (`relayPath`). Nem újraszámolt: a Forms `output_digest`, az Engine `conformance_plan_digest`/`observation_digest` (a rekord a verifier nevével hordozza).
