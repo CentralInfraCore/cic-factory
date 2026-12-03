@@ -2,20 +2,21 @@
 
 Állapot: 2026-12-03. **Terv, nem végrehajtott munka.** A kiinduló hiányokat lásd `wp6-evidence-wire-v2-gap-analysis.md`. Valódi OCI-végrehajtás nem engedélyezett; az Oracle-oldal rögzített/mock válaszokkal fut. A HOLD-lista és a Baseline 01 változatlan.
 
-## 1. Közös, SHA-pinelt verziókészlet
+## 1. Közös, SHA-pinelt verziókészlet (pin-manifest)
 
-Egy fájl (`poc-versions.env`, a Relay `scripts/poc-baseline.env` mintájára), amelyet minden él mérése beolvas, és a mérés kimenete visszaírja:
+Egy fájl (`poc-versions.env`, a Relay `scripts/poc-baseline.env` mintájára); minden él mérése beolvassa, ellenőrzi a checkoutot (`git rev-parse HEAD` == pin), és a kimenetbe visszaírja. **Minden tényleges résztvevő szerepel, az Oracle is, teljes SHA-val.**
 
-| Komponens | Pin (2026-12-03) |
-|---|---|
-| cic-primitive-forms | #180 `ef034e4` (nincs mergelve; a mérés az ág fejére pinel) |
-| cic-primitive-engine | `109d3e2b57b7b21bef3c5e29e2f2335e422b9860` (integrációs head `fd11d8f`) |
-| CIC_Relay | #241 `592bd2a` (`ENGINE_COMMIT` `109d3e2`) |
-| cic-primitives | `73ae4692f0680a31` |
-| cic-schema-registry | `6db77d4dca4ce3af` |
-| cic-factory | #100 `a624f49` |
+| Komponens | Teljes commit SHA (2026-12-03) | Megjegyzés |
+|---|---|---|
+| cic-primitive-forms | `ef034e4161ee5992dc0e9d895cc194ce988f5017` | #180 feje, nincs mergelve |
+| cic-primitive-engine | `109d3e2b57b7b21bef3c5e29e2f2335e422b9860` | kód; az integrációs head `fd11d8f5cebb935449f2343e1cac2b98e3895df7` csak doksiban tér el |
+| CIC_Relay | `592bd2a436173094db7760d8986fc9ada2e21255` | #241 feje (`ENGINE_COMMIT` = az Engine kód-SHA) |
+| cic-module-oracle-cloud | `ae3c96237839c9fd06649c918a2194a79ebd8cb1` | `devel`; a Baseline 01 `6f59c5efa02f589cba5fb94655a4ab7352105d52` érintetlen. Nyitott: #54 `b719b97b…`, #55 `ae0e5fd0…`, #56 `e5914339…`: nem része a mérésnek, amíg nincs mergelve |
+| cic-primitives | `73ae4692f0680a316d367179ce057195a0031688` | |
+| cic-schema-registry | `6db77d4dca4ce3af3be66b3a7a85404fd0b63684` | a Forms pinje |
+| cic-factory | `38a46236c5ac068880c7c2ff3508bfd1f3343586` | a #100 feje (doksi) |
 
-Szabály: egy mérés csak akkor érvényes, ha a kimenet minden pinet tartalmaz és a futás checkoutja megegyezik vele (`git rev-parse HEAD` a kimenetben). Eltérő headeken mért eredmények nem összegezhetők.
+Szabály: eltérő headeken mért eredmények nem összegezhetők. Az Oracle komponens ebben a körben **rögzített (mock) válaszokat** ad; valódi OCI-végrehajtás nem engedélyezett.
 
 ## 2. Élek és sorrend
 
@@ -38,18 +39,31 @@ Sorrend: **E1 (eval CLI-n át) → E4 → E3 → E2 → E5.** E2 és E3 a G1/G2 
 5. **P4 — E2.** Csak a G1/G2 döntés után: a híd szerződése (mit kötünk a kéréshez: `intent_receipt`), majd implementáció.
 6. **P5 — E5.** A G6 felmérés eredménye szerint.
 
-## 4. A következő mérés: összekapcsolt élek
+## 4. A következő mérés: összekapcsolt élek, konkrét elvárt elutasítással
 
-Az eddigi mérések izolált komponensek (egy repo egy kapuja). A következő mérés **élenként, a valódi fogyasztói határon** fut, és a negatívok a határ túloldalán fogalmazódnak meg:
+Elfogadási szabály: **a negatív eset csak akkor megfelelt, ha a kapott elutasítás kódja (és ahol van, a mezője) egyezik a táblázat elvárásával.** Az, hogy „a kimenet eltér", nem elég; egy másik hibakód FAIL. A kódot az első futás megerősíti; ha a valódi kód eltér, a doksit javítjuk, nem a mérést engedjük át.
 
-| Mérés | Pozitív | Negatív (mindegyiknél: mért, hogy a kimenet eltér a valóditól) |
+| Mérés | Eset | Elvárt elutasítás / verdikt |
 |---|---|---|
-| M-E1 | a 7 eset objektum+receipt+eval, egy pin-halmazon | idegen receipt; idegen evidence; módosított objektum-kulcs; hiányzó elem; üres vs kihagyott lista (mért azonosság) |
-| M-E4 | rögzített Oracle-válasz → elfogadott állapot | idegen azonosság; idegen scope; hiányzó `resource_id` |
-| M-E3 | a Relay kliense a valódi Engine-en | az Engine-válasz egy tagjának átírása (a Relay `realengine_v2_binding_test.go` mintájára); replay másik kérés válaszával |
-| M-LÁNC | egy verdiktből kikereshető az objektum-, receipt-, evidence-, megfigyelés- és séma-digest | bármely digest hiánya vagy eltérése |
-
-Az M-LÁNC ma nem futtatható (G2: a verdikt nem hordozza az objektum-/receipt-digestet); ez a mérés dokumentálja a hiányt, és a G2 döntés után zöldülhet.
+| M-E1 | pozitív: a 7 elfogadott eset objektum+receipt+eval | `CONFORMANT`; Forms `VerifyKeyedReceipt` nil |
+| M-E1 | idegen receipt | Forms `evidence_receipt_object`; Engine receipt-verifier: `E_RECEIPT_MISMATCH` |
+| M-E1 | idegen evidence | Forms `evidence_object` / `evidence_receipt` |
+| M-E1 | hiányzó / extra / módosított evidence-bejegyzés | Forms `evidence_missing` / `evidence_extra` / `evidence_value` (a mezővel) |
+| M-E1 | kérés: ismételt vagy deklarálatlan tag | Engine `E_REQUEST_INVALID`, exit 3 |
+| M-E1 | kérés: profilon kívüli szám | Engine `E_NUMERIC_PROFILE` |
+| M-E1 | kérés: régi `/a/b` útvonal | Engine `E_PLAN_INVALID` |
+| M-E1 | kérés: más protokollszám | Engine `E_PROTOCOL`, exit 2 |
+| M-E1 | `[]` vs kihagyott lista | az Engine verdiktje azonos (mért), a Forms `output_digest` **különbözik** (mindkettő állítás) |
+| M-E4 | pozitív: rögzített Oracle-válasz, azonos azonosság és scope | elfogadott állapot |
+| M-E4 | hiányzó azonosság | `OBSERVATION_IDENTITY_MISSING` |
+| M-E4 | idegen resource id | `OBSERVATION_RESOURCE_MISMATCH` |
+| M-E4 | idegen scope (compartment) | `OBSERVATION_SCOPE_MISMATCH` |
+| M-E3 | pozitív: a Relay kliense a valódi Engine-en | verdikt, a digestek egyeznek |
+| M-E3 | az Engine-válasz egy tagjának átírása | `ENGINE_DIGEST_MISMATCH` (digest), `ENGINE_IDENTITY_MISMATCH` (identitás), `ENGINE_PROTOCOL_MISMATCH` (protokoll), `ENGINE_RESPONSE_MALFORMED` (alak) |
+| M-E3 | nem pinelt bináris | `ENGINE_BINARY_NOT_PINNED` |
+| M-E3 | hiányzó `CIC_ENGINE_BIN` | **FAIL**, nem SKIP |
+| M-LÁNC | pozitív: egy verdiktből kikereshető és újraszámolható az objektum-, receipt-, evidence-, observation-, séma- és kérés-digest | a kötési rekord (lásd a G2 elemzést) egyezik |
+| M-LÁNC | bármely digest hiánya vagy eltérése | új kód, amelyet a G2 szerződés definiál; a szerződésig a mérés a hiányt dokumentálja |
 
 ## 5. Döntések és kockázat
 - Tulajdonosi: G1/G2 (Wire V2 forma és kötés), G3 (evidence hordozó), G4 (üres lista).
