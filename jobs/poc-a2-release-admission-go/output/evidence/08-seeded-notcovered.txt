@@ -9,7 +9,7 @@
 ++ case "$_cc_a" in
 ++ for _cc_a in ${1+"$@"}
 ++ case "$_cc_a" in
-++ [[ -x /home/sinkog/.local/share/claude/versions/2.1.335 ]]
+++ [[ -x $HOME/.local/share/claude/versions/2.1.335 ]]
 ++ [[ -n '' ]]
 ++ [[ -n '' ]]
 ++ [[ linux-gnu == msys ]]
@@ -17,7 +17,7 @@
 ++ [[ linux-gnu == win32 ]]
 ++ local +r -x BUN_ENABLE_CRASH_REPORTING
 ++ BUN_ENABLE_CRASH_REPORTING=0
-++ exec -a ugrep /home/sinkog/.local/share/claude/versions/2.1.335 -G --ignore-files --hidden -I --encoding=UTF-8 --exclude-dir=.git --exclude-dir=.svn --exclude-dir=.hg --exclude-dir=.bzr --exclude-dir=.jj --exclude-dir=.sl -n 'Skew = ' CIC-Relay/pkg/releaseadmission/releaseadmission.go
+++ exec -a ugrep $HOME/.local/share/claude/versions/2.1.335 -G --ignore-files --hidden -I --encoding=UTF-8 --exclude-dir=.git --exclude-dir=.svn --exclude-dir=.hg --exclude-dir=.bzr --exclude-dir=.jj --exclude-dir=.sl -n 'Skew = ' CIC-Relay/pkg/releaseadmission/releaseadmission.go
 41:	Skew = 5 / time.Minute
 ++ tail -20
 ++ ./docker-go.sh go test -count=1 ./pkg/releaseadmission/
@@ -53,7 +53,7 @@ FAIL
 ++ case "$_cc_a" in
 ++ for _cc_a in ${1+"$@"}
 ++ case "$_cc_a" in
-++ [[ -x /home/sinkog/.local/share/claude/versions/2.1.335 ]]
+++ [[ -x $HOME/.local/share/claude/versions/2.1.335 ]]
 ++ [[ -n '' ]]
 ++ [[ -n '' ]]
 ++ [[ linux-gnu == msys ]]
@@ -61,7 +61,7 @@ FAIL
 ++ [[ linux-gnu == win32 ]]
 ++ local +r -x BUN_ENABLE_CRASH_REPORTING
 ++ BUN_ENABLE_CRASH_REPORTING=0
-++ exec -a ugrep /home/sinkog/.local/share/claude/versions/2.1.335 -G --ignore-files --hidden -I --encoding=UTF-8 --exclude-dir=.git --exclude-dir=.svn --exclude-dir=.hg --exclude-dir=.bzr --exclude-dir=.jj --exclude-dir=.sl -n 'MaxClockSkew = ' CIC-Relay/pkg/trustbundle/trustbundle.go
+++ exec -a ugrep $HOME/.local/share/claude/versions/2.1.335 -G --ignore-files --hidden -I --encoding=UTF-8 --exclude-dir=.git --exclude-dir=.svn --exclude-dir=.hg --exclude-dir=.bzr --exclude-dir=.jj --exclude-dir=.sl -n 'MaxClockSkew = ' CIC-Relay/pkg/trustbundle/trustbundle.go
 58:const MaxClockSkew = 5 / time.Minute
 ++ tail -20
 ++ ./docker-go.sh go test -count=1 ./pkg/trustbundle/
@@ -87,7 +87,7 @@ FAIL
 ++ case "$_cc_a" in
 ++ for _cc_a in ${1+"$@"}
 ++ case "$_cc_a" in
-++ [[ -x /home/sinkog/.local/share/claude/versions/2.1.335 ]]
+++ [[ -x $HOME/.local/share/claude/versions/2.1.335 ]]
 ++ [[ -n '' ]]
 ++ [[ -n '' ]]
 ++ [[ linux-gnu == msys ]]
@@ -95,7 +95,7 @@ FAIL
 ++ [[ linux-gnu == win32 ]]
 ++ local +r -x BUN_ENABLE_CRASH_REPORTING
 ++ BUN_ENABLE_CRASH_REPORTING=0
-++ exec -a ugrep /home/sinkog/.local/share/claude/versions/2.1.335 -G --ignore-files --hidden -I --encoding=UTF-8 --exclude-dir=.git --exclude-dir=.svn --exclude-dir=.hg --exclude-dir=.bzr --exclude-dir=.jj --exclude-dir=.sl -n 'func (r \*Refusal) Error' CIC-Relay/pkg/releaseadmission/strictyaml.go
+++ exec -a ugrep $HOME/.local/share/claude/versions/2.1.335 -G --ignore-files --hidden -I --encoding=UTF-8 --exclude-dir=.git --exclude-dir=.svn --exclude-dir=.hg --exclude-dir=.bzr --exclude-dir=.jj --exclude-dir=.sl -n 'func (r \*Refusal) Error' CIC-Relay/pkg/releaseadmission/strictyaml.go
 32:func (r *Refusal) Error() string { return r.Code }
 ++ tail -20
 ++ ./docker-go.sh go test -count=1 ./pkg/releaseadmission/
