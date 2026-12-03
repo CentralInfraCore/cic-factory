@@ -1,0 +1,122 @@
+//go:build !wasip1
+
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"regexp"
+	"testing"
+)
+
+func probePayload(id, ver, enc, hash, data string) schemaPayload {
+	return schemaPayload{SchemaID: id, SchemaVersion: ver, SchemaHash: hash, Encoding: enc, Data: json.RawMessage(data)}
+}
+
+func TestZZHashCoverage(t *testing.T) {
+	kind := "cic:network:vcn"
+	d := probePayload("cic:network:vcn-config", "v0.1.0", encCanonicalJSON, "h1", `{"displayName":"new"}`)
+	o := probePayload("cic:network:vcn-state", "v0.1.0", encCanonicalJSON, "h2", `{"displayName":"old"}`)
+	base := planHash(kind, d, o)
+	cmp := func(name string, k string, dd, oo schemaPayload) {
+		same := planHash(k, dd, oo) == base
+		fmt.Printf("HASH %-46s same_as_base=%v\n", name, same)
+	}
+	cmp("control: identical", kind, d, o)
+	mut := func(f func(*schemaPayload)) schemaPayload { c := d; f(&c); return c }
+	muto := func(f func(*schemaPayload)) schemaPayload { c := o; f(&c); return c }
+	cmp("desired.schema_version changed", kind, mut(func(p *schemaPayload) { p.SchemaVersion = "v9" }), o)
+	cmp("desired.encoding changed", kind, mut(func(p *schemaPayload) { p.Encoding = "cbor" }), o)
+	cmp("observed.schema_id changed", kind, d, muto(func(p *schemaPayload) { p.SchemaID = "other" }))
+	cmp("observed.schema_version changed", kind, d, muto(func(p *schemaPayload) { p.SchemaVersion = "v9" }))
+	cmp("observed.encoding changed", kind, d, muto(func(p *schemaPayload) { p.Encoding = "cbor" }))
+	cmp("desired.data whitespace only", kind, mut(func(p *schemaPayload) { p.Data = json.RawMessage(`{ "displayName" : "new" }`) }), o)
+	cmp("desired.data semantic change (control)", kind, mut(func(p *schemaPayload) { p.Data = json.RawMessage(`{"displayName":"X"}`) }), o)
+	cmp("desired.schema_hash changed (control)", kind, mut(func(p *schemaPayload) { p.SchemaHash = "hX" }), o)
+	cmp("observed.data changed (control)", kind, d, muto(func(p *schemaPayload) { p.Data = json.RawMessage(`{"displayName":"Y"}`) }))
+	cmp("kind changed (control)", "cic:network:subnet", d, o)
+	// boundary: move bytes between kind and desired.schema_id (fields are concatenated with no separator)
+	d2 := d
+	d2.SchemaID = "cic:network:vcn-config"
+	k1, id1 := "AB", "CD"
+	k2, id2 := "A", "BCD"
+	a := d2
+	a.SchemaID = id1
+	b := d2
+	b.SchemaID = id2
+	fmt.Printf("HASH %-46s equal=%v\n", "no separator: kind|schema_id boundary shift", planHash(k1, a, o) == planHash(k2, b, o))
+	// provider_operations are not an input at all: two different op lists cannot change it (compile-time fact)
+}
+
+func execProbe(t *testing.T, label string, req executeRequest, times int) {
+	t.Helper()
+	mock := &cicFlowMock{Reply: replyWith(200, `{}`, nil)}
+	restore := mock.wireHostSeam()
+	defer restore()
+	var status string
+	for i := 0; i < times; i++ {
+		raw, _ := json.Marshal(req)
+		out, _ := Execute(nil, raw)
+		status = decodeResult(t, out).Status
+	}
+	line := fmt.Sprintf("EXEC %-52s status=%-5s requests=%d", label, status, mock.actuateCount())
+	if mock.actuateCount() > 0 {
+		c := mock.Actuated[0]
+		key := regexp.MustCompile(`keyId=\\?"([^"\\]*)`).FindStringSubmatch(c.Raw)
+		k := ""
+		if len(key) > 1 {
+			k = key[1]
+		}
+		im := regexp.MustCompile(`if-match\\?":\\?"([^"\\]*)`).FindStringSubmatch(c.Raw)
+		ifm := ""
+		if len(im) > 1 {
+			ifm = im[1]
+		}
+		line += fmt.Sprintf(" first=%s %s body=%s key=%s if-match=%s", c.Method, c.URL, string(c.Body), k, ifm)
+	}
+	fmt.Println(line)
+}
+
+func TestZZExecuteNotBoundToPlan(t *testing.T) {
+	plan := planVcn(t, `{"displayName":"approved-name"}`, `{"displayName":"old"}`)
+	fmt.Printf("PLAN id=%s op=%s ops=%d\n", plan.PlanID, plan.Operation, len(plan.ProviderOperations))
+	b := execBinding{Host: bindingHost, BasePath: "/20160918", KeyID: "t/u/f", ResourceID: "ocid1.vcn.oc1..approved", Revision: "etag-1"}
+	cfg := schemaPayload{Data: json.RawMessage(`{"displayName":"approved-name"}`)}
+	mk := func(p executionPlan, c schemaPayload, bb execBinding) executeRequest {
+		return executeRequest{Kind: "cic:network:vcn", Plan: p, Config: c, Binding: bb}
+	}
+	execProbe(t, "baseline (approved plan, config, binding)", mk(plan, cfg, b), 1)
+	execProbe(t, "same plan_id, config differs from desired", mk(plan, schemaPayload{Data: json.RawMessage(`{"displayName":"EVIL-RENAME"}`)}, b), 1)
+	for _, v := range []struct {
+		n string
+		f func(execBinding) execBinding
+	}{
+		{"resource_id", func(x execBinding) execBinding { x.ResourceID = "ocid1.vcn.oc1..OTHER"; return x }},
+		{"host", func(x execBinding) execBinding { x.Host = "iaas.us-ashburn-1.oraclecloud.com"; return x }},
+		{"base_path", func(x execBinding) execBinding { x.BasePath = "/20990101"; return x }},
+		{"key_id", func(x execBinding) execBinding { x.KeyID = "other/tenancy/key"; return x }},
+		{"revision", func(x execBinding) execBinding { x.Revision = "etag-STALE"; return x }},
+	} {
+		execProbe(t, "same plan_id, binding."+v.n+" differs", mk(plan, cfg, v.f(b)), 1)
+	}
+	swapped := plan
+	swapped.ProviderOperations = []providerOperation{{Operation: "DeleteVcn", Method: "DELETE", Path: "/vcns/{vcnId}"}}
+	execProbe(t, "same plan_id, ops replaced by another valid op", mk(swapped, cfg, b), 1)
+	two := plan
+	two.ProviderOperations = []providerOperation{
+		{Operation: "UpdateVcn", Method: "PUT", Path: "/vcns/{vcnId}"},
+		{Operation: "ChangeVcnCompartment", Method: "POST", Path: "/vcns/{vcnId}/actions/changeCompartment"},
+	}
+	execProbe(t, "ops [Update,Change]", mk(two, cfg, b), 1)
+	rev := two
+	rev.ProviderOperations = []providerOperation{two.ProviderOperations[1], two.ProviderOperations[0]}
+	execProbe(t, "same plan_id, ops order reversed [Change,Update]", mk(rev, cfg, b), 1)
+	noid := plan
+	noid.PlanID = ""
+	execProbe(t, "plan_id empty", mk(noid, cfg, b), 1)
+	junk := plan
+	junk.PlanID = "sha256:not-a-hash"
+	execProbe(t, "plan_id garbage", mk(junk, cfg, b), 1)
+	execProbe(t, "replay: same approved request executed twice", mk(plan, cfg, b), 2)
+	execProbe(t, "replay: same approved request executed five times", mk(plan, cfg, b), 5)
+}

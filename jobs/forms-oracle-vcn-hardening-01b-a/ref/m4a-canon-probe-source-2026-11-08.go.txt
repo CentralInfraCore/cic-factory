@@ -1,0 +1,26 @@
+//go:build !wasip1
+
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"testing"
+)
+
+func TestZZCanonProbe(t *testing.T) {
+	c := func(name, a, b string) {
+		fmt.Printf("CANON %-52s canonicalEqual=%v\n", name, canonicalEqual(json.RawMessage(a), json.RawMessage(b)))
+	}
+	c("big ints 2^53+1 vs 2^53 (distinct values)", `{"n":9007199254740993}`, `{"n":9007199254740992}`)
+	c("1 vs 1.0 (same value, different text)", `{"n":1}`, `{"n":1.0}`)
+	c("1e2 vs 100", `{"n":1e2}`, `{"n":100}`)
+	c("duplicate key (a:1,a:2) vs (a:2)", `{"a":1,"a":2}`, `{"a":2}`)
+	c("duplicate key (a:1,a:2) vs (a:1)", `{"a":1,"a":2}`, `{"a":1}`)
+	c("key order", `{"a":1,"b":2}`, `{"b":2,"a":1}`)
+	c("unicode escape vs literal", `{"s":"é"}`, "{\"s\":\"\xc3\xa9\"}")
+	c("html chars escaped vs literal", `{"s":"<"}`, `{"s":"<"}`)
+	c("array order differs (control)", `{"a":[1,2]}`, `{"a":[2,1]}`)
+	c("trailing garbage after the value", `{"a":1} x`, `{"a":1}`)
+	c("two values", `{"a":1}{"b":2}`, `{"a":1}`)
+}

@@ -1,0 +1,190 @@
+{
+ "file": "boundrecord.go",
+ "mutants": [
+  {
+   "id": "schema-digest-unchecked",
+   "old": "if got := Digest(m.SchemaYAML); got != b.Schema.Digest {",
+   "new": "if got := Digest(m.SchemaYAML); got != b.Schema.Digest && false {"
+  },
+  {
+   "id": "projection-digest-unchecked",
+   "old": "if got := Digest(m.ObjectProjection); got != b.Object.ProjectionDigest {",
+   "new": "if got := Digest(m.ObjectProjection); got != b.Object.ProjectionDigest && false {"
+  },
+  {
+   "id": "receipt-digest-unchecked",
+   "old": "if got := Digest(m.Receipt); got != b.Receipt.Digest {",
+   "new": "if got := Digest(m.Receipt); got != b.Receipt.Digest && false {"
+  },
+  {
+   "id": "receipt-object-unchecked",
+   "old": "if out != b.Object.Digest {",
+   "new": "if out != b.Object.Digest && false {"
+  },
+  {
+   "id": "evidence-digest-unchecked",
+   "old": "if got := Digest(m.Evidence); got != b.Evidence.Digest {",
+   "new": "if got := Digest(m.Evidence); got != b.Evidence.Digest && false {"
+  },
+  {
+   "id": "evidence-object-unchecked",
+   "old": "if eo != b.Object.Digest {",
+   "new": "if eo != b.Object.Digest && false {"
+  },
+  {
+   "id": "evidence-receipt-unchecked",
+   "old": "if er != b.Receipt.Digest {",
+   "new": "if er != b.Receipt.Digest && false {"
+  },
+  {
+   "id": "map-id-unchecked",
+   "old": "if b.Map.Verifier.ID != objreqmap.MapID {",
+   "new": "if b.Map.Verifier.ID != objreqmap.MapID && false {"
+  },
+  {
+   "id": "map-digest-unchecked",
+   "old": "if got := Digest(mapped.Canonical()); got != b.Map.Digest {",
+   "new": "if got := Digest(mapped.Canonical()); got != b.Map.Digest && false {"
+  },
+  {
+   "id": "oracle-digest-unchecked",
+   "old": "if got := Digest(m.OracleResponse); got != o.Digest {",
+   "new": "if got := Digest(m.OracleResponse); got != o.Digest && false {"
+  },
+  {
+   "id": "requested-scope-unchecked",
+   "old": "if m.Scope.ScopeID != o.RequestedScope {",
+   "new": "if m.Scope.ScopeID != o.RequestedScope && false {"
+  },
+  {
+   "id": "request-digest-unchecked",
+   "old": "if got := Digest(m.Request); got != b.Request.Digest {",
+   "new": "if got := Digest(m.Request); got != b.Request.Digest && false {"
+  },
+  {
+   "id": "result-input-unchecked",
+   "old": "if r.InputBindingDigest != in.Digest() {",
+   "new": "if r.InputBindingDigest != in.Digest() && false {"
+  },
+  {
+   "id": "result-request-unchecked",
+   "old": "if r.RequestDigest != in.Request.Digest {",
+   "new": "if r.RequestDigest != in.Request.Digest && false {"
+  },
+  {
+   "id": "verdict-digest-unchecked",
+   "old": "if got := Digest(m.Verdict); got != r.VerdictDigest {",
+   "new": "if got := Digest(m.Verdict); got != r.VerdictDigest && false {"
+  },
+  {
+   "id": "record-version-unchecked",
+   "old": "if rec.Version != Version {",
+   "new": "if rec.Version != Version && false {"
+  },
+  {
+   "id": "binding-digest-unchecked",
+   "old": "if got := bindingDigest(rec.Input, rec.Result); got != rec.BindingDigest {",
+   "new": "if got := bindingDigest(rec.Input, rec.Result); got != rec.BindingDigest && false {"
+  },
+  {
+   "id": "pin-empty-allowed-EQUIVALENT",
+   "old": "if m.PinnedBinaryDigest == \"\" || r.BinaryDigest != m.PinnedBinaryDigest {",
+   "new": "if r.BinaryDigest != m.PinnedBinaryDigest {"
+  },
+  {
+   "id": "pin-unchecked",
+   "old": "if m.PinnedBinaryDigest == \"\" || r.BinaryDigest != m.PinnedBinaryDigest {",
+   "new": "if m.PinnedBinaryDigest == \"\" {"
+  },
+  {
+   "id": "rules-or-derivation-only-both",
+   "old": "acc.RulesDigest != o.RulesDigest || acc.DerivationDigest != o.DerivationDigest",
+   "new": "acc.RulesDigest != o.RulesDigest && acc.DerivationDigest != o.DerivationDigest"
+  },
+  {
+   "id": "reported-id-or-scope-only-both",
+   "old": "unquote(rid) != o.ReportedID || unquote(scope) != o.ReportedScope",
+   "new": "unquote(rid) != o.ReportedID && unquote(scope) != o.ReportedScope"
+  },
+  {
+   "id": "intent-or-plan-only-both",
+   "old": "!sameCanonical(req.Intent, mapped.Intent) || !sameCanonical(req.Plan, mapped.Plan)",
+   "new": "!sameCanonical(req.Intent, mapped.Intent) && !sameCanonical(req.Plan, mapped.Plan)"
+  },
+  {
+   "id": "coverage-ok-unchecked-EQUIVALENT",
+   "old": "if !ok || !found || string(got) != e.Coverage {",
+   "new": "if (!ok && false) || !found || string(got) != e.Coverage {"
+  },
+  {
+   "id": "coverage-value-unchecked",
+   "old": "if !ok || !found || string(got) != e.Coverage {",
+   "new": "if !ok || !found {"
+  },
+  {
+   "id": "verdict-facts-only-all",
+   "old": "if obj != r.Object || plan != r.ConformancePlanDigest || obs != r.ObservationDigest {",
+   "new": "if obj != r.Object && plan != r.ConformancePlanDigest && obs != r.ObservationDigest {"
+  },
+  {
+   "id": "locator-not-required",
+   "old": "case l.Locator == \"\":",
+   "new": "case false:"
+  },
+  {
+   "id": "verifier-not-required",
+   "old": "case l.Verifier.ID == \"\" || l.Verifier.Version == \"\" || l.Verifier.SourcePin == \"\":",
+   "new": "case l.Verifier.ID == \"\":"
+  },
+  {
+   "id": "outcome-not-required",
+   "old": "case l.Outcome != \"verified\":",
+   "new": "case false:"
+  },
+  {
+   "id": "kind-not-required",
+   "old": "case l.Kind != kind:",
+   "new": "case false:"
+  },
+  {
+   "id": "digest-not-required",
+   "old": "case l.Digest == \"\":",
+   "new": "case false:"
+  },
+  {
+   "id": "relay-path-nested-allowed",
+   "old": "strings.ContainsAny(name, \".[]{}\")",
+   "new": "strings.ContainsAny(name, \"[]{}\")"
+  },
+  {
+   "id": "result-verdict-locator-optional",
+   "old": "\"verdict digest\": r.VerdictDigest, \"verdict locator\": r.VerdictLocator,",
+   "new": "\"verdict digest\": r.VerdictDigest,"
+  },
+  {
+   "id": "registry-commit-optional",
+   "old": "if b.Schema.RegistryCommit == \"\" {",
+   "new": "if false {"
+  },
+  {
+   "id": "projection-digest-optional",
+   "old": "if b.Object.ProjectionDigest == \"\" {",
+   "new": "if false {"
+  },
+  {
+   "id": "result-binds-no-input",
+   "old": "return Digest(canonical(b))",
+   "new": "return Digest(canonical(b.Schema))"
+  },
+  {
+   "id": "seal-ignores-result",
+   "old": "canonical(map[string]any{\"input_binding\": in, \"result_binding\": res})",
+   "new": "canonical(map[string]any{\"input_binding\": in})"
+  },
+  {
+   "id": "coverage-found-unchecked",
+   "old": "if !ok || !found || string(got) != e.Coverage {",
+   "new": "if !ok || (!found && false) || string(got) != e.Coverage {"
+  }
+ ]
+}

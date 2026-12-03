@@ -1,0 +1,130 @@
+package main
+
+import (
+	"context"
+	"crypto"
+	"crypto/rand"
+	"crypto/x509"
+	"crypto/x509/pkix"
+	"encoding/pem"
+	"fmt"
+	"math/big"
+	"os"
+	"path/filepath"
+	"testing"
+	"testing/fstest"
+	"time"
+
+	"centralrelay/core/cabinet"
+)
+
+func readKey(t *testing.T, p string) crypto.Signer {
+	b, err := os.ReadFile(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	blk, _ := pem.Decode(b)
+	if k, err := x509.ParsePKCS8PrivateKey(blk.Bytes); err == nil {
+		return k.(crypto.Signer)
+	}
+	if k, err := x509.ParseECPrivateKey(blk.Bytes); err == nil {
+		return k
+	}
+	k, err := x509.ParsePKCS1PrivateKey(blk.Bytes)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return k
+}
+
+func certFromFile(t *testing.T, p string) *x509.Certificate {
+	b, _ := os.ReadFile(p)
+	blk, _ := pem.Decode(b)
+	c, err := x509.ParseCertificate(blk.Bytes)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return c
+}
+
+func TestProbePKI(t *testing.T) {
+	logger := newDiscardLogger()
+	// 0. trust mode resolution with env unset
+	os.Unsetenv("CIC_TRUST_MODE")
+	fmt.Printf("PROBE 0 resolveTrustMode(env unset) = %q\n", resolveTrustMode(logger))
+
+	// 1. dev mode: exactly what loads from the embedded FS
+	dev, err := bootstrapPKI(TrustModeDev, embeddedFS, logger)
+	if err != nil {
+		t.Fatal(err)
+	}
+	fmt.Printf("PROBE 1 dev: TrustStoreLoaded=%v roots=%d\n", dev.TrustStoreLoaded, len(dev.Roots.Subjects()))
+	for _, s := range dev.Roots.Subjects() {
+		var n pkix.RDNSequence
+		_, _ = asn1Unmarshal(s, &n)
+		fmt.Printf("   DEV ROOT: %s\n", n.String())
+	}
+
+	// 2. leaf minted with the COMMITTED test-root private key
+	root := certFromFile(t, "embedded/pki/EmbeddedTestRootCA.pem")
+	key := readKey(t, "../../embedded/pki/root_ca.key")
+	leafKey := readKey(t, "../../embedded/pki/intermediate_ca.key") // any key; only its public part is used
+	mint := func(nb, na time.Time) *x509.Certificate {
+		tpl := &x509.Certificate{SerialNumber: big.NewInt(time.Now().UnixNano()), Subject: pkix.Name{CommonName: "attacker-with-public-repo-key"},
+			NotBefore: nb, NotAfter: na, KeyUsage: x509.KeyUsageDigitalSignature, ExtKeyUsage: []x509.ExtKeyUsage{x509.ExtKeyUsageCodeSigning}}
+		der, err := x509.CreateCertificate(rand.Reader, tpl, root, leafKey.Public(), key)
+		if err != nil {
+			t.Fatal(err)
+		}
+		c, _ := x509.ParseCertificate(der)
+		return c
+	}
+	opts := cabinet.VerifyOptions{Roots: dev.Roots, Intermediates: dev.Intermediates, KeyUsages: []x509.ExtKeyUsage{x509.ExtKeyUsageCodeSigning}, CRLs: dev.CRLs}
+	// 2a. production verification function, wall-clock now
+	now := mint(time.Now().Add(-time.Hour), time.Now().Add(time.Hour))
+	_, e := cabinet.VerifyCertificateChain(now, opts)
+	fmt.Printf("PROBE 2a leaf minted with committed root key, production VerifyCertificateChain at NOW: err=%v\n", e)
+	// 2b. same trust store, evaluated at a time inside the root's validity (crypto/x509 CurrentTime; the production function has no such parameter)
+	at := time.Date(2026, 9, 1, 12, 0, 0, 0, time.UTC)
+	early := mint(at.Add(-time.Hour), at.Add(time.Hour))
+	_, e = early.Verify(x509.VerifyOptions{Roots: dev.Roots, Intermediates: dev.Intermediates, KeyUsages: opts.KeyUsages, CurrentTime: at})
+	fmt.Printf("PROBE 2b same trust store, CurrentTime=2026-09-01: err=%v\n", e)
+
+	// 3. prod mode: embedded roots are not loaded
+	bundle := filepath.Join(t.TempDir(), "bundle.pem")
+	rb, _ := os.ReadFile("embedded/pki/rootCA2026.pem")
+	_ = os.WriteFile(bundle, rb, 0o600)
+	t.Setenv("CIC_PLATFORM_CA_BUNDLE", bundle)
+	prod, err := bootstrapPKI(TrustModeProd, embeddedFS, logger)
+	if err != nil {
+		t.Fatal(err)
+	}
+	fmt.Printf("PROBE 3 prod: roots=%d\n", len(prod.Roots.Subjects()))
+	_, e = early.Verify(x509.VerifyOptions{Roots: prod.Roots, Intermediates: prod.Intermediates, KeyUsages: opts.KeyUsages, CurrentTime: at})
+	fmt.Printf("PROBE 3 prod, same leaf at 2026-09-01: err=%v\n", e)
+
+	// 4. unsigned module: loadModule with no .pem next to the yaml
+	mods := getSubFS(t, "modules")
+	y, _ := fsReadFile(mods, "test_module.yaml")
+	w, _ := fsReadFile(mods, "test_module.wasm")
+	mfs := fstest.MapFS{"test_module.yaml": {Data: y}, "test_module.wasm": {Data: w}}
+	svc := newCabinetForTest(t)
+	e = loadModule(context.Background(), svc, mfs, "test_module.yaml", y, dev, 16*1024*1024, logger)
+	_, ge := svc.GetModule("test.module@1.0")
+	fmt.Printf("PROBE 4 unsigned module (no .pem), dev trust store loaded: loadModule err=%v, module in cabinet err=%v\n", e, ge)
+	// 4b. same with an invalid PEM
+	mfs["test_module.pem"] = &fstest.MapFile{Data: []byte("not a pem")}
+	svc2 := newCabinetForTest(t)
+	e = loadModule(context.Background(), svc2, mfs, "test_module.yaml", y, dev, 16*1024*1024, logger)
+	_, ge = svc2.GetModule("test.module@1.0")
+	fmt.Printf("PROBE 4b module with garbage .pem: loadModule err=%v, module in cabinet err=%v\n", e, ge)
+}
+package main
+
+import (
+	"encoding/asn1"
+	"io/fs"
+)
+
+func asn1Unmarshal(b []byte, v interface{}) ([]byte, error) { return asn1.Unmarshal(b, v) }
+func fsReadFile(f fs.FS, n string) ([]byte, error)          { return fs.ReadFile(f, n) }
