@@ -43,7 +43,7 @@ binder@1.0.bind({observation_b64=observed.result#b64, schema_b64=input.schema_b6
 | IC-8 ellenőrzés | a verifier a lépésszövegből (lánchash alatt) kiolvassa az összeállítást, a termelő lépés `output_digest`-je alatti bájtokat beolvassa, az átalakítást megismétli, és a megőrzött bemenet megfelelő tagjával egyezteti; a megőrzött bemenet digestje a fogyasztó `input_digest`-je. A verifier a **teljes** összeállított objektumot építi újra és azonosságot ellenőriz: többlet, hiányzó vagy eltérő tag egyaránt elutasítás |
 | IC-9 pin | az elfogadott lépésszöveg(ek) sha256-át az operátor adja a verifiernek. Pin nélkül az eredmény `NOT_ESTABLISHED` |
 | IC-10 eredet | tagonként: `step` (a termelő lépés indexe és digestje) vagy `caller` (az `input`-ból). A `caller` tag kötött, de **külső eredete nincs igazolva** |
-| IC-11 caller kötés | a `caller` tag forrása az eredeti workflow input: a verifier a megőrzött eredeti inputot az `input`-ot egészben olvasó lépés `input_digest`-je alatt olvassa vissza, és abból veszi a tagot. Ha ilyen lépés nincs, vagy az input nem olvasható vissza, a tag kötése `NOT_ESTABLISHED`. Ez azt bizonyítja, hogy az input a futás során nem cserélődött le; a külső eredetét nem |
+| IC-11 caller kötés | a `caller` tag forrása az eredeti workflow input, amely a futás során **változtathatatlan**. A teljes inputot egészben olvasó referencialépés az összeállítást **megelőzi**; a verifier az eredeti inputot ennek `input_digest`-je alatt olvassa vissza, és abból veszi a tagot. Ha több lépés olvassa a teljes inputot, a digestjeik egyeznek; eltérés elutasítás. Referencialépés vagy megőrzött input hiányában a tag kötése `NOT_ESTABLISHED`. Ez futáson belüli adatfolyamot igazol, a caller külső identitását vagy jogosultságát nem |
 
 Egykulcsos lépés változatlan. Új workflow engine, Oracle-specifikus adapter, új modul-ABI, új artifact-mező nincs. Változik: a lépésnyelvtan, a host bemenet-előállítása, a megőrzés köre és egy új verifier-állítás (a verifier verziója emelkedik; az eredményséma kompatibilitását a 4-es verziónál leírt módon kell dokumentálni).
 
@@ -91,3 +91,7 @@ Idegen futásból származó kimenet; módosított megőrzött kimenet vagy beme
 | teljes objektum, többletmező elutasítva | IC-8 |
 | `caller` tag kötése az eredeti inputhoz | IC-11 (a döntés végrehajtási pontosítása, meglévő `input_digest`-re épül) |
 | számpontosság mérése az implementáció előtt | első implementációs lépés; új numerikus profil automatikusan nem vezethető be. Egy digest helyessége nem igazolja az adatmegőrzést, ha a digestelés előtt már veszett információ |
+
+### IC-11 tulajdonosi elfogadása (2026-12-04, átírt, nincs aláírva)
+
+> IC-11: GO, az alábbi pontosításokkal: az eredeti workflow input változtathatatlan; a teljes inputot kötő referencialépés előzze meg az összeállítást; több teljes inputolvasás esetén a digestek egyezzenek; hiányzó bizonyítéknál NOT_ESTABLISHED.
