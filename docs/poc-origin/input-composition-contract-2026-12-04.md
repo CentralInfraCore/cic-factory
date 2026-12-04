@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # Összetett bemenet több forrásból: felmérés és minimális szerződésjavaslat (2026-12-04)
 
-Státusz: **concept**, tulajdonosi döntésre vár. Kód nem készült. Alap: `CIC_Relay` `main` = `483f5fe`.
+Státusz: **concept**; az irány és az IC-1–IC-10 a tulajdonos által elfogadva (2026-12-04, 6. szakasz), az implementáció a feltételekkel indulhat. Kód még nem készült. Alap: `CIC_Relay` `main` = `483f5fe`.
 
 ## 1. A feladat
 
@@ -40,9 +40,10 @@ binder@1.0.bind({observation_b64=observed.result#b64, schema_b64=input.schema_b6
 | IC-5 fail-closed | hiányzó forrás, hiányzó tag, ismeretlen átalakítás, méretkorlát: a lépés nem indul |
 | IC-6 identitás | a bemenet a célobjektum kanonikus JSON-ja; `input_digest` a meglévő `hashValue`. Új digest-fajta nincs |
 | IC-7 megőrzés | az összeállításban hivatkozott lépéskimenetet és a kész bemenetet a host őrzi meg a meglévő evidence-tárban; ha nem tudja, a futás evidencia-hibás |
-| IC-8 ellenőrzés | a verifier a lépésszövegből (lánchash alatt) kiolvassa az összeállítást, a termelő lépés `output_digest`-je alatti bájtokat beolvassa, az átalakítást megismétli, és a megőrzött bemenet megfelelő tagjával egyezteti; a megőrzött bemenet digestje a fogyasztó `input_digest`-je |
+| IC-8 ellenőrzés | a verifier a lépésszövegből (lánchash alatt) kiolvassa az összeállítást, a termelő lépés `output_digest`-je alatti bájtokat beolvassa, az átalakítást megismétli, és a megőrzött bemenet megfelelő tagjával egyezteti; a megőrzött bemenet digestje a fogyasztó `input_digest`-je. A verifier a **teljes** összeállított objektumot építi újra és azonosságot ellenőriz: többlet, hiányzó vagy eltérő tag egyaránt elutasítás |
 | IC-9 pin | az elfogadott lépésszöveg(ek) sha256-át az operátor adja a verifiernek. Pin nélkül az eredmény `NOT_ESTABLISHED` |
-| IC-10 eredet | tagonként: `step` (a termelő lépés indexe és digestje) vagy `caller` (az `input`-ból). A `caller` tag kötött, de **eredete nincs igazolva** |
+| IC-10 eredet | tagonként: `step` (a termelő lépés indexe és digestje) vagy `caller` (az `input`-ból). A `caller` tag kötött, de **külső eredete nincs igazolva** |
+| IC-11 caller kötés | a `caller` tag forrása az eredeti workflow input: a verifier a megőrzött eredeti inputot az `input`-ot egészben olvasó lépés `input_digest`-je alatt olvassa vissza, és abból veszi a tagot. Ha ilyen lépés nincs, vagy az input nem olvasható vissza, a tag kötése `NOT_ESTABLISHED`. Ez azt bizonyítja, hogy az input a futás során nem cserélődött le; a külső eredetét nem |
 
 Egykulcsos lépés változatlan. Új workflow engine, Oracle-specifikus adapter, új modul-ABI, új artifact-mező nincs. Változik: a lépésnyelvtan, a host bemenet-előállítása, a megőrzés köre és egy új verifier-állítás (a verifier verziója emelkedik; az eredményséma kompatibilitását a 4-es verziónál leírt módon kell dokumentálni).
 
@@ -71,10 +72,22 @@ Ugyanez a mérés: a megtagadott vagy sikertelen olvasás a modul domain hibája
 
 Idegen futásból származó kimenet; módosított megőrzött kimenet vagy bemenet; felcserélt célnevek; hiányzó vagy többlet tag; kétszer írt kulcs; `-> input`; nem pinelt lépésszöveg; ismételt JSON-kulcs; nem megőrzött forrás; `caller` tag `step`-nek mutatása. Pozitív: két és három forrás, valódi Engine-nel.
 
-## 6. Döntendő
+## 6. Tulajdonosi döntések (2026-12-04)
 
-| # | Kérdés | Javaslat |
-|---|---|---|
-| IC-D1 | az összeállítás a lépésszövegben (3. szakasz)? | igen |
-| IC-D2 | `input.név` tag megengedett `caller` jelöléssel? | igen, a PoC enélkül nem zárható le az ORIGIN-2/3 előtt |
-| IC-D3 | a számpontosság kérdése előfeltétel? | mérés az implementáció első lépése; ha veszteség igazolódik, külön döntés |
+Átírt, a munkamenetben kapott nyilatkozat; nincs aláírva.
+
+> IC-D1: a deklaratív összeállítás a lépésszövegben elfogadva.
+>
+> IC-D2: input.név megengedett caller eredettel. Ez nem igazolja a külső eredetet. Az eredeti workflow inputhoz való kötést ellenőrizni kell.
+>
+> IC-D3: a számpontosság mérése kötelező implementációs előfeltétel. Igazolt információvesztés esetén a meglévő numerikus és kanonizációs szerződések alapján készíts célzott javítási javaslatot.
+>
+> A verifier a teljes összeállított objektumot ellenőrizze, többletmezőket se fogadjon el.
+>
+> Az IC-1–IC-10 iránya elfogadva, az implementáció ezekkel a feltételekkel indulhat.
+
+| Feltétel | Hol |
+|---|---|
+| teljes objektum, többletmező elutasítva | IC-8 |
+| `caller` tag kötése az eredeti inputhoz | IC-11 (a döntés végrehajtási pontosítása, meglévő `input_digest`-re épül) |
+| számpontosság mérése az implementáció előtt | első implementációs lépés; új numerikus profil automatikusan nem vezethető be. Egy digest helyessége nem igazolja az adatmegőrzést, ha a digestelés előtt már veszett információ |
