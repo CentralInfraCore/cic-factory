@@ -24,9 +24,18 @@ A változtatás két fájl: `pkg/releaseadmission/releaseadmission_test.go` és 
 
 A #266 `rust` zöldje nem bizonyíték: ugyanazon a fán, ugyanazzal a `cargo-deny` verzióval helyben `advisories FAILED` (visszavont `pin-project-lite 0.2.17`; lásd [`README.md`](README.md), 2. lelet). A hiba az A2 változtatásától független, a base fájában is megvan.
 
-## Állapot
+## Állapot a mérés után
 
 - Azonossági feltételek: **teljesülnek**.
 - Az A2 változtatásra releváns kapuk (Go tesztek, lefedettség, mutáció, Python, docgate, manifest): **zöldek**.
 - A `rust` ellátásilánc-kapu ezen a fán ténylegesen **nem teljesül**.
-- **Az átvitel hatályát ez a lap nem mondja ki**: a tulajdonos dönti el, hogy a `rust` kapu releváns-e az A2 átviteléhez. Ha nem, az átvitel a fenti mérésekkel hatályba léphet.
+
+## Tulajdonosi döntés (2026-12-04)
+
+**Az A2 elfogadása átvihető a bizonyított Go tesztelési hatókörben.** Ez nem igazolja a Rust ellátásilánc-kapu teljesülését. A #266 `main` integrációja előtt a javított függőségű baseline-t be kell olvasztani, és minden releváns kaput újra kell futtatni; a `rust` kapu tényleges teljesülése nem hagyható ki. A teljes A2 job újrafuttatása nem szükséges.
+
+| Állítás | |
+|---|---|
+| az A2 eredeti szakmai eredménye érvényes | igen |
+| az elfogadás átvihető az azonos tartalmú commitra | igen |
+| az új ág minden integrációs kapuja bizonyítottan teljesül | **nem** (ez a #266 merge-feltétele) |
