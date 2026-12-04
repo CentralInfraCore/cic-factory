@@ -1,0 +1,985 @@
+{
+ "schema": "cic-integration-record/1",
+ "steps": [
+  {
+   "pr": 263,
+   "original_pr": 236,
+   "branch": "o1s/integration/o1",
+   "approved": "c9a7c99e1995df4cedd88a493ea010b965b37355",
+   "main_before": "3fca71a243781a2a486a91d18c04ecfce6fab5a6",
+   "head": "ac80dda8a8c69ea0427918e690984fa612b8e478",
+   "signatures": "verify-signatures: GO (50 rendben)",
+   "pins": [
+    [
+     "ENGINE_COMMIT",
+     "1501043eb15921de6fdf9c7d9a15d493e5fb1531"
+    ],
+    [
+     "MODULE_COMMIT",
+     "6f59c5efa02f589cba5fb94655a4ab7352105d52"
+    ]
+   ],
+   "cargo_deny": "advisories ok, bans ok, licenses ok, sources ok",
+   "pin_project_lite": "0.2.19",
+   "diff": "290 files changed, 51099 insertions(+), 304 deletions(-)",
+   "checks": {
+    "rust (coverage gate, cargo-mutants)": "success",
+    "plan": "success",
+    "python": "success",
+    "manifest": "success",
+    "producer-to-admission": "success",
+    "evaluator-boundary": "success",
+    "baseline-guard": "success",
+    "go (coverage gate, gremlins ratchet)": "success",
+    "object-evidence": "success",
+    "rust": "success",
+    "coverage": "success",
+    "ffi": "success",
+    "docgate": "success",
+    "verify": "success",
+    "rust (shard ${{ matrix.shard }}/${{ needs.plan.outputs.rust_shards }})": "skipped",
+    "go (chunk 2)": "success",
+    "go (chunk 3)": "success",
+    "go (chunk 4)": "success",
+    "go (chunk 5)": "success",
+    "go (chunk 0)": "success",
+    "go (chunk 1)": "success",
+    "completeness": "success",
+    "mutation-pr": "success"
+   },
+   "merge": "ca3518c0cadf5e78c145055db890887db1cc4612",
+   "merge_signatures": "verify-signatures: GO (51 rendben)",
+   "main_checks": {
+    "docgate": "success",
+    "evaluator-boundary": "success",
+    "producer-to-admission": "success",
+    "manifest": "success",
+    "coverage": "success",
+    "rust": "success",
+    "verify": "success",
+    "python": "success",
+    "ffi": "success"
+   }
+  },
+  {
+   "pr": 264,
+   "original_pr": 240,
+   "branch": "o1s/wp3-protocol2-gate",
+   "approved": "de59045f2a473e0b20c7c34c1131d14bf31b5075",
+   "main_before": "ca3518c0cadf5e78c145055db890887db1cc4612",
+   "head": "82de15484602e0c4b8940d0276485766152933b3",
+   "signatures": "verify-signatures: GO (3 rendben)",
+   "pins": [
+    [
+     "ENGINE_COMMIT",
+     "1501043eb15921de6fdf9c7d9a15d493e5fb1531"
+    ],
+    [
+     "ENGINE_COMMIT",
+     "ba41861884c3efe37643ae68e2c49e57ce401979"
+    ],
+    [
+     "MODULE_COMMIT",
+     "6f59c5efa02f589cba5fb94655a4ab7352105d52"
+    ]
+   ],
+   "cargo_deny": "advisories ok, bans ok, licenses ok, sources ok",
+   "pin_project_lite": "0.2.19",
+   "diff": "4 files changed, 205 insertions(+), 6 deletions(-)",
+   "checks": {
+    "manifest": "success",
+    "evaluator-boundary-v2": "success",
+    "baseline-guard": "success",
+    "object-evidence": "success",
+    "plan": "success",
+    "producer-to-admission": "success",
+    "docgate": "success",
+    "evaluator-boundary": "success",
+    "coverage": "success",
+    "verify": "success",
+    "ffi": "success",
+    "python": "success",
+    "rust": "success",
+    "rust (shard ${{ matrix.shard }}/${{ needs.plan.outputs.rust_shards }})": "skipped",
+    "go (chunk 0)": "success",
+    "completeness": "success",
+    "mutation-pr": "success"
+   },
+   "merge": "1165e1cde330011a004e9d7ea5d7854638a48bc0",
+   "merge_signatures": "verify-signatures: GO (4 rendben)",
+   "main_checks": {
+    "verify": "success",
+    "evaluator-boundary": "success",
+    "producer-to-admission": "success",
+    "coverage": "success",
+    "python": "success",
+    "rust": "success",
+    "evaluator-boundary-v2": "success",
+    "manifest": "success",
+    "ffi": "success",
+    "docgate": "success"
+   }
+  },
+  {
+   "pr": 265,
+   "original_pr": 241,
+   "branch": "o1s/chore/engine-pin-wp3-acceptance",
+   "approved": "d7407613699fe4e5cc1250909fe4d287bd62cee4",
+   "main_before": "1165e1cde330011a004e9d7ea5d7854638a48bc0",
+   "head": "df9d56c4b1041aaee0bf2e6ab6f084ef2ba16659",
+   "signatures": "verify-signatures: GO (4 rendben)",
+   "pins": [
+    [
+     "ENGINE_COMMIT",
+     "109d3e2b57b7b21bef3c5e29e2f2335e422b9860"
+    ],
+    [
+     "ENGINE_COMMIT",
+     "1501043eb15921de6fdf9c7d9a15d493e5fb1531"
+    ],
+    [
+     "MODULE_COMMIT",
+     "6f59c5efa02f589cba5fb94655a4ab7352105d52"
+    ]
+   ],
+   "cargo_deny": "advisories ok, bans ok, licenses ok, sources ok",
+   "pin_project_lite": "0.2.19",
+   "diff": "3 files changed, 84 insertions(+), 2 deletions(-)",
+   "checks": {
+    "evaluator-boundary-v2": "success",
+    "coverage": "success",
+    "ffi": "success",
+    "evaluator-boundary": "success",
+    "manifest": "success",
+    "python": "success",
+    "verify": "success",
+    "object-evidence": "success",
+    "plan": "success",
+    "producer-to-admission": "success",
+    "rust (shard ${{ matrix.shard }}/${{ needs.plan.outputs.rust_shards }})": "skipped",
+    "rust": "success",
+    "docgate": "success",
+    "baseline-guard": "success",
+    "go (chunk 0)": "success",
+    "completeness": "success",
+    "mutation-pr": "success"
+   },
+   "merge": "47e1ce33ce3551696849ce95831ee12233c6e2e2",
+   "merge_signatures": "verify-signatures: GO (5 rendben)",
+   "main_checks": {
+    "python": "success",
+    "manifest": "success",
+    "rust": "success",
+    "evaluator-boundary": "success",
+    "producer-to-admission": "success",
+    "evaluator-boundary-v2": "success",
+    "coverage": "success",
+    "ffi": "success",
+    "verify": "success",
+    "docgate": "success"
+   }
+  },
+  {
+   "pr": 266,
+   "original_pr": 243,
+   "branch": "o1s/feature/poc-a2-release-admission-go",
+   "approved": "5bb190367fe265577b41f8619d1669649bcf8618",
+   "main_before": "47e1ce33ce3551696849ce95831ee12233c6e2e2",
+   "head": "e59ee178eb59c83a7092cc4d33fe5e1158ee6f44",
+   "signatures": "verify-signatures: GO (2 rendben)",
+   "pins": [
+    [
+     "ENGINE_COMMIT",
+     "109d3e2b57b7b21bef3c5e29e2f2335e422b9860"
+    ],
+    [
+     "ENGINE_COMMIT",
+     "1501043eb15921de6fdf9c7d9a15d493e5fb1531"
+    ],
+    [
+     "MODULE_COMMIT",
+     "6f59c5efa02f589cba5fb94655a4ab7352105d52"
+    ]
+   ],
+   "cargo_deny": "advisories ok, bans ok, licenses ok, sources ok",
+   "pin_project_lite": "0.2.19",
+   "diff": "2 files changed, 41 insertions(+)",
+   "checks": {
+    "python": "success",
+    "plan": "success",
+    "verify": "success",
+    "evaluator-boundary": "success",
+    "object-evidence": "success",
+    "manifest": "success",
+    "producer-to-admission": "success",
+    "rust": "success",
+    "docgate": "success",
+    "baseline-guard": "success",
+    "evaluator-boundary-v2": "success",
+    "ffi": "success",
+    "rust (shard ${{ matrix.shard }}/${{ needs.plan.outputs.rust_shards }})": "skipped",
+    "coverage": "success",
+    "go (chunk 0)": "success",
+    "completeness": "success",
+    "mutation-pr": "success"
+   },
+   "merge": "e5c2a985747c49992b82f6765203cb79083c29b3",
+   "merge_signatures": "verify-signatures: GO (3 rendben)",
+   "main_checks": {
+    "manifest": "success",
+    "docgate": "success",
+    "coverage": "success",
+    "verify": "success",
+    "python": "success",
+    "producer-to-admission": "success",
+    "rust": "success",
+    "ffi": "success",
+    "evaluator-boundary": "success",
+    "evaluator-boundary-v2": "success"
+   }
+  },
+  {
+   "pr": 267,
+   "original_pr": 248,
+   "branch": "o1s/feature/wp4-vertical-slice",
+   "approved": "267980417476d847cac191fec1cd3d5d62835215",
+   "main_before": "e5c2a985747c49992b82f6765203cb79083c29b3",
+   "head": "b015b3a6c55e080fbc56e98ccc8b511159430866",
+   "signatures": "verify-signatures: GO (6 rendben)",
+   "pins": [
+    [
+     "ENGINE_COMMIT",
+     "109d3e2b57b7b21bef3c5e29e2f2335e422b9860"
+    ],
+    [
+     "ENGINE_COMMIT",
+     "1501043eb15921de6fdf9c7d9a15d493e5fb1531"
+    ],
+    [
+     "MODULE_COMMIT",
+     "6f59c5efa02f589cba5fb94655a4ab7352105d52"
+    ]
+   ],
+   "cargo_deny": "advisories ok, bans ok, licenses ok, sources ok",
+   "pin_project_lite": "0.2.19",
+   "diff": "29 files changed, 4467 insertions(+), 19 deletions(-)",
+   "checks": {
+    "evaluator-boundary-v2": "success",
+    "evaluator-boundary": "success",
+    "producer-to-admission": "success",
+    "verify": "success",
+    "coverage": "success",
+    "baseline-guard": "success",
+    "object-evidence": "success",
+    "ffi": "success",
+    "plan": "success",
+    "docgate": "success",
+    "manifest": "success",
+    "rust": "success",
+    "rust (shard ${{ matrix.shard }}/${{ needs.plan.outputs.rust_shards }})": "skipped",
+    "python": "success",
+    "go (chunk 0)": "success",
+    "go (chunk 3)": "success",
+    "go (chunk 5)": "success",
+    "go (chunk 2)": "success",
+    "go (chunk 1)": "success",
+    "go (chunk 4)": "success",
+    "completeness": "success",
+    "mutation-pr": "success"
+   },
+   "merge": "5561a2e1427ecbe438adba163c72801400e9f0b1",
+   "merge_signatures": "verify-signatures: GO (7 rendben)",
+   "main_checks": {
+    "rust": "success",
+    "coverage": "success",
+    "ffi": "success",
+    "python": "success",
+    "manifest": "success",
+    "evaluator-boundary-v2": "success",
+    "producer-to-admission": "success",
+    "verify": "success",
+    "docgate": "success",
+    "evaluator-boundary": "success",
+    "update-go_modules-graph": "success"
+   }
+  },
+  {
+   "pr": 268,
+   "original_pr": 249,
+   "branch": "o1s/feature/wp4-execution-identity",
+   "approved": "ce62c086d856e9f5d0f7aa98945df49b615d404e",
+   "main_before": "5561a2e1427ecbe438adba163c72801400e9f0b1",
+   "head": "b7bfd751bbf286a109ae3aa4f9974ecb3ba35ef7",
+   "signatures": "verify-signatures: GO (2 rendben)",
+   "pins": [
+    [
+     "ENGINE_COMMIT",
+     "109d3e2b57b7b21bef3c5e29e2f2335e422b9860"
+    ],
+    [
+     "ENGINE_COMMIT",
+     "1501043eb15921de6fdf9c7d9a15d493e5fb1531"
+    ],
+    [
+     "MODULE_COMMIT",
+     "6f59c5efa02f589cba5fb94655a4ab7352105d52"
+    ]
+   ],
+   "cargo_deny": "advisories ok, bans ok, licenses ok, sources ok",
+   "pin_project_lite": "0.2.19",
+   "diff": "12 files changed, 379 insertions(+), 14 deletions(-)",
+   "checks": {
+    "manifest": "success",
+    "producer-to-admission": "success",
+    "coverage": "success",
+    "verify": "success",
+    "ffi": "success",
+    "docgate": "success",
+    "evaluator-boundary": "success",
+    "evaluator-boundary-v2": "success",
+    "plan": "success",
+    "baseline-guard": "success",
+    "object-evidence": "success",
+    "rust": "success",
+    "python": "success",
+    "rust (shard ${{ matrix.shard }}/${{ needs.plan.outputs.rust_shards }})": "skipped",
+    "go (chunk 0)": "success",
+    "go (chunk 1)": "success",
+    "go (chunk 2)": "success",
+    "completeness": "success",
+    "mutation-pr": "success"
+   },
+   "merge": "6df18cce55755857b310931aa4bdbd7717df32d6",
+   "merge_signatures": "verify-signatures: GO (3 rendben)",
+   "main_checks": {
+    "ffi": "success",
+    "coverage": "success",
+    "rust": "success",
+    "python": "success",
+    "verify": "success",
+    "docgate": "success",
+    "manifest": "success",
+    "evaluator-boundary-v2": "success",
+    "evaluator-boundary": "success",
+    "producer-to-admission": "success"
+   }
+  },
+  {
+   "pr": 269,
+   "original_pr": 250,
+   "branch": "o1s/feature/wp4-evaluate-boundary",
+   "approved": "cf7a0d6f88c8a2cb03c55d35193596a2bdc39ad8",
+   "main_before": "6df18cce55755857b310931aa4bdbd7717df32d6",
+   "head": "c551a529b7a147e9303ebc2812fb1196b5a6f60a",
+   "signatures": "verify-signatures: GO (2 rendben)",
+   "pins": [
+    [
+     "ENGINE_COMMIT",
+     "109d3e2b57b7b21bef3c5e29e2f2335e422b9860"
+    ],
+    [
+     "ENGINE_COMMIT",
+     "1501043eb15921de6fdf9c7d9a15d493e5fb1531"
+    ],
+    [
+     "MODULE_COMMIT",
+     "6f59c5efa02f589cba5fb94655a4ab7352105d52"
+    ]
+   ],
+   "cargo_deny": "advisories ok, bans ok, licenses ok, sources ok",
+   "pin_project_lite": "0.2.19",
+   "diff": "10 files changed, 324 insertions(+), 16 deletions(-)",
+   "checks": {
+    "object-evidence": "success",
+    "ffi": "success",
+    "verify": "success",
+    "coverage": "success",
+    "rust": "success",
+    "python": "success",
+    "producer-to-admission": "success",
+    "manifest": "success",
+    "baseline-guard": "success",
+    "plan": "success",
+    "evaluator-boundary-v2": "success",
+    "docgate": "success",
+    "evaluator-boundary": "success",
+    "rust (shard ${{ matrix.shard }}/${{ needs.plan.outputs.rust_shards }})": "skipped",
+    "go (chunk 1)": "success",
+    "go (chunk 0)": "success",
+    "completeness": "success",
+    "mutation-pr": "success"
+   },
+   "merge": "037be0d6b3decd202307b7f174d93264b342415e",
+   "merge_signatures": "verify-signatures: GO (3 rendben)",
+   "main_checks": {
+    "docgate": "success",
+    "ffi": "success",
+    "coverage": "success",
+    "python": "success",
+    "rust": "success",
+    "evaluator-boundary-v2": "success",
+    "manifest": "success",
+    "verify": "success",
+    "producer-to-admission": "success",
+    "evaluator-boundary": "success"
+   }
+  },
+  {
+   "pr": 270,
+   "original_pr": 251,
+   "branch": "o1s/feature/wp4-evaluate-host",
+   "approved": "fc3afa8fe6a78d2d32452889713fad21d89eceb4",
+   "main_before": "037be0d6b3decd202307b7f174d93264b342415e",
+   "head": "2505ab8bb7fe775afc6ce9981c9ac37eba296464",
+   "signatures": "verify-signatures: GO (2 rendben)",
+   "pins": [
+    [
+     "ENGINE_COMMIT",
+     "109d3e2b57b7b21bef3c5e29e2f2335e422b9860"
+    ],
+    [
+     "ENGINE_COMMIT",
+     "1501043eb15921de6fdf9c7d9a15d493e5fb1531"
+    ],
+    [
+     "MODULE_COMMIT",
+     "6f59c5efa02f589cba5fb94655a4ab7352105d52"
+    ]
+   ],
+   "cargo_deny": "advisories ok, bans ok, licenses ok, sources ok",
+   "pin_project_lite": "0.2.19",
+   "diff": "18 files changed, 928 insertions(+), 92 deletions(-)",
+   "checks": {
+    "manifest": "success",
+    "evaluator-boundary-v2": "success",
+    "coverage": "success",
+    "ffi": "success",
+    "verify": "success",
+    "docgate": "success",
+    "python": "success",
+    "plan": "success",
+    "evaluator-boundary": "success",
+    "rust": "success",
+    "producer-to-admission": "success",
+    "object-evidence": "success",
+    "rust (shard ${{ matrix.shard }}/${{ needs.plan.outputs.rust_shards }})": "skipped",
+    "baseline-guard": "success",
+    "go (chunk 2)": "success",
+    "go (chunk 3)": "success",
+    "go (chunk 5)": "success",
+    "go (chunk 1)": "success",
+    "go (chunk 4)": "success",
+    "go (chunk 0)": "success",
+    "completeness": "success",
+    "mutation-pr": "success"
+   },
+   "merge": "954e07bb32b0e19af2d4b6d7aec48e952bdefd76",
+   "merge_signatures": "verify-signatures: GO (3 rendben)",
+   "main_checks": {
+    "evaluator-boundary": "success",
+    "python": "success",
+    "rust": "success",
+    "verify": "success",
+    "ffi": "success",
+    "evaluator-boundary-v2": "success",
+    "coverage": "success",
+    "manifest": "success",
+    "producer-to-admission": "success",
+    "docgate": "success"
+   }
+  },
+  {
+   "pr": 271,
+   "original_pr": 252,
+   "branch": "o1s/feature/wp4-evaluate-wiring",
+   "approved": "043a194cf60aff4e6f75ba8ccc52af3db664c90a",
+   "main_before": "954e07bb32b0e19af2d4b6d7aec48e952bdefd76",
+   "head": "128f34d09cda6969cd2846c7f4245cd070a957d9",
+   "signatures": "verify-signatures: GO (2 rendben)",
+   "pins": [
+    [
+     "ENGINE_COMMIT",
+     "109d3e2b57b7b21bef3c5e29e2f2335e422b9860"
+    ],
+    [
+     "ENGINE_COMMIT",
+     "1501043eb15921de6fdf9c7d9a15d493e5fb1531"
+    ],
+    [
+     "MODULE_COMMIT",
+     "6f59c5efa02f589cba5fb94655a4ab7352105d52"
+    ]
+   ],
+   "cargo_deny": "advisories ok, bans ok, licenses ok, sources ok",
+   "pin_project_lite": "0.2.19",
+   "diff": "12 files changed, 411 insertions(+), 7 deletions(-)",
+   "checks": {
+    "producer-to-admission": "success",
+    "object-evidence": "success",
+    "evaluator-boundary": "success",
+    "ffi": "success",
+    "coverage": "success",
+    "rust": "success",
+    "baseline-guard": "success",
+    "plan": "success",
+    "verify": "success",
+    "docgate": "success",
+    "manifest": "success",
+    "evaluator-boundary-v2": "success",
+    "python": "success",
+    "rust (shard ${{ matrix.shard }}/${{ needs.plan.outputs.rust_shards }})": "skipped",
+    "go (chunk 0)": "success",
+    "go (chunk 1)": "success",
+    "completeness": "success",
+    "mutation-pr": "success"
+   },
+   "merge": "5777990e7ce79022688f2096b84b9cb6a7eb4c87",
+   "merge_signatures": "verify-signatures: GO (3 rendben)",
+   "main_checks": {
+    "verify": "success",
+    "coverage": "success",
+    "rust": "success",
+    "ffi": "success",
+    "python": "success",
+    "docgate": "success",
+    "manifest": "success",
+    "evaluator-boundary": "success",
+    "evaluator-boundary-v2": "success",
+    "producer-to-admission": "success"
+   }
+  },
+  {
+   "pr": 272,
+   "original_pr": 253,
+   "branch": "o1s/feature/wp4-initialize-lifecycle",
+   "approved": "3363c00c72432985d92c1cb3fd66463559743551",
+   "main_before": "5777990e7ce79022688f2096b84b9cb6a7eb4c87",
+   "head": "907dc03ce55fab27d9c23d0b7e8ee72301c6d6ad",
+   "signatures": "verify-signatures: GO (2 rendben)",
+   "pins": [
+    [
+     "ENGINE_COMMIT",
+     "109d3e2b57b7b21bef3c5e29e2f2335e422b9860"
+    ],
+    [
+     "ENGINE_COMMIT",
+     "1501043eb15921de6fdf9c7d9a15d493e5fb1531"
+    ],
+    [
+     "MODULE_COMMIT",
+     "6f59c5efa02f589cba5fb94655a4ab7352105d52"
+    ]
+   ],
+   "cargo_deny": "advisories ok, bans ok, licenses ok, sources ok",
+   "pin_project_lite": "0.2.19",
+   "diff": "17 files changed, 487 insertions(+), 6 deletions(-)",
+   "checks": {
+    "ffi": "success",
+    "rust": "success",
+    "python": "success",
+    "manifest": "success",
+    "producer-to-admission": "success",
+    "object-evidence": "success",
+    "plan": "success",
+    "baseline-guard": "success",
+    "evaluator-boundary-v2": "success",
+    "docgate": "success",
+    "verify": "success",
+    "evaluator-boundary": "success",
+    "coverage": "success",
+    "rust (shard ${{ matrix.shard }}/${{ needs.plan.outputs.rust_shards }})": "skipped",
+    "go (chunk 0)": "success",
+    "go (chunk 1)": "success",
+    "completeness": "success",
+    "mutation-pr": "success"
+   },
+   "merge": "a88e8cc4dd9890c83bfea5c89a0c2719d071b977",
+   "merge_signatures": "verify-signatures: GO (3 rendben)",
+   "main_checks": {
+    "docgate": "success",
+    "evaluator-boundary-v2": "success",
+    "ffi": "success",
+    "rust": "success",
+    "python": "success",
+    "verify": "success",
+    "producer-to-admission": "success",
+    "manifest": "success",
+    "evaluator-boundary": "success",
+    "coverage": "success"
+   }
+  },
+  {
+   "pr": 273,
+   "original_pr": 254,
+   "branch": "o1s/feature/wp4-binding-module",
+   "approved": "e52160a2e734d607116b04c84834b9116331b34c",
+   "main_before": "a88e8cc4dd9890c83bfea5c89a0c2719d071b977",
+   "head": "bdc5ff407cfd17541d69caca2a8bc96f5489af5e",
+   "signatures": "verify-signatures: GO (5 rendben)",
+   "pins": [
+    [
+     "ENGINE_COMMIT",
+     "109d3e2b57b7b21bef3c5e29e2f2335e422b9860"
+    ],
+    [
+     "ENGINE_COMMIT",
+     "1501043eb15921de6fdf9c7d9a15d493e5fb1531"
+    ],
+    [
+     "MODULE_COMMIT",
+     "6f59c5efa02f589cba5fb94655a4ab7352105d52"
+    ]
+   ],
+   "cargo_deny": "advisories ok, bans ok, licenses ok, sources ok",
+   "pin_project_lite": "0.2.19",
+   "diff": "18 files changed, 1474 insertions(+), 12 deletions(-)",
+   "checks": {
+    "coverage": "success",
+    "rust": "success",
+    "verify": "success",
+    "python": "success",
+    "plan": "success",
+    "docgate": "success",
+    "evaluator-boundary-v2": "success",
+    "ffi": "success",
+    "evaluator-boundary": "success",
+    "manifest": "success",
+    "object-evidence": "success",
+    "baseline-guard": "success",
+    "rust (shard ${{ matrix.shard }}/${{ needs.plan.outputs.rust_shards }})": "skipped",
+    "producer-to-admission": "success",
+    "go (chunk 2)": "success",
+    "go (chunk 3)": "success",
+    "go (chunk 4)": "success",
+    "go (chunk 1)": "success",
+    "go (chunk 0)": "success",
+    "completeness": "success",
+    "mutation-pr": "success"
+   },
+   "merge": "9ec443c6d9b164213db0f4a2b00b62316912ab91",
+   "merge_signatures": "verify-signatures: GO (6 rendben)",
+   "main_checks": {
+    "evaluator-boundary": "success",
+    "coverage": "success",
+    "ffi": "success",
+    "verify": "success",
+    "rust": "success",
+    "python": "success",
+    "producer-to-admission": "success",
+    "manifest": "success",
+    "docgate": "success",
+    "evaluator-boundary-v2": "success"
+   }
+  },
+  {
+   "pr": 274,
+   "original_pr": 255,
+   "branch": "o1s/feature/wp4-evidence-store",
+   "approved": "6a99de2f80519e4bb657b0234b45f797d99bfb64",
+   "main_before": "9ec443c6d9b164213db0f4a2b00b62316912ab91",
+   "head": "87a59791d7ebde5ead3f6cf4aa38d07eb7eeb8fe",
+   "signatures": "verify-signatures: GO (2 rendben)",
+   "pins": [
+    [
+     "ENGINE_COMMIT",
+     "109d3e2b57b7b21bef3c5e29e2f2335e422b9860"
+    ],
+    [
+     "ENGINE_COMMIT",
+     "1501043eb15921de6fdf9c7d9a15d493e5fb1531"
+    ],
+    [
+     "MODULE_COMMIT",
+     "6f59c5efa02f589cba5fb94655a4ab7352105d52"
+    ]
+   ],
+   "cargo_deny": "advisories ok, bans ok, licenses ok, sources ok",
+   "pin_project_lite": "0.2.19",
+   "diff": "31 files changed, 1154 insertions(+), 47 deletions(-)",
+   "checks": {
+    "python": "success",
+    "verify": "success",
+    "ffi": "success",
+    "coverage": "success",
+    "plan": "success",
+    "baseline-guard": "success",
+    "docgate": "success",
+    "manifest": "success",
+    "producer-to-admission": "success",
+    "evaluator-boundary": "success",
+    "evaluator-boundary-v2": "success",
+    "rust": "success",
+    "object-evidence": "success",
+    "rust (shard ${{ matrix.shard }}/${{ needs.plan.outputs.rust_shards }})": "skipped",
+    "go (chunk 5)": "success",
+    "go (chunk 0)": "success",
+    "go (chunk 3)": "success",
+    "go (chunk 4)": "success",
+    "go (chunk 1)": "success",
+    "go (chunk 2)": "success",
+    "completeness": "success",
+    "mutation-pr": "success"
+   },
+   "merge": "fae7d20db85faa455f0bb7b83be8e34e8129efc8",
+   "merge_signatures": "verify-signatures: GO (3 rendben)",
+   "main_checks": {
+    "coverage": "success",
+    "rust": "success",
+    "producer-to-admission": "success",
+    "manifest": "success",
+    "evaluator-boundary": "success",
+    "docgate": "success",
+    "verify": "success",
+    "ffi": "success",
+    "python": "success",
+    "evaluator-boundary-v2": "success"
+   }
+  },
+  {
+   "pr": 275,
+   "original_pr": 256,
+   "branch": "o1s/feature/wp4-verifier",
+   "approved": "25282cf477898da74c4afd3663582b9022928272",
+   "main_before": "fae7d20db85faa455f0bb7b83be8e34e8129efc8",
+   "head": "bbe11a961ed71047228190acdfbc1a32faed088d",
+   "signatures": "verify-signatures: GO (2 rendben)",
+   "pins": [
+    [
+     "ENGINE_COMMIT",
+     "109d3e2b57b7b21bef3c5e29e2f2335e422b9860"
+    ],
+    [
+     "ENGINE_COMMIT",
+     "1501043eb15921de6fdf9c7d9a15d493e5fb1531"
+    ],
+    [
+     "MODULE_COMMIT",
+     "6f59c5efa02f589cba5fb94655a4ab7352105d52"
+    ]
+   ],
+   "cargo_deny": "advisories ok, bans ok, licenses ok, sources ok",
+   "pin_project_lite": "0.2.19",
+   "diff": "41 files changed, 1342 insertions(+), 8 deletions(-)",
+   "checks": {
+    "rust": "success",
+    "verify": "success",
+    "baseline-guard": "success",
+    "evaluator-boundary": "success",
+    "plan": "success",
+    "evaluator-boundary-v2": "success",
+    "ffi": "success",
+    "manifest": "success",
+    "python": "success",
+    "docgate": "success",
+    "object-evidence": "success",
+    "coverage": "success",
+    "rust (shard ${{ matrix.shard }}/${{ needs.plan.outputs.rust_shards }})": "skipped",
+    "producer-to-admission": "success",
+    "go (chunk 0)": "success",
+    "go (chunk 3)": "success",
+    "go (chunk 2)": "success",
+    "go (chunk 1)": "success",
+    "go (chunk 4)": "success",
+    "completeness": "success",
+    "mutation-pr": "success"
+   },
+   "merge": "90fbbc2ae685178aca4a5fd0e1704793ea8549ce",
+   "merge_signatures": "verify-signatures: GO (3 rendben)",
+   "main_checks": {
+    "python": "success",
+    "evaluator-boundary-v2": "success",
+    "producer-to-admission": "success",
+    "verify": "success",
+    "ffi": "success",
+    "rust": "success",
+    "manifest": "success",
+    "evaluator-boundary": "success",
+    "docgate": "success",
+    "coverage": "success"
+   }
+  },
+  {
+   "pr": 276,
+   "original_pr": 257,
+   "branch": "o1s/feature/wp4-memory-limit",
+   "approved": "675d40b3bf0aecea3add0e8bc1de7182057e8e1d",
+   "main_before": "90fbbc2ae685178aca4a5fd0e1704793ea8549ce",
+   "head": "66545687dac3655b1d55a462bb2d8c1c4a338180",
+   "signatures": "verify-signatures: GO (2 rendben)",
+   "pins": [
+    [
+     "ENGINE_COMMIT",
+     "109d3e2b57b7b21bef3c5e29e2f2335e422b9860"
+    ],
+    [
+     "ENGINE_COMMIT",
+     "1501043eb15921de6fdf9c7d9a15d493e5fb1531"
+    ],
+    [
+     "MODULE_COMMIT",
+     "6f59c5efa02f589cba5fb94655a4ab7352105d52"
+    ]
+   ],
+   "cargo_deny": "advisories ok, bans ok, licenses ok, sources ok",
+   "pin_project_lite": "0.2.19",
+   "diff": "6 files changed, 131 insertions(+), 5 deletions(-)",
+   "checks": {
+    "ffi": "success",
+    "verify": "success",
+    "evaluator-boundary-v2": "success",
+    "baseline-guard": "success",
+    "manifest": "success",
+    "python": "success",
+    "evaluator-boundary": "success",
+    "object-evidence": "success",
+    "plan": "success",
+    "producer-to-admission": "success",
+    "docgate": "success",
+    "coverage": "success",
+    "rust": "success",
+    "rust (shard ${{ matrix.shard }}/${{ needs.plan.outputs.rust_shards }})": "skipped",
+    "go (chunk 0)": "success",
+    "completeness": "success",
+    "mutation-pr": "success"
+   },
+   "merge": "4c8f33b1fc3d373e4d0b9bcf32f17eb0604d03d9",
+   "merge_signatures": "verify-signatures: GO (3 rendben)",
+   "main_checks": {
+    "docgate": "success",
+    "evaluator-boundary": "success",
+    "coverage": "success",
+    "producer-to-admission": "success",
+    "rust": "success",
+    "verify": "success",
+    "ffi": "success",
+    "python": "success",
+    "manifest": "success",
+    "evaluator-boundary-v2": "success"
+   }
+  },
+  {
+   "pr": 277,
+   "original_pr": 258,
+   "branch": "o1s/feature/wp4-rejected-after-allow",
+   "approved": "2de5d6a06cfcd124698dbba6b5f92776ad872f20",
+   "main_before": "4c8f33b1fc3d373e4d0b9bcf32f17eb0604d03d9",
+   "head": "dd6ab6bf1bd607c89fd28ce634b421f597cd3ea6",
+   "signatures": "verify-signatures: GO (2 rendben)",
+   "pins": [
+    [
+     "ENGINE_COMMIT",
+     "109d3e2b57b7b21bef3c5e29e2f2335e422b9860"
+    ],
+    [
+     "ENGINE_COMMIT",
+     "1501043eb15921de6fdf9c7d9a15d493e5fb1531"
+    ],
+    [
+     "MODULE_COMMIT",
+     "6f59c5efa02f589cba5fb94655a4ab7352105d52"
+    ]
+   ],
+   "cargo_deny": "advisories ok, bans ok, licenses ok, sources ok",
+   "pin_project_lite": "0.2.19",
+   "diff": "3 files changed, 60 insertions(+), 7 deletions(-)",
+   "checks": {
+    "plan": "success",
+    "coverage": "success",
+    "evaluator-boundary": "success",
+    "verify": "success",
+    "ffi": "success",
+    "rust": "success",
+    "object-evidence": "success",
+    "baseline-guard": "success",
+    "python": "success",
+    "manifest": "success",
+    "producer-to-admission": "success",
+    "rust (shard ${{ matrix.shard }}/${{ needs.plan.outputs.rust_shards }})": "skipped",
+    "evaluator-boundary-v2": "success",
+    "docgate": "success",
+    "go (chunk 1)": "success",
+    "go (chunk 0)": "success",
+    "completeness": "success",
+    "mutation-pr": "success"
+   },
+   "merge": "99d40a556f94743c85b40eb5f6401c0f42976e35",
+   "merge_signatures": "verify-signatures: GO (3 rendben)",
+   "main_checks": {
+    "evaluator-boundary": "success",
+    "coverage": "success",
+    "manifest": "success",
+    "ffi": "success",
+    "verify": "success",
+    "python": "success",
+    "rust": "success",
+    "docgate": "success",
+    "evaluator-boundary-v2": "success",
+    "producer-to-admission": "success"
+   }
+  },
+  {
+   "pr": 278,
+   "original_pr": 259,
+   "branch": "o1s/feature/wp4-acceptance",
+   "approved": "ea2efc1fdcd35da911544dbf71743629ca7a0e98",
+   "main_before": "99d40a556f94743c85b40eb5f6401c0f42976e35",
+   "head": "98fe34da1d6e7e3d0c71b038a3f52bfc65f9ed99",
+   "signatures": "verify-signatures: GO (5 rendben)",
+   "pins": [
+    [
+     "ENGINE_COMMIT",
+     "109d3e2b57b7b21bef3c5e29e2f2335e422b9860"
+    ],
+    [
+     "ENGINE_COMMIT",
+     "1501043eb15921de6fdf9c7d9a15d493e5fb1531"
+    ],
+    [
+     "MODULE_COMMIT",
+     "6f59c5efa02f589cba5fb94655a4ab7352105d52"
+    ]
+   ],
+   "cargo_deny": "advisories ok, bans ok, licenses ok, sources ok",
+   "pin_project_lite": "0.2.19",
+   "diff": "21 files changed, 1113 insertions(+), 19 deletions(-)",
+   "checks": {
+    "object-evidence": "success",
+    "python": "success",
+    "ffi": "success",
+    "rust": "success",
+    "verify": "success",
+    "evaluator-boundary": "success",
+    "wp4-acceptance": "success",
+    "docgate": "success",
+    "manifest": "success",
+    "evaluator-boundary-v2": "success",
+    "coverage": "success",
+    "baseline-guard": "success",
+    "plan": "success",
+    "producer-to-admission": "success",
+    "rust (shard ${{ matrix.shard }}/${{ needs.plan.outputs.rust_shards }})": "skipped",
+    "go (chunk 2)": "success",
+    "go (chunk 0)": "success",
+    "go (chunk 3)": "success",
+    "go (chunk 1)": "success",
+    "completeness": "success",
+    "mutation-pr": "success"
+   },
+   "merge": "801a1b6ff15c7b96c6009f6ca9b5287825b8db76",
+   "merge_signatures": "verify-signatures: GO (6 rendben)",
+   "main_checks": {
+    "rust": "success",
+    "producer-to-admission": "success",
+    "wp4-acceptance": "success",
+    "evaluator-boundary-v2": "success",
+    "ffi": "success",
+    "python": "success",
+    "verify": "success",
+    "coverage": "success",
+    "evaluator-boundary": "success",
+    "docgate": "success",
+    "manifest": "success"
+   }
+  }
+ ]
+}

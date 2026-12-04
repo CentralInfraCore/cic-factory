@@ -65,9 +65,11 @@ Az eredeti ágak és PR-ek változatlanok. A `cic-module-oracle-cloud` pinelt co
 
 A `mutation-pr` a mutáns-lefedettség küszöbén bukik: `pkg/boundrecord` 82,93% és `pkg/objreqmap` 75,00% (küszöb 90). A fa azonos az eredetivel; az ágnak korábban nem volt PR-ja, ezért PR-kapu nem mérte. Helyi méréssel egy szinttel feljebb (`o1s/feature/wp4-vertical-slice`) mindkét csomag 100%. Javaslat, **tulajdonosi döntésre**: a merge-terv 4. lépése és a #248 megfelelője egy PR-ban menjen a `main` ágra. Küszöb és kapu nem változik.
 
-### 2. A `rust` job zöldje a `pin-project-lite 0.2.17`-es fejeken nem bizonyíték
+### 2. HELYESBÍTÉS: a `rust` kapu nem hibázott
 
-A crates.io index szerint a `0.2.17` visszavont (yanked), a `deny.toml` tiltja. 2026-12-03-án a régi A2 fejen (`7a90e92`) a CI ezért bukott; 2026-12-04-én az azonos `Cargo.lock`-kal az új fejen (`5bb1903`) ugyanaz a `cargo-deny 0.22.2` `advisories ok` eredményt adott. Helyben, ugyanazzal a verzióval, ugyanazon a fán: `error[yanked]`, `advisories FAILED`. Az eltérés oka **nincs megállapítva**. Érintett fejek: `o1s/feature/o1-wp00…`, `…wp02…`, `…wp04…`, `o1s/wp3-protocol2-gate`, `o1s/feature/poc-a2-release-admission-go`, `o1s/feature/wp3d-protocol2-cross-repo`. A `main` ág `0.2.19`-et használ.
+Ennek a lapnak az első változata azt állította, hogy a `pin-project-lite 0.2.17`-es fejeken a `rust` zöldje nem bizonyíték. **Ez téves volt.** A `pull_request` futás nem az ág fejét, hanem a PR merge-eredményét ellenőrzi (a #266-nál `706bc64`: `5bb1903` merge `c9a7c99`-be), és abban a `Cargo.lock` a base-ből a javított `0.2.19`-et veszi át; a futás logja is a `0.2.19` letöltését mutatja. A régi #243 base-e (`44ec7c6`) még `0.2.17`-et hordozott, ezért bukott. A helyi „ellenpróba” a fej fáját futtatta, nem azt, amit a CI. A `cargo-deny` és a kapu viselkedése a mérések szerint helyes.
+
+Ami igaz marad: az `o1s/feature/o1-wp00…`, `…wp02…`, `…wp04…`, `o1s/wp3-protocol2-gate`, `o1s/feature/poc-a2-release-admission-go` és `o1s/feature/wp3d-protocol2-cross-repo` **fejének saját fája** még a visszavont `0.2.17`-et tartalmazza; `main`-re csak a javított baseline-nal egyesítve kerülhet.
 
 ## Megőrzés
 
