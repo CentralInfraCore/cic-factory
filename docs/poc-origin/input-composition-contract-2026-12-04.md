@@ -28,13 +28,13 @@ Az ORIGIN-1 e2e tesztben ma a (kézzel írt) olvasó modul maga adja vissza az e
 
 ```
 reader@1.0.observe(input) -> observed
-binder@1.0.bind({observation_b64=observed#b64, schema_b64=input.schema_b64, scope_id=input.scope_id}) -> bound
+binder@1.0.bind({observation_b64=observed.result#b64, schema_b64=input.schema_b64, scope_id=input.scope_id}) -> bound
 ```
 
 | Szabály | Tartalom |
 |---|---|
 | IC-1 alak | a zárójelben `{cél=forrás[#átalakítás], …}`; célnevek egyediek, bájtsorrendben; egyetlen kanonikus írásmód |
-| IC-2 forrás | egy korábbi lépés kimeneti kulcsa, vagy az `input` egy felső szintű tagja (`input.név`). Mélyebb útvonal, kifejezés, literál, alapérték nincs |
+| IC-2 forrás | egy korábbi lépés kimeneti kulcsa vagy annak **egy felső szintű tagja** (`kulcs.tag`), illetve az `input` egy felső szintű tagja. Mélyebb útvonal, kifejezés, literál, alapérték nincs |
 | IC-3 átalakítás | kettő: nincs (JSON-érték változatlanul) és `#b64` (a forrás **kanonikus JSON bájtjai** base64-ben) |
 | IC-4 egyértelműség | a hivatkozott kulcsot pontosan egy korábbi lépés írja; `-> input` tilos; kétszer írt kulcsra hivatkozni hiba |
 | IC-5 fail-closed | hiányzó forrás, hiányzó tag, ismeretlen átalakítás, méretkorlát: a lépés nem indul |
@@ -54,10 +54,16 @@ Egykulcsos lépés változatlan. Új workflow engine, Oracle-specifikus adapter,
 | külön `bindings` mező a workflow-ban | a workflow-definíció checksumja nincs benne az artifactban; új artifact- vagy kontextusmező kellene |
 | natív „compose” komponens | egy komponens egy bemeneti kulcsot kap; a változókhoz új interfész kellene |
 
+### Mérés a valódi Oracle modullal (2026-12-04)
+
+A pinelt modul `observe` válasza `{"status":"ok","result":{state, effective_config, provider_metadata}}`; a kötési modul `observation_b64` bemenete a `result` tag. Tagkiválasztás nélkül tehát a javaslat a valódi modulra nem alkalmazható, ezért engedi az IC-2 az egyszintű tagot. A tag bájtjai a termelő kimenetének kanonikus alakjából származnak: a verifier a teljes kimenetet olvassa be az `output_digest` alatt, abból veszi a tagot.
+
+Ugyanez a mérés: a megtagadott vagy sikertelen olvasás a modul domain hibája egy **sikeres** lépésben. Ilyenkor a `result` tag hiányzik, és az összeállítás az IC-5 szerint nem indul.
+
 ## 4. Amit ez nem old meg
 
 - A `SchemaDigest` (registry) és az `ObjectDigest` (Forms) ma nem Relay-lépés kimenete: `caller` tagként jönnek. Eredetüket az ORIGIN-3 és ORIGIN-2 igazolja; az összeállítás ehhez a kötési pontot adja.
-- A valódi Oracle modul eredménye és a kötési modul `observation_b64` elvárása közti egyezést a teljes úton még mérni kell.
+- A valódi modul `result` tagja és a kötési modul közti egyezést a teljes úton, kiértékeléssel még mérni kell.
 - A cabinet a modul kimenetét `interface{}`-be dekódolja (`service.go`), a számok `float64`-ek lesznek: 2^53 feletti egész pontossága elveszhet, és az `output_digest` már az átalakított értéken áll. Ez meglévő viselkedés, kódolvasásból; mérés és döntés kell, mielőtt a `#b64` tagot „a szolgáltató bájtjainak” bármi nevezné. (Az ORIGIN-1 a nyers választ külön, bájtra őrzi.)
 - A megőrzött kimenetekre és bemenetekre ugyanaz az adatvédelmi előfeltétel áll, mint az ORIGIN-1 nyers válaszára.
 
