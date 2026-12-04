@@ -20,22 +20,21 @@ A változtatás két fájl: `pkg/releaseadmission/releaseadmission_test.go` és 
 
 #266: minden ellenőrzés sikeres vagy kihagyott. A régi #243 egyetlen eltérése a `rust` job bukása volt.
 
-## Fenntartás
+## Helyesbítés a `rust` kapuról
 
-A #266 `rust` zöldje nem bizonyíték: ugyanazon a fán, ugyanazzal a `cargo-deny` verzióval helyben `advisories FAILED` (visszavont `pin-project-lite 0.2.17`; lásd [`README.md`](README.md), 2. lelet). A hiba az A2 változtatásától független, a base fájában is megvan.
+A lap első változata fenntartást tett a #266 `rust` zöldjére. **A fenntartás téves volt:** a futás a PR merge-eredményét ellenőrizte (`706bc64`), amelyben a `pin-project-lite` a base-ből a javított `0.2.19`. A `5bb1903` fej saját fája `0.2.17`-et tartalmaz, és önmagában a kapun bukna; a CI nem azt a fát vizsgálta, és nem is az kerül a `main`-re.
 
 ## Állapot a mérés után
 
 - Azonossági feltételek: **teljesülnek**.
-- Az A2 változtatásra releváns kapuk (Go tesztek, lefedettség, mutáció, Python, docgate, manifest): **zöldek**.
-- A `rust` ellátásilánc-kapu ezen a fán ténylegesen **nem teljesül**.
+- A #266 CI ellenőrzései a PR merge-eredményén: **zöldek**, a `rust` is.
 
 ## Tulajdonosi döntés (2026-12-04)
 
-**Az A2 elfogadása átvihető a bizonyított Go tesztelési hatókörben.** Ez nem igazolja a Rust ellátásilánc-kapu teljesülését. A #266 `main` integrációja előtt a javított függőségű baseline-t be kell olvasztani, és minden releváns kaput újra kell futtatni; a `rust` kapu tényleges teljesülése nem hagyható ki. A teljes A2 job újrafuttatása nem szükséges.
+**Az A2 elfogadása átvihető a bizonyított Go tesztelési hatókörben.** Ez nem igazolja a Rust ellátásilánc-kapu teljesülését. (A döntés a fenti, azóta helyesbített fenntartás ismeretében született; a feltételei változatlanul érvényesek.) A #266 `main` integrációja előtt a javított függőségű baseline-t be kell olvasztani, és minden releváns kaput újra kell futtatni; a `rust` kapu tényleges teljesülése nem hagyható ki. A teljes A2 job újrafuttatása nem szükséges.
 
 | Állítás | |
 |---|---|
 | az A2 eredeti szakmai eredménye érvényes | igen |
 | az elfogadás átvihető az azonos tartalmú commitra | igen |
-| az új ág minden integrációs kapuja bizonyítottan teljesül | **nem** (ez a #266 merge-feltétele) |
+| az új ág minden integrációs kapuja bizonyítottan teljesül | a döntéskor a téves fenntartás miatt „nem” volt; a #266 merge-feltétele a javított baseline-nal egyesített fejen futó kapuk |
