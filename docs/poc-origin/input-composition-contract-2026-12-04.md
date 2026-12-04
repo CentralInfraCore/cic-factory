@@ -1,0 +1,74 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# Összetett bemenet több forrásból: felmérés és minimális szerződésjavaslat (2026-12-04)
+
+Státusz: **concept**, tulajdonosi döntésre vár. Kód nem készült. Alap: `CIC_Relay` `main` = `483f5fe`.
+
+## 1. A feladat
+
+A kötési modul egyetlen bemeneti objektumot kap, amelynek részei több forrásból jönnek (séma, objektumvetület, receipt, elem-bizonyíték, megfigyelés). A hiányzó képesség nem a második bemeneti kulcs, hanem ennek az egy objektumnak a **determinisztikus és utólag ellenőrizhető előállítása**.
+
+## 2. Mit tud a meglévő rendszer
+
+| Mechanizmus | Hol | Mit ad | Mit nem |
+|---|---|---|---|
+| lépésnyelvtan `komponens.művelet(kulcs) -> kulcs` | `core/cabinet/graph.go` | egy kulcs be, egy ki; a változók: `input` és a korábbi kimenetek | több forrás, tagkiválasztás, átalakítás |
+| `ProofStepV2`: nyers lépésszöveg, `input_digest`, `output_digest` | `core/cabinet/prooftrace_v2.go` | mindhárom a lánchash alatt | a verifier ma nem veti össze a fogyasztó bemenetét a termelő kimenetével |
+| `canonicaljson` + `hashValue` | `core/cabinet/proof_trace.go` | a bemenet és kimenet digestje egy kanonizáláson | — |
+| tartalom szerint címzett evidence-tár | `pkg/evidencestore` | objektum megőrzése és visszaolvasása | kimenetet csak kiértékelő lépés őriz (`keepOutput`) |
+| verifier pinek (ORIGIN-1) | `pkg/o1verify` | operátor által elfogadott send policy és kontextus | elfogadott adatfolyam |
+| `cidag` sablon (`needs`, `inputs`) | `pkg/cidag` | CI-lépések DAG-ja skalár paraméterekkel | objektumok átadása a workflow-ban |
+| IaC `$value: {ref, kind}` | `core/nexus/iac` | erőforrások közti hivatkozás | futásidejű bekötés |
+| koncepció-doksik (`graf_vegrehajtas.md`, `dependency_modell.md`) | `docs/hu/concept` | sorrend és függőség leírása | bemenet-összeállítás szerződése |
+
+**Következtetés:** meglévő szerződés a több forrásból álló bemenetre a vizsgált helyeken nincs. A bizonyításhoz szükséges elemek viszont megvannak. A modell létezik, az implementációs híd a `parseStep` / `execCtx.Get(step.InputKey)` pontnál szakad meg.
+
+Az ORIGIN-1 e2e tesztben ma a (kézzel írt) olvasó modul maga adja vissza az egész összetett objektumot. Ez a vendég által összeállított bemenet: elfogadási célra nem elég.
+
+## 3. Javaslat: deklarált összeállítás a lépésszövegben
+
+```
+reader@1.0.observe(input) -> observed
+binder@1.0.bind({observation_b64=observed#b64, schema_b64=input.schema_b64, scope_id=input.scope_id}) -> bound
+```
+
+| Szabály | Tartalom |
+|---|---|
+| IC-1 alak | a zárójelben `{cél=forrás[#átalakítás], …}`; célnevek egyediek, bájtsorrendben; egyetlen kanonikus írásmód |
+| IC-2 forrás | egy korábbi lépés kimeneti kulcsa, vagy az `input` egy felső szintű tagja (`input.név`). Mélyebb útvonal, kifejezés, literál, alapérték nincs |
+| IC-3 átalakítás | kettő: nincs (JSON-érték változatlanul) és `#b64` (a forrás **kanonikus JSON bájtjai** base64-ben) |
+| IC-4 egyértelműség | a hivatkozott kulcsot pontosan egy korábbi lépés írja; `-> input` tilos; kétszer írt kulcsra hivatkozni hiba |
+| IC-5 fail-closed | hiányzó forrás, hiányzó tag, ismeretlen átalakítás, méretkorlát: a lépés nem indul |
+| IC-6 identitás | a bemenet a célobjektum kanonikus JSON-ja; `input_digest` a meglévő `hashValue`. Új digest-fajta nincs |
+| IC-7 megőrzés | az összeállításban hivatkozott lépéskimenetet és a kész bemenetet a host őrzi meg a meglévő evidence-tárban; ha nem tudja, a futás evidencia-hibás |
+| IC-8 ellenőrzés | a verifier a lépésszövegből (lánchash alatt) kiolvassa az összeállítást, a termelő lépés `output_digest`-je alatti bájtokat beolvassa, az átalakítást megismétli, és a megőrzött bemenet megfelelő tagjával egyezteti; a megőrzött bemenet digestje a fogyasztó `input_digest`-je |
+| IC-9 pin | az elfogadott lépésszöveg(ek) sha256-át az operátor adja a verifiernek. Pin nélkül az eredmény `NOT_ESTABLISHED` |
+| IC-10 eredet | tagonként: `step` (a termelő lépés indexe és digestje) vagy `caller` (az `input`-ból). A `caller` tag kötött, de **eredete nincs igazolva** |
+
+Egykulcsos lépés változatlan. Új workflow engine, Oracle-specifikus adapter, új modul-ABI, új artifact-mező nincs. Változik: a lépésnyelvtan, a host bemenet-előállítása, a megőrzés köre és egy új verifier-állítás (a verifier verziója emelkedik; az eredményséma kompatibilitását a 4-es verziónál leírt módon kell dokumentálni).
+
+### Elvetett változatok
+
+| Változat | Miért nem |
+|---|---|
+| a modul visszhangozza a bemenetet | az eredetet a vendég állítja |
+| külön `bindings` mező a workflow-ban | a workflow-definíció checksumja nincs benne az artifactban; új artifact- vagy kontextusmező kellene |
+| natív „compose” komponens | egy komponens egy bemeneti kulcsot kap; a változókhoz új interfész kellene |
+
+## 4. Amit ez nem old meg
+
+- A `SchemaDigest` (registry) és az `ObjectDigest` (Forms) ma nem Relay-lépés kimenete: `caller` tagként jönnek. Eredetüket az ORIGIN-3 és ORIGIN-2 igazolja; az összeállítás ehhez a kötési pontot adja.
+- A valódi Oracle modul eredménye és a kötési modul `observation_b64` elvárása közti egyezést a teljes úton még mérni kell.
+- A cabinet a modul kimenetét `interface{}`-be dekódolja (`service.go`), a számok `float64`-ek lesznek: 2^53 feletti egész pontossága elveszhet, és az `output_digest` már az átalakított értéken áll. Ez meglévő viselkedés, kódolvasásból; mérés és döntés kell, mielőtt a `#b64` tagot „a szolgáltató bájtjainak” bármi nevezné. (Az ORIGIN-1 a nyers választ külön, bájtra őrzi.)
+- A megőrzött kimenetekre és bemenetekre ugyanaz az adatvédelmi előfeltétel áll, mint az ORIGIN-1 nyers válaszára.
+
+## 5. Elfogadási ellenpróbák
+
+Idegen futásból származó kimenet; módosított megőrzött kimenet vagy bemenet; felcserélt célnevek; hiányzó vagy többlet tag; kétszer írt kulcs; `-> input`; nem pinelt lépésszöveg; ismételt JSON-kulcs; nem megőrzött forrás; `caller` tag `step`-nek mutatása. Pozitív: két és három forrás, valódi Engine-nel.
+
+## 6. Döntendő
+
+| # | Kérdés | Javaslat |
+|---|---|---|
+| IC-D1 | az összeállítás a lépésszövegben (3. szakasz)? | igen |
+| IC-D2 | `input.név` tag megengedett `caller` jelöléssel? | igen, a PoC enélkül nem zárható le az ORIGIN-2/3 előtt |
+| IC-D3 | a számpontosság kérdése előfeltétel? | mérés az implementáció első lépése; ha veszteség igazolódik, külön döntés |
