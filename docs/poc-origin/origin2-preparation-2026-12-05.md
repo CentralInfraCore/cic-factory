@@ -7,7 +7,7 @@
 |---|---|
 | CIC_Relay `main` | `1573236` (verifier 7: `feature/schema-release-admission` `6deb0c7`, nincs a `main`-en) |
 | cic-primitive-forms `main` (#180 benne) | `f128017` |
-| cic-schema-registry publikus `main` | a 2026-12-05-i helyi klón `origin/main` ága |
+| cic-schema-registry publikus `main` | `c595080` |
 | cic-module-oracle-cloud (a Relay pinje) | `a59e0fc` |
 
 ## 1. Mérés: a Forms újraszámol az aláírt registry-sémából
@@ -75,7 +75,7 @@ Nem névkonverziós hiba: a kanonikus séma és a szolgáltatói API között me
 | registry `ProviderCorrespondence` | gépileg olvasható megfeleltetés (`direct`, `transform`, `derived`, `composition`, …) | igen, de **csak storage-ra**, validátor és fogyasztó nélkül; a #134/thead17 döntés szerint dokumentációs konvenció |
 | aláírt `NetworkSpaceOracleCloud` séma `description` | `cidr_block` ↔ `cidrBlocks[0]`, `dns_label` ↔ `dnsLabel`, … | aláírt, de próza |
 
-**A híd itt szakad meg:** `objreqmap` a plan útvonalakat sémanevekkel adja (`$.cidr_block`), a `derivedRequest` a lefedettséget szolgáltatói nevek alatt keresi, és `OBJREQ`/lefedettségi elutasítással áll meg (a kódból olvasva; aláírt hálózati sémával végigfuttatva nem mértem).
+**A híd itt szakad meg:** `objreqmap` a plan útvonalakat sémanevekkel adja (`$.cidr_block`), a `derivedRequest` a lefedettséget szolgáltatói nevek alatt keresi, és lefedettségi elutasítással áll meg (a kódból olvasva; aláírt hálózati sémával végigfuttatva nem mértem).
 
 A PoC-hoz a `direct` nem elég: a kötelező `cidr_block` a lista **első eleme** (`composition`).
 
