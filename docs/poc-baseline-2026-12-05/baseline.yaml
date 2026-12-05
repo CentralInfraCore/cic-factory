@@ -1,0 +1,103 @@
+# Technological PoC baseline, 2026-12-05. Digests are sha256 of the raw bytes.
+baseline: cic-poc-technological/2026-12-05
+verifier_version: "10"
+repositories:
+  CIC_Relay:
+    url: https://github.com/CentralInfraCore/CIC_Relay
+    commit: c823610fde198107c350ee094e94859bb29671c7
+    role: runtime, binding module, verifier, tests
+  cic-primitive-engine:
+    url: https://github.com/CentralInfraCore/cic-primitive-engine
+    commit: 109d3e2b57b7b21bef3c5e29e2f2335e422b9860
+    role: evaluator, built from source
+  cic-module-oracle-cloud:
+    url: https://github.com/CentralInfraCore/cic-module-oracle-cloud
+    commit: a59e0fc473dbc8073dba64c5ba7caf9bf48d69c3
+    role: provider module, committed wasm
+  cic-primitive-forms:
+    url: https://github.com/CentralInfraCore/cic-primitive-forms
+    commit: f12801700f4d898d7964ef9cc224ca379ac248c1
+    role: materialiser, linked Go module
+    module: github.com/CentralInfraCore/cic-primitive-forms/go
+    version: v0.0.0-20261204192251-f12801700f4d
+    go_sum: h1:sb2V/28QFvh8BMRFbp6sn9L9scqIjQjpCNG0Sr/p6Qc=
+  cic-primitives:
+    url: https://github.com/CentralInfraCore/cic-primitives
+    commit: 73ae4692f0680a316d367179ce057195a0031688
+    role: grammar files
+    release_tag: primitives/@v0.2.1
+    release_tag_commit: 5e8c3219b52399e3e764b0b0bb27de710f5445a4
+    release_record_source_commit: 106965b8cea7cce2081beb77008753af21e68b46
+  cic-schema-registry:
+    url: https://github.com/CentralInfraCore/cic-schema-registry
+    commit: 95601228a471fd1da0ca135a39bced92496b0300
+    role: published network schemas
+toolchain:
+  image: golang@sha256:957952ae74dc010608717144399a59a2c6e82ea03d63be1c7ff6577c5a135f93  # go 1.26.11
+binaries:
+  engine: sha256:758b214766992984fd93e0a88c266bc163395532ac4f11d5e943b8898f10268a
+  o1verify: sha256:7ba5ff8a090538b5c1d4cd81a23c4b6892499f50252bf4e9d8f51abd13814e13
+  binding_module: sha256:1a3fcd8cec56976e689713c0b1da7130f6d8be53dd11ca917457cc2b2af050db
+  reference_module: sha256:66b86e5f221c7e91d4334273d57af33c01f3116df1a4f9f35c7fdfa10d2d57e0
+  oracle_module_raw: sha256:88ff6b03befeb87630b7e34611ec34455b7f82cda83828757836301f96f408eb
+  oracle_module_executed: sha256:df0ba46d533da4484c1ea183a3210a5646ff588cd76adc6b4c3b6c782ae3c61e
+grammar:
+  name: cic-primitives-73ae469-6a188078
+  manifest: sha256:6a188078cce5dcbd14576d1ae4391602cd6720d22c6c482c1d78e5a4d9eefca3
+fixtures:  # paths in CIC_Relay at its commit above
+  pkg/materialization/testdata/acceptance_vectors.json: sha256:f84e86fb2a41f371502335e65290081c6639cc20d28825d038ef695308269966
+  pkg/observation/testdata/coverage-rules.json: sha256:af6c51f153ecfab0f3f9d164f8774fff26601a4c9ada0e49da1131d787b920dd
+  pkg/boundrecord/testdata/network-space/schema.yaml: sha256:11745f42488f93a3a4cb1d4dbc300919b7c11f6fcd8f53e8523f3ea5cf2468a8
+  pkg/boundrecord/testdata/network-space/oracle-cloud.schema.yaml: sha256:659b0d06bd244e9a564ef5f1ba9aa9da459f944bb35e137b0765739b8977ead7
+  pkg/boundrecord/testdata/network-space/correspondence.yaml: sha256:37ddcde8ab4de8c626429d148bfeb7468c3329f4ae6b45781692adcbecaaac7a
+  pkg/grammarrelease/testdata/cic-primitives-73ae469/files/LICENSE.md.fixture: sha256:4fffcdac095c0623fefb8515ab80b3e9629c0febc454456cd08b3cdf3c941720
+  pkg/grammarrelease/testdata/cic-primitives-73ae469/files/proposals/atom-grammar/P0-4-ACCESS-GRAMMAR.md.fixture: sha256:bc90c0ee03b418485d3e5d8ebbe2db52b60f8181dd57d0762973eef053d33279
+  pkg/grammarrelease/testdata/cic-primitives-73ae469/files/proposals/atom-grammar/P0-4-MIGRATION.md.fixture: sha256:b2a95bbee08c84aa4a2a88814617b630bb6dae0082ee4b1bbc258c0a27f76622
+  pkg/grammarrelease/testdata/cic-primitives-73ae469/files/proposals/atom-grammar/README.md.fixture: sha256:3e5e335199815e1035511584bc610f0034bacdfe2ec9fdd7189b2af47f48a92b
+  pkg/grammarrelease/testdata/cic-primitives-73ae469/files/proposals/atom-grammar/access-vectors/resolution.yaml.fixture: sha256:2d5c485d85fe0fa25011b7b49136deb9f396596b63046ea8e2bb28a733961be0
+  pkg/grammarrelease/testdata/cic-primitives-73ae469/files/proposals/atom-grammar/access_policy.py.fixture: sha256:62978692ec2e4987f62c666c667a18a272b7f9b15078aa2451cda9114e821e72
+  pkg/grammarrelease/testdata/cic-primitives-73ae469/files/proposals/atom-grammar/check_grammar.py.fixture: sha256:ef2d6a6e0f692c0e8a92cb813021193a8904cb41a7abc0ea838730b106726375
+  pkg/grammarrelease/testdata/cic-primitives-73ae469/files/proposals/atom-grammar/instance-grammar.schema.yaml.fixture: sha256:3af267cd6e7f0b9317e62bfcb8f0d1d20ef7f9b274d70a3c87538dff64fda657
+  pkg/grammarrelease/testdata/cic-primitives-73ae469/files/schemas/aggregate/policy-surface.yaml.fixture: sha256:96e6f21d2752ac76332fc8ec092626fdbf56c91103875383ffee7a0ed8a3b8f0
+  pkg/grammarrelease/testdata/cic-primitives-73ae469/files/schemas/atomic/access.yaml.fixture: sha256:281a0a5ec91c6e068bd50263cd4070ee8e2a5f8fdd559965e4c4da2818667df5
+  pkg/grammarrelease/testdata/cic-primitives-73ae469/files/schemas/atomic/role.yaml.fixture: sha256:71fc185a0bf78b7ba57b30bdea7fabda370a63b5c73de1cc4444aeea4f679659
+  pkg/grammarrelease/testdata/cic-primitives-73ae469/files/schemas/atomic/shape.yaml.fixture: sha256:3faf92f5dd57aaf384052e86fe2a06ac7cac545c26dbd1359d8c74fdb097bea7
+  pkg/grammarrelease/testdata/cic-primitives-73ae469/forms-pins-f12801700f4d.yaml.fixture: sha256:821e0959074b8bd4595d4a57d5b3ac7a8f19c374de8ee134c4e8e1a256845b56
+  pkg/grammarrelease/testdata/cic-primitives-73ae469/primitives-v0.2.1.yaml.fixture: sha256:e5d8268aede0d24f02e60a151099a2fdc7615172ed3105b0a05b6b5d19addf63
+ci:
+  evidence_run: https://github.com/CentralInfraCore/CIC_Relay/actions/runs/47512320321
+  artifact_digest: sha256:8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a
+  artifact_expires: 2027-03-05T11:01:32Z
+packages:
+  full-general-conformant:
+    archive: sha256:a691ce28736d5e6907eabe6346786fa79d5eda35811613ded6172d8f4a85a87c
+    artifact: sha256:75c1f963a858d0e3e03442cba16c7bf9eef31c5d3aaf5cafd11d471fb74cb336
+    bundle_pin: sha256:38566f0559f1ad1b0b161ca2269950e8423d8be8f15cd70c814ac5f66da59302
+    materialization_trust: sha256:2d35c4d9ee1e981937d679cef63913ae7462b3b05999995b606c03c23950c26f
+    release_policy: sha256:3a2bf1f02bdaf77ccc7642262deec1d57f5b370cdb517f85edf84ad10e59c001
+    primitive_release: sha256:d8f115a1deea0de5417c11f3ed02c03eda6dd0234454f2e7f06880717dccb1cb
+    authored_document: sha256:b594a4fd8889262af504d2650efd6e6d755c7144358d365f036574c67f20e565
+  full-general-drift:
+    archive: sha256:2b77ac8d81a39dcd0ed3e40b66992866f64a74c96b0d62138eba9a0292f116e7
+    artifact: sha256:36ab0a9f869c4b36c204d01be0a3bdf702683b2914309ba0ed54e8b525ed74ac
+    bundle_pin: sha256:037c2c1f306dc0873597fcd09293fcf143778206f4b9b84a60fa4449525853ef
+    materialization_trust: sha256:2d35c4d9ee1e981937d679cef63913ae7462b3b05999995b606c03c23950c26f
+    release_policy: sha256:3a2bf1f02bdaf77ccc7642262deec1d57f5b370cdb517f85edf84ad10e59c001
+    primitive_release: sha256:d8f115a1deea0de5417c11f3ed02c03eda6dd0234454f2e7f06880717dccb1cb
+    authored_document: sha256:b594a4fd8889262af504d2650efd6e6d755c7144358d365f036574c67f20e565
+  full-oracle-conformant:
+    archive: sha256:a0ed451380e0721c932794b3dfb3a762269067c4dfb75749580348314f5431f0
+    artifact: sha256:90a4464c9f9f5f5227e9a5c3fb2f60a85130ccec052a026b01fee56809e6b507
+    bundle_pin: sha256:790c6b77b506633441e7f2e35120416e28f7c2d6b62929b06504ea16405526ac
+    materialization_trust: sha256:2d35c4d9ee1e981937d679cef63913ae7462b3b05999995b606c03c23950c26f
+    release_policy: sha256:3a2bf1f02bdaf77ccc7642262deec1d57f5b370cdb517f85edf84ad10e59c001
+    primitive_release: sha256:d8f115a1deea0de5417c11f3ed02c03eda6dd0234454f2e7f06880717dccb1cb
+    authored_document: sha256:b594a4fd8889262af504d2650efd6e6d755c7144358d365f036574c67f20e565
+  full-oracle-drift:
+    archive: sha256:b470a628aa88632b9889e74dc6928c9430bf483684faa173451d1d57bfd512ea
+    artifact: sha256:1b9d3aa26ff9791944d345d141a5c8a49a854bfb02a722269784e79446ec0e2e
+    bundle_pin: sha256:9cef1529bde4a3c2b800e1aef21feca2c2e5059bbfe2a03029b4db96f5aed548
+    materialization_trust: sha256:2d35c4d9ee1e981937d679cef63913ae7462b3b05999995b606c03c23950c26f
+    release_policy: sha256:3a2bf1f02bdaf77ccc7642262deec1d57f5b370cdb517f85edf84ad10e59c001
+    primitive_release: sha256:d8f115a1deea0de5417c11f3ed02c03eda6dd0234454f2e7f06880717dccb1cb
+    authored_document: sha256:b594a4fd8889262af504d2650efd6e6d755c7144358d365f036574c67f20e565

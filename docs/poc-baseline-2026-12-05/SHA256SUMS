@@ -1,0 +1,14 @@
+52ef7b52496854f39d1f41bbe30e8f152544071f37fb40551316807b0e7b12fb  ./README.md
+96a2f6e1600790fb10a6016195cf4fc70916ad62f9ed5f03c015b6a0bd2a57dc  ./baseline.yaml
+474a9001540ac8d0d4f722e6dba112dd865775ac3f606b06a9edd260701ea3ae  ./evidence/ci-SHA256SUMS
+65db3fa5061db6e1d2779612b910318f2bb8ac71e22b26a7893c88792dd9d965  ./evidence/ci-runs.txt
+837c5995eafd091eb214fedbe2c1ad5ada736d9a92829337dfb6bdd1e0f609a0  ./evidence/provenance.txt
+3bef82d95344ed56757e945adb143fa729bfab1df7e2f944dbe48062675aecfd  ./evidence/reproduction-local.txt
+d5738599dc4de6a6cc50940f475a5ef3992e19d3e2170aeea964fbfb231f1fee  ./evidence/test.log
+3426ee700aca21ad59288528896287e01a45122bf1a8458088599e0b5d358d78  ./evidence/verification.txt
+a691ce28736d5e6907eabe6346786fa79d5eda35811613ded6172d8f4a85a87c  ./packages/full-general-conformant.tar.gz
+2b77ac8d81a39dcd0ed3e40b66992866f64a74c96b0d62138eba9a0292f116e7  ./packages/full-general-drift.tar.gz
+a0ed451380e0721c932794b3dfb3a762269067c4dfb75749580348314f5431f0  ./packages/full-oracle-conformant.tar.gz
+b470a628aa88632b9889e74dc6928c9430bf483684faa173451d1d57bfd512ea  ./packages/full-oracle-drift.tar.gz
+52f01e7d17f2e61dae50b5d012bdf1bcfcaf83b3675aeddca0c4b32572937856  ./reproduce.sh
+b4387cb54f6a555f42c82532b18bd92913d65b83b3ab7c79b1366c737ea2423f  ./verify_packages.py
