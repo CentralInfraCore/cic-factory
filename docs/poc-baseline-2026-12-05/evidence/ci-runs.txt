@@ -1,0 +1,22 @@
+# workflow runs of CentralInfraCore/CIC_Relay at c823610fde198107c350ee094e94859bb29671c7 (main)
+47512320316 manifest-check success https://github.com/CentralInfraCore/CIC_Relay/actions/runs/47512320316
+47512320321 wp4-acceptance success https://github.com/CentralInfraCore/CIC_Relay/actions/runs/47512320321
+47512320326 o1-cross-repo success https://github.com/CentralInfraCore/CIC_Relay/actions/runs/47512320326
+47512320328 verify success https://github.com/CentralInfraCore/CIC_Relay/actions/runs/47512320328
+47512320342 engine-cross-repo success https://github.com/CentralInfraCore/CIC_Relay/actions/runs/47512320342
+47512320376 docgate success https://github.com/CentralInfraCore/CIC_Relay/actions/runs/47512320376
+47512320421 engine-cross-repo-v2 success https://github.com/CentralInfraCore/CIC_Relay/actions/runs/47512320421
+# check runs
+coverage success
+docgate success
+evaluator-boundary success
+evaluator-boundary-v2 success
+ffi success
+manifest success
+producer-to-admission success
+python success
+rust success
+verify success
+wp4-acceptance success
+# artifact wp4-acceptance of run 47512320321
+id=15929551250 digest=sha256:8421b9febc8bc83002ce4707b1c4225a4d09b0bf31b9d32cbc4f51397bf1ec0a expires=2027-03-05T11:01:32Z
