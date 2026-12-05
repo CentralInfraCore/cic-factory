@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # A valódi hálózati séma listái — 2026-12-05
 
-**Státusz: felmérés és javaslat (concept).** Mérés: a publikus `cic-schema-registry` `main` (`bc87596`), a pinelt Engine
+**Státusz: felmérés; döntések az 5. szakaszban (concept, implementáció külön).** Mérés: a publikus `cic-schema-registry` `main` (`bc87596`), a pinelt Engine
 (`cic-primitive-engine` `109d3e2`, bináris `sha256:758b2147…`), CIC_Relay #295. Szintetikus kérésekkel; élő OCI nincs.
 
 ## 0. Helyesbítés
@@ -83,7 +83,7 @@ A `cidrBlocks[0]` elsődleges volta a registry megfeleltetés-fájljának állí
 ellenőrizte. A `first-element` egymagában a teljes CIDR-konfigurációt nem igazolja: H3 mindkét felét együtt kell mérni, és
 a két mező együtt fedje a listát (üres `cidrBlocks` elutasítás; ismételt blokk elutasítás).
 
-## 4. Döntést igénylő pontok
+## 4. Döntést igénylő pontok (a javaslatok; a döntés az 5. szakasz)
 
 | # | Döntés | Javaslat |
 |---|---|---|
@@ -93,3 +93,29 @@ a két mező együtt fedje a listát (üres `cidrBlocks` elutasítás; ismételt
 | L-D4 | `definedTags` | a PoC-ban nincs leképezve, és a `tags` összehasonlítás **csak** a `freeformTags`-re vonatkozik, ezt a claim nevezze meg; ha ez mezőelhagyásnak számít, akkor a `definedTags`-et tartalmazó válasz elutasítása |
 
 Becslés H1–H5, H7: 8–16 óra; H4 a `definedTags` döntésétől függ.
+
+## 5. Döntések (tulajdonos, 2026-12-05)
+
+| # | Döntés |
+|---|---|
+| L-D1 | **IGEN.** Saját kulcsmező mint elem-levél, kötelező lista-coverage mellett. A meg nem figyelt lista nem azonos a megfigyelt üres listával. Az Engine saját szerződéses kérdése külön javítandó; nyilvános issue egyelőre HOLD |
+| L-D2 | **IGEN.** `cic-object-request-map/3` és `cic-provider-correspondence/2`; a korábbi szerződések jelentése változatlan |
+| L-D3 | **IGEN.** `rest-records` és `map-records`, zárt normatív műveletként. A `first-element` és a `rest-records` együtt fedje a teljes CIDR-listát; az ismétlődés ellenőrzése a teljes forráslistára vonatkozik |
+| L-D4 | **A `definedTags` egyszerű kihagyása NEM elfogadott**: a publikált `NetworkSpaceOracleCloud` séma a `tags` mezőt `freeformTags` + `definedTags` megfeleltetésként írja le. A PoC-ban a `freeformTags` támogatott, ha a `definedTags` igazoltan üres; nem üres vagy nem megfelelően megfigyelt `definedTags` esetén fail-closed. A teljes névteres tagtámogatás későbbi feladat |
+
+A javítás ellenőrzéséhez kötelező Relay-acceptance esetek:
+
+| Intent | Megfigyelt lista | Elvárt |
+|---|---|---|
+| azonos elemek | azonos elemek | `CONFORMANT` |
+| azonos elemek | eltérő sorrend | `CONFORMANT` |
+| lista | többletelem | `DRIFT` |
+| lista | hiányzó elem | `DRIFT` |
+| üres lista | megfigyelt üres lista | `CONFORMANT` |
+| üres lista | nem megfigyelt lista | elutasítás |
+| lista | ismételt elemazonosság | elutasítás |
+
+A teljes acceptance a valódi publikált hálózati sémával is mérendő; a szintetikus bizalmi környezet és a valódi
+release-admisszió különbsége explicit marad. PR-D1 implementációja párhuzamosan folytatható. Éles aláírás, élő OCI,
+Root CA, T3 és Replay **HOLD**.
+
