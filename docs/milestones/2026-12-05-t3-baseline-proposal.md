@@ -1,7 +1,10 @@
 # Javaslat: a 2026-12-05-i baseline bevonása a T3 időbizonyításba
 
-**Státusz: javaslat.** Semmit nem hajt végre, a meglévő T3 manifestet és szerződést (`cic-primitives`,
-`CIC-T3-MANIFEST/1`, 92 rekord) nem módosítja. Döntés a tulajdonosé.
+**Státusz: a hatókör jóváhagyva (tulajdonos, 2026-12-05), végrehajtási GO nincs.** Semmit nem hajt végre, a meglévő T3
+manifestet és szerződést (`cic-primitives`, `CIC-T3-MANIFEST/1`, 92 rekord) nem módosítja.
+
+Döntés: a baseline digestje **külön T3 tételként** bekerül; lehetőleg az első időbélyegzési alkalommal, de a 92 rekord
+időbélyegzését nem késleltetheti.
 
 ## Javaslat
 
@@ -41,7 +44,7 @@ valamint a külön tulajdonosi GO-rekord. A baseline tételhez a GO-nak a fenti 
 Megőrzés: a baseline könyvtár és a tokenek kerüljenek a 92 rekord csomagjával azonos példányokba (a végállapot három
 példány); ma a baseline egyetlen helyen, a GitHub repóban és annak helyi klónjaiban van.
 
-## Döntési pontok
+## Ami még hiányzik
 
-1. Bekerüljön-e a baseline digest külön tételként?
-2. Ha igen: az első bélyegzési alkalommal, vagy a 92 rekord után (de legkésőbb 2026-12-15)?
+A végrehajtás külön tulajdonosi GO-t igényel, amely a fenti digestet megnevezi. Ha a baseline tétel az első alkalommal
+nem készül el, legkésőbb 2026-12-15-ig pótolandó, a 92 rekord tételétől függetlenül.
