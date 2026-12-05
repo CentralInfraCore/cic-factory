@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # A workflow input eredete és a primitive/grammar release identitása — 2026-12-05
 
-**Státusz: felmérés és javaslat (concept).** Kód nem változott. A 2. szakaszban két helyi mérés van, a többi statikus olvasás.
+**Státusz: felmérés; a javaslatok elfogadva (4. szakasz), implementáció ettől a dokumentumtól külön.** Kód nem változott. A 2. szakaszban két helyi mérés van, a többi statikus olvasás.
 CIC_Relay `main` `06d72d6` (ORIGIN-2 benne), cic-primitives `primitives/@v0.2.1` (`d661523`), cic-primitive-forms `f128017`.
 
 ## 1. A workflow input: három külön követelmény
@@ -51,3 +51,15 @@ Ez új claim (`grammar_release_identity`); hogy kötelező-e, döntés. Korlát:
 | PR-D1 | `grammar_release_identity` claim a `PrimitiveRelease` rekord alapján; kötelező-e a teljes acceptance-hez | claim igen; kötelező: igen, szintetikus rekorddal mérve |
 
 A `/2` jegyzék a `ProviderCorrespondence` digestjének (M-D1) is a helye lehet: a `/1` a nem `null` értéket elutasítja, és ez szabály, amelynek változása új azonosítót kíván.
+
+## 4. Döntések (tulajdonos, 2026-12-05)
+
+| # | Döntés |
+|---|---|
+| WI-D1 | **IGEN.** A `workflow_input_digest` még a Relay #295 integrációja előtt kerül a végleges `cic-materialization-manifest/2` szerződésbe. A `/2`-ben kötelező, a `correspondence_digest` viszont digest **vagy** `null`: a megfeleltetés szüksége és a workflow input hitelesítése független. A `/1` jelentése és bájtjai változatlanok. A korábbi kísérleti `/2` vektorok az új követelmény teljesítése nélkül nem fogadhatók el. |
+| WI-D2 | **IGEN.** Az eredeti kliensbájtok megőrzése külön, nem kötelező claim. A kanonikus bemenet veszteségmentes és egyértelmű értelmezése követelmény marad: a veszteséges vagy többértelmű dekódolás elutasítása nem opcionális. |
+| PR-D1 | **IGEN.** `grammar_release_identity` kötelező claim, a meglévő `PrimitiveRelease` envelope 3 szerződés alapján, szintetikus aláíróval mérve. A ténylegesen használt grammar-fájlok identitását kell ellenőrizni, nem csak a release rekord állításait. |
+| `provider_correspondence` | **IGEN**, kötelező claim. Megfeleltetés nélkül akkor igazolt, ha a hitelesített jegyzék nem nevez meg megfeleltetést, és a tényleges kiértékelés sem használ. |
+| valódi hálózati séma | külön munkaszál: a `NetworkSpaceOracleCloud` nem kulcsos listája a meglévő Primitives, Forms és Engine szemantikából; mezőelhagyás, mesterséges kulcs, implicit listakonverzió nem elfogadott |
+
+A teljes acceptance fail-closed; a szintetikus és a valódi bizalmi környezet eredménye elkülönül. Éles aláírás, élő OCI, Root CA, T3 és Replay **HOLD**.
