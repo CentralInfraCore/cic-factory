@@ -8,7 +8,9 @@ a külső reprodukciót 2026 decemberében kell megszervezni; a megnevezés cél
 Csak publikus anyagot: ezt a leírást és a `cic-factory` repót. Titok, kulcs, felhő-hozzáférés, a fejlesztő gépe nem kell.
 
 ```sh
-git clone https://github.com/CentralInfraCore/cic-factory && cd cic-factory
+(
+git clone https://github.com/CentralInfraCore/cic-factory || { echo "STOP: clone failed" >&2; exit 2; }
+cd cic-factory || { echo "STOP: no checkout directory" >&2; exit 2; }
 bash <<'END'
 set -u -o pipefail
 want=b5617c054f6da456aedfc67cd0c39fdd96b1772d
@@ -35,14 +37,17 @@ echo "run exit: $run, report: $report"
 [ "$run" = 0 ] || exit 1
 [ "$report" = complete ] || exit 3
 END
-echo "script exit: $?"
+rc=$?
+echo "script exit: $rc"
+exit "$rc"
+)
 ```
 
 | Kilépés | Futás | Riport |
 |---|---|---|
 | `0` | a `reproduce.sh` sikeres | teljesen megőrzött |
 | `1` | nem sikeres (a kód a `reproduction.exit`-ben) | a `reproduction.report` mondja meg; `incomplete` esetén a futás eredménye sem ítélhető meg |
-| `2` | el sem indult (`reproduction.stop` az ok) | nincs |
+| `2` | el sem indult (az ok a `STOP:` sorban; a klónozás utáni leállásnál `reproduction.stop` is) | nincs |
 | `3` | a `reproduce.sh` sikeres | **nem** teljesen megőrzött: ez nem beadható reprodukciós riport |
 
 Kell: Linux x86-64, `git`, `docker`, `python3` 3.11+, hálózat. Más architektúrán a bináris-azonosság nincs mérve.
@@ -50,7 +55,7 @@ Kell: Linux x86-64, `git`, `docker`, `python3` 3.11+, hálózat. Más architekt�
 ## Mit küldjön vissza
 
 - a teljes `reproduction.log`, a `reproduction.exit` (a `reproduce.sh` kilépési kódja), a `reproduction.report`
-  (`complete` vagy `incomplete`), valamint a `script exit:` sor; leállás esetén a `reproduction.stop`;
+  (`complete` vagy `incomplete`), valamint a `script exit:` sor; leállás esetén a `STOP:` sor és a `reproduction.stop`;
 - a gép architektúrája, operációs rendszere, docker- és python-verziója;
 - a dátum, és hogy a saját nevében mit állít;
 - **minden eltérés és kifogás** is: a cél az eredmény megkérdőjelezhetősége, nem a megerősítése.
