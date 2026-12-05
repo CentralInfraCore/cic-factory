@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # ORIGIN-2 előkészítés, elvárt release és mezőmegfeleltetés — 2026-12-05
 
-**Státusz: felmérés és javaslat.** Egyetlen futtatott mérés van (1. szakasz), a többi statikus olvasás. Kód nem változott. A 3. és 4. szakasz javaslatai tulajdonosi döntésre várnak.
+**Státusz: felmérés; a javaslatok tulajdonosi döntése megszületett (2026-12-05, 7. szakasz).** Egyetlen futtatott mérés van (1. szakasz), a többi statikus olvasás. A jegyzék, az újraszámolás és a megfeleltetés **még nincs implementálva** (concept).
 
 | Repó | Commit |
 |---|---|
@@ -83,7 +83,7 @@ A PoC-hoz a `direct` nem elég: a kötelező `cidr_block` a lista **első eleme*
 
 Ami nem javasolt: aláírt sémák átnevezése, automatikus névkonverzió, a megfeleltetés Go-kódba égetése.
 
-## 5. Döntést igénylő pontok
+## 5. Döntési pontok (a döntés: 7. szakasz)
 
 | # | Döntés | Javaslat |
 |---|---|---|
@@ -99,3 +99,16 @@ Ami nem javasolt: aláírt sémák átnevezése, automatikus névkonverzió, a m
 3. Együtt: aláírt hálózati séma + jegyzék + megfeleltetés + valódi Engine és Oracle modul a `wp4-acceptance` kapuban.
 
 Az 1. pont a 2. nélkül is haladhat. Időbecslést a 2. pontra nem adok, amíg M-D1 nincs eldöntve.
+
+## 7. Tulajdonosi döntések (2026-12-05)
+
+| # | Döntés | Normatív feltétel |
+|---|---|---|
+| O2-D1 | **igen** | az `artifact:sign` alatt aláírt materializációs bemeneti jegyzék zárt, verziózott, determinisztikusan értelmezhető szerződés, minden újraszámolási bemenet identitásával; az aláíró jogosultsága kifejezetten kiterjed ilyen artifact jóváhagyására |
+| O2-D2 | **igen** | szintetikus aláíró és trust bundle a PoC-ban; valódi aláíró tulajdonosi HOLD |
+| O2-D3 | **igen** | a Forms Go modul pinelt függőség a verifierben; az implementáció identitását a **ténylegesen használt** implementációhoz kell kötni, a jegyzék állítása nem elég; független referencia-vektorok is kellenek |
+| M-D1 | **igen** | hálózati `ProviderCorrespondence` aláírt release-ként, a #134 döntés **kizárólag erre a hatókörre** újranyitva; műveletek: `direct`, `first-element` |
+
+A megfeleltetésre normatív: nevezze meg a forrás- és célreprezentáció identitását; csak az explicit támogatott műveleteket engedje; hiányzó, többértelmű vagy ütköző megfeleltetésnél utasítson el; a `first-element` üres listára, sorrendre és további elemekre vonatkozó jelentése pontosan definiált; az aláírt mapping digestjét a materializációs jegyzék **és** a kiértékelési kötés is köti. A `cic-object-request-map/2` új szerződésazonosító; a `/1` jelentése változatlan. Általános transzformációs nyelv nem készül.
+
+Végrehajtási keret: az ORIGIN-2 implementációja a mapping munkaszáltól függetlenül indul; kötelező claim csak saját bizonyítéka alapján lehet `ESTABLISHED`, a `full_acceptance` követelményei nem lazíthatók; a végleges acceptance a meglévő `wp4-acceptance` kapuba kerül; a szintetikus és a tényleges bizalmi policyval mért eredmény külön kezelendő. Éles kulccsal történő release-aláírás, élő OCI, Root CA elfogadása, T3 és Replay HOLD.
