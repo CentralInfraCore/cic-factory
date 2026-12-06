@@ -1,0 +1,30 @@
+HASH control: identical                             same_as_base=true
+HASH desired.schema_version changed                 same_as_base=true
+HASH desired.encoding changed                       same_as_base=true
+HASH observed.schema_id changed                     same_as_base=true
+HASH observed.schema_version changed                same_as_base=true
+HASH observed.encoding changed                      same_as_base=true
+HASH desired.data whitespace only                   same_as_base=false
+HASH desired.data semantic change (control)         same_as_base=false
+HASH desired.schema_hash changed (control)          same_as_base=false
+HASH observed.data changed (control)                same_as_base=false
+HASH kind changed (control)                         same_as_base=false
+HASH no separator: kind|schema_id boundary shift    equal=true
+--- PASS: TestZZHashCoverage (0.00s)
+PLAN id=sha256:00404800265c68bd97e6c3e85c0ebe1ee6b1d76849c620465cd0c1807ac8e92e op=update ops=1
+EXEC baseline (approved plan, config, binding)            status=ok    requests=1 first=PUT https://iaas.eu-frankfurt-1.oraclecloud.com/20160918/vcns/ocid1.vcn.oc1..approved body={"displayName":"approved-name"} key=t/u/f if-match=etag-1
+EXEC same plan_id, config differs from desired            status=ok    requests=1 first=PUT https://iaas.eu-frankfurt-1.oraclecloud.com/20160918/vcns/ocid1.vcn.oc1..approved body={"displayName":"EVIL-RENAME"} key=t/u/f if-match=etag-1
+EXEC same plan_id, binding.resource_id differs            status=ok    requests=1 first=PUT https://iaas.eu-frankfurt-1.oraclecloud.com/20160918/vcns/ocid1.vcn.oc1..OTHER body={"displayName":"approved-name"} key=t/u/f if-match=etag-1
+EXEC same plan_id, binding.host differs                   status=ok    requests=1 first=PUT https://iaas.us-ashburn-1.oraclecloud.com/20160918/vcns/ocid1.vcn.oc1..approved body={"displayName":"approved-name"} key=t/u/f if-match=etag-1
+EXEC same plan_id, binding.base_path differs              status=ok    requests=1 first=PUT https://iaas.eu-frankfurt-1.oraclecloud.com/20990101/vcns/ocid1.vcn.oc1..approved body={"displayName":"approved-name"} key=t/u/f if-match=etag-1
+EXEC same plan_id, binding.key_id differs                 status=ok    requests=1 first=PUT https://iaas.eu-frankfurt-1.oraclecloud.com/20160918/vcns/ocid1.vcn.oc1..approved body={"displayName":"approved-name"} key=other/tenancy/key if-match=etag-1
+EXEC same plan_id, binding.revision differs               status=ok    requests=1 first=PUT https://iaas.eu-frankfurt-1.oraclecloud.com/20160918/vcns/ocid1.vcn.oc1..approved body={"displayName":"approved-name"} key=t/u/f if-match=etag-STALE
+EXEC same plan_id, ops replaced by another valid op       status=ok    requests=1 first=DELETE https://iaas.eu-frankfurt-1.oraclecloud.com/20160918/vcns/ocid1.vcn.oc1..approved body= key=t/u/f if-match=etag-1
+EXEC ops [Update,Change]                                  status=ok    requests=2 first=PUT https://iaas.eu-frankfurt-1.oraclecloud.com/20160918/vcns/ocid1.vcn.oc1..approved body={"displayName":"approved-name"} key=t/u/f if-match=etag-1
+EXEC same plan_id, ops order reversed [Change,Update]     status=ok    requests=2 first=POST https://iaas.eu-frankfurt-1.oraclecloud.com/20160918/vcns/ocid1.vcn.oc1..approved/actions/changeCompartment body={} key=t/u/f if-match=etag-1
+EXEC plan_id empty                                        status=ok    requests=1 first=PUT https://iaas.eu-frankfurt-1.oraclecloud.com/20160918/vcns/ocid1.vcn.oc1..approved body={"displayName":"approved-name"} key=t/u/f if-match=etag-1
+EXEC plan_id garbage                                      status=ok    requests=1 first=PUT https://iaas.eu-frankfurt-1.oraclecloud.com/20160918/vcns/ocid1.vcn.oc1..approved body={"displayName":"approved-name"} key=t/u/f if-match=etag-1
+EXEC replay: same approved request executed twice         status=ok    requests=2 first=PUT https://iaas.eu-frankfurt-1.oraclecloud.com/20160918/vcns/ocid1.vcn.oc1..approved body={"displayName":"approved-name"} key=t/u/f if-match=etag-1
+EXEC replay: same approved request executed five times    status=ok    requests=5 first=PUT https://iaas.eu-frankfurt-1.oraclecloud.com/20160918/vcns/ocid1.vcn.oc1..approved body={"displayName":"approved-name"} key=t/u/f if-match=etag-1
+--- PASS: TestZZExecuteNotBoundToPlan (0.00s)
+ok  	github.com/CentralInfraCore/wasm-module-template/module	0.004s
