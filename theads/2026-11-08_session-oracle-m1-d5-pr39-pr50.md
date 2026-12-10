@@ -1,6 +1,6 @@
 # Thread-napló — 2026-11-08 (Oracle-modul: binding.resource_id M1, M3, M5, kanonikus JSON, M4a, M4b, Destroy/Invoke felmérés, D5, döntési előterjesztés; #39–#50)
 
-Interaktív session transcriptje 2026-11-08T06:27:38Z (a 2026-11-07_session-oracle-01b-a-pr36-pr38 naplóban lezárt pont) után 2026-11-08T20:00Z-ig: a binding.resource_id szerződés tervezete, az M1 (cic-module-oracle-cloud #39, F1 javítással), az M3 (#40), az M5 (#41), a pontos JSON-egyenlőség és a Plan-noop javítása (#42), az M4 felmérés és az M4a implementáció (#43, F1: a create-terv konformitása), az M4b Relay-követelmények dokumentációja (#44, F1: a host-hívás kötése, F2: fail-closed rögzítés) — #39–#44 mind mergelve és a devel push-CI ellenőrizve; ezt követi a Destroy/Invoke felmérés és szerződéstervezet (#46), a D5 (#47–#49) és a döntési előterjesztés (#50, F1/F2 javítással, mergelve 47ef745, devel push-CI sikeres); a napló a naplópótlás kérésével zárul. **Ez a napló utólag készült a session transcriptjéből** (ugyanaz a 081edee1… .jsonl), a session alatt nem vezettem menet közben; ugyanezt a fájlt korábban (75a91de, pr39-pr44 néven) a 13:37Z-ig terjedő állapotban commitoltam és pusholtam, ez annak bővítése és átnevezése. A 13:44Z utáni szakasz két transcriptből áll (081edee1… a 19:26Z-ig, majd dadb9642…), a 14:53Z és 17:58Z közti szünet a transcriptben is szünet. A felmérések, probe-ok és szerződéstervezetek a job ref/ könyvtárában vannak, nem ebben a naplóban.
+Interaktív session transcriptje 2026-11-08T06:27:38Z (a 2026-11-07_session-oracle-01b-a-pr36-pr38 naplóban lezárt pont) után 2026-11-08T20:45Z-ig: a binding.resource_id szerződés tervezete, az M1 (cic-module-oracle-cloud #39, F1 javítással), az M3 (#40), az M5 (#41), a pontos JSON-egyenlőség és a Plan-noop javítása (#42), az M4 felmérés és az M4a implementáció (#43, F1: a create-terv konformitása), az M4b Relay-követelmények dokumentációja (#44, F1: a host-hívás kötése, F2: fail-closed rögzítés) — #39–#44 mind mergelve és a devel push-CI ellenőrizve; ezt követi a Destroy/Invoke felmérés és szerződéstervezet (#46), a D5 (#47–#49) és a döntési előterjesztés (#50, F1/F2 javítással, mergelve 47ef745, devel push-CI sikeres); a #46–#50 után a thread-napló pusholása (75a91de, 003fa98), majd a forrásalapú A1 / D5-6 kereszt-repozitóriumos felmérés (ref/a1-d56-cross-repo-survey-2026-11-08.md, nem commitolt, nem pusholt, PR nélkül) és döntési javaslata; a napló a felmérés utáni naplópótlás jóváhagyásával („meht") zárul. **Ez a napló utólag készült a session transcriptjéből** (ugyanaz a 081edee1… .jsonl), a session alatt nem vezettem menet közben; ugyanezt a fájlt korábban (75a91de, pr39-pr44 néven) a 13:37Z-ig terjedő állapotban commitoltam és pusholtam, ez annak bővítése és átnevezése. A 13:44Z utáni szakasz két transcriptből áll (081edee1… a 19:26Z-ig, majd dadb9642…), a 14:53Z és 17:58Z közti szünet a transcriptben is szünet. A felmérések, probe-ok és szerződéstervezetek a job ref/ könyvtárában vannak, nem ebben a naplóban.
 
 
 ### 2026-11-08 06:37 — Felhasználó
@@ -4747,4 +4747,208 @@ igen potold
 
 ~~~~~
 Forrásnak a session `.jsonl` transcriptet használom. Először megnézem a napló formátumát és azt, hol ér véget.
+~~~~~
+
+
+### 2026-11-08 20:01 — Claude
+
+~~~~~
+Összeállt az anyag (13:44-től 20:00-ig, 97 bejegyzés). Most hozzáfűzöm a naplóhoz, frissítem a fejlécet, átnevezem a fájlt, és helyben commitolom.
+~~~~~
+
+### 2026-11-08 20:01 — Claude
+
+~~~~~
+A thread-napló pótolva, és helyben commitolva (`003fa98`, aláírva). Még nincs pusholva.
+
+- **Fájl:** a napló átnevezve `theads/2026-11-08_session-oracle-m1-d5-pr39-pr50.md` néven. A régi `pr39-pr44` név már fent van a `cic-factory` `main` ágán, így a push átnevezésként fog látszani.
+- **Új szakasz:** 13:44Z-től 20:00Z-ig, 97 bejegyzés. Ide tartozik a Destroy/Invoke felmérés és szerződéstervezet (#46), a D5 (#47–#49), a #50 döntési előterjesztés F1/F2 javítással és mergelése (`47ef745`, sikeres `devel` push-CI), a #39–#44 naplóbővítés pusholása, és ez a kérés.
+- **Forrás:** két transcript (`081edee1…` a 19:26Z-ig, utána `dadb9642…`). A 14:53Z és 17:58Z közti szünet a transcriptben is szünet. A fejléc kimondja, hogy a napló utólag készült.
+- **Titokellenőrzés:** a mintakeresés (Vault-token, GitHub-token, privát kulcs, AWS-kulcs) nem talált semmit. Ez szűk keresés, nem teljes garancia.
+- **Nincs benne:** tool-hívás és kimenet, rendszer-emlékeztető, task-notification. Ami még nem került bele, az a pótlás utáni néhány üzenet, és az is, hogy ez a válasz maga.
+
+Pusholjam? A push kifejezett szót igényel, és egy fast-forward commitot visz fel (`75a91de..003fa98`).
+~~~~~
+
+### 2026-11-08 20:14 — Felhasználó
+
+~~~~~
+igen
+~~~~~
+
+### 2026-11-08 20:14 — Claude
+
+~~~~~
+Pusholtam: `75a91de..003fa98`, fast-forward, force nélkül. Az `origin/main` és a helyi `main` egyezik.
+
+Az utolsó néhány üzenet (a pótlás kérése után) és ez a válasz nincs a naplóban. Ha kéri, a következő lezárt feladatnál viszem be a következő napló-frissítéssel.
+~~~~~
+
+### 2026-11-08 20:18 — Felhasználó
+
+~~~~~
+<pasted_content id="567c">
+Igen, pótoljuk a #45–#50 thread-naplót helyi, aláírt commitban, push nélkül. Ez lezárja a dokumentációs és review-szakasz bizonyítékláncát.
+
+A következő érdemi lépés azonban szerintem már nem újabb modulfejlesztés, hanem az A1 / D5-6 architekturális döntés előkészítése.
+
+A #50-nel eljutottunk oda, hogy a problémák és a függőségek dokumentáltak. Most azt kell eldönteni, hogyan illeszkedik a realization context a CIC egészébe.
+
+## Javasolt sorrend
+
+1\. Thread-napló pótlása
+
+\#45–#50: HEAD-ek, merge commitok, CI run ID-k, review-megállapítások és azok lezárása. Külön rögzíteni, hogy a dokumentáció elfogadása nem jelent implementációs engedélyt.
+
+2\. A1 / D5-6 – kereszt-repozitóriumos szerződésvizsgálat
+
+A Forms, primitive-engine, primitives, schema-registry, OIS és Relay tényleges szerződéshatárainak megvizsgálása. Ne csak dokumentumkeresés legyen: a releváns implementációt és teszteket is olvassuk el.
+
+3\. A1 döntés
+
+Az objektumon belüli és kívüli realization context összehasonlítása: szemantikai következmények, trust boundary, digest/provenance, materialization receipt, visszatérő state és migráció.
+
+4\. Első implementációs vertical slice megtervezése
+
+Csak a döntés után: hitelesített context → levezetett target → ellenőrzött execution → observed state → proof. Implementációra itt még nem adnék GO-t.
+
+## Egy fontos kérdés a vizsgálathoz
+
+Én a külső realization context irányát tekinteném elsődleges hipotézisnek, de nem lezárt döntésnek.
+
+Ennek oka a CIC eredeti szemantikája:
+
+- Az intent azt mondja meg, mit szeretnénk.
+- A realization context azt rögzíti, hol, milyen providerrel, milyen jogosultság alatt valósítjuk meg.
+- Az observed state azt mondja el, mit jelentett vissza a rendszer.
+- A döntési és bizonyítéklánc köti össze a három különböző tényt.
+
+Ha a konkrét OCI account, region, API-verzió és végrehajtási identitás bekerülne az általános primitív objektumba, fennállna annak veszélye, hogy összekeverjük a deklarált szándék szemantikáját a telepítési környezetével.
+
+Ugyanakkor a külső modellnél bizonyítani kell, hogy a kontextus utólag nem cserélhető ki egy már jóváhagyott végrehajtás alatt. Ehhez önmagában a jelenlegi `target_digest` nem elég.
+
+Ez lenne az A1 döntés valódi műszaki tétje.
+
+## Konkrét feladatkiadás
+
+A következő munkát így indítanám:
+
+> Pótold a #45–#50 thread-naplót helyi, aláírt commitban, push nélkül.
+>
+> Utána készíts forrásalapú A1 / D5-6 kereszt-repozitóriumos felmérést. Vizsgáld a Forms, primitive-engine, primitives, schema-registry, OIS és Relay szerződéseit, implementációját és tesztjeit.
+>
+> Két alternatívát értékelj: realization context a materializált objektumon belül, illetve attól elkülönülve. Mindkettőnél térj ki a materializálásra, provenance-ra, a context és a state digestkötésére, jogosultságokra és az állapot-visszacsatolásra.
+>
+> Különítsd el a jelenleg implementált viselkedést, a dokumentált szerződést, a mérési bizonyítékot és a javaslatot.
+>
+> Ne módosíts implementációt, ne pusholj, és ne nyiss PR-t. A végén készíts döntési javaslatot, amelyet közösen felülvizsgálunk.
+
+A #50 dokumentációs szakaszát lezártnak tekintem. A következő szakasz célja nem újabb ellenőrzések hozzáadása az Oracle-modulhoz, hanem annak tisztázása, hogyan lesz a CIC általános, sémavezérelt szándékából hitelesített és bizonyítható infrastruktúra-realizáció.
+
+A WASM újraépítése, aláírása, release és production-integráció változatlanul HOLD.
+</pasted_content id="567c">
+~~~~~
+
+### 2026-11-08 20:18 — Claude
+
+~~~~~
+A 1. pont már kész: a #45–#50 napló pótolva, aláírva (`003fa98`). Push nélkülit kért, de a legutóbbi két üzenetében Ön kérte a pusholást, és az megtörtént. Most jön a forrásalapú A1 / D5-6 felmérés, csak olvasással. Először a #50 briefet és a repók helyét nézem meg.
+~~~~~
+
+### 2026-11-08 20:19 — Claude
+
+~~~~~
+A registry sémái már tartalmaznak `region` mezőt az objektumban. Ez közvetlen bizonyíték az A1-hez, ezért a környezetüket is elolvasom.
+~~~~~
+
+### 2026-11-08 20:20 — Claude
+
+~~~~~
+A primitives-oldali kép kész. Most a Forms és az engine forrása következik: mit hordoz a materializált objektum, mit ellenőriz a verifier, és mit tud a receipt a környezetről.
+~~~~~
+
+### 2026-11-08 20:21 — Claude
+
+~~~~~
+Röviden: a Forms és az engine kódját olvasom, hogy a materialize és a receipt hogyan kezeli a környezetből jövő adatot. Utána jön a Relay és az OIS, végül a felmérés dokumentuma.
+~~~~~
+
+### 2026-11-08 20:21 — Claude
+
+~~~~~
+A friss Relay `devel` ágon nincs `actuate`, a korábbi D5-2 felmérés viszont a helyi `55a899f`-en olvasta a `cic-flow` host modult. Ezt tisztáznom kell, mielőtt bármit állítok a Relay-ről.
+~~~~~
+
+### 2026-11-08 20:22 — Claude
+
+~~~~~
+Röviden: a Forms, engine, primitives, registry és Relay forrásszintű olvasása kész, csak az OIS maradt hátra, utána írom a felmérést. Az OIS-spec rövid.
+~~~~~
+
+### 2026-11-08 20:23 — Claude
+
+~~~~~
+Az OIS-spec koncepció-szintű, a Relay oldali OIS-seam kódja pedig `Intent{Actor, Action, TargetRef, Reason}`. Mielőtt írok, pontos fájl:sor hivatkozásokat gyűjtök a kulcsállításokhoz.
+~~~~~
+
+### 2026-11-08 20:23 — Claude
+
+~~~~~
+Az olvasás kész. Írom a felmérés dokumentumát a job `ref/` könyvtárába. Az nem commitolt, helyi fájl, így semmi nem megy fel és PR sem készül.
+~~~~~
+
+### 2026-11-08 20:24 — Claude
+
+~~~~~
+A dokumentum kész. Két állítást még ellenőrzök, amelyeket nem a friss klónon futtattam le: a Forms-oldali negatív keresést és a Relay „nincs típus" állítását.
+~~~~~
+
+### 2026-11-08 20:24 — Claude
+
+~~~~~
+A Relay-ben van `ExecutionContext` típus (`pkg/obs/types.go:11`, `core/cabinet/service.go:35`). A „nincs típus" állításomat ezek alapján felül kell vizsgálni.
+~~~~~
+
+### 2026-11-08 20:25 — Claude
+
+~~~~~
+Elkészült a forrásalapú A1 / D5-6 felmérés a javasolt döntéssel. Fájl: `jobs/forms-oracle-vcn-hardening-01b-a/ref/a1-d56-cross-repo-survey-2026-11-08.md`. A fájl nincs commitolva, pusholva sincs, PR nem készült, implementációhoz nem nyúltam. Ez a felmérés nem futtatott kódot és tesztet, ezért új mérési bizonyítékot nem ad.
+
+A felmérés a dokumentum 0. szakaszában sorolja fel, mit nem olvastam. Ilyen a Forms ADR-ek törzse a 0010-en kívül, az engine és a Forms forrása a hivatkozott helyeken kívül, a Relay cabinet futási bemenete és a KB.
+
+**Elavult klónok**
+- Mind az öt helyi klón le volt maradva a távoli fejtől, ezért friss, sekély klónokból olvastam a scratchpadben, és a helyi klónokhoz nem nyúltam.
+- A `CIC_Relay` `devel` ága elavult: nincs rajta a `cic-flow` host modul, így a `main` (`f5f4704`) az olvasott ág.
+- A fejléc rögzíti az ágakat és a commitokat, és ebből memóriát is írtam.
+
+**Új, forrásban igazolt tények**
+- **Primitives:** az `Address` a BindingSurface-é, nem az entitásé, és létezik pre-binding állapot (`logical_id` `key_fields` nélkül, D-016).
+- **Registry:** az Oracle-kindek `provider` és `location` (régió) mezője már az objektumban van, kötelező kulcsként. A közös VCN-fixture intentje viszont kontextus nélküli.
+- **Oracle-modul:** a `compartmentId` a config (intent) felület része, nem a target része.
+- **Forms:** az ADR 0010 már kimondja, hogy a környezeti tény megbízható, a hívó által adott kontextusban van, nem a dokumentumban. Az attestationt a könyvtár megőrzi, de nem ellenőrzi.
+- **Engine:** a receipt zárt, a context digestjének nincs benne mezője.
+- **Relay:** az egress és a sign-kulcs modul-szinten, betöltéskor kötődik. A kulcs egyetlen, folyamat-szintű env-konfiguráció, végrehajtásonkénti kötés nincs. Két `ExecutionContext` típus létezik, de egyik sem hordoz provider-környezetet.
+- **OIS:** a koncepció a célt az engedélyezési burokhoz köti. A Relay OIS-kapuja `CommitRef`-re szól, provider-célra nem.
+
+**Javaslat (nem döntés)**
+- **(ii) a végrehajtásra:** az objektumban lévő `provider`, `location` és `compartmentId` állítás marad, amelynek egyeznie kell a hitelesített contexttel. A target levezetője a context.
+- **Kicserélhetetlenség:** a context digestjét az approvalhoz kell kötni, az identitást végrehajtásonként kell feloldani, és az érvényességet az approval és a `sign` pillanatában is ellenőrizni kell.
+- **Receipt:** a zárt receipt (ii) alatt érintetlen maradhat, a context digestje az execution recordba kerül.
+- **Állapot-visszacsatolás:** a megfigyelt állapot mellé rögzíteni kell, melyik context alatt figyeltük meg.
+
+**Korrekció.** Az első változatban azt írtam, hogy a Relay-ben nincs „context" típus. A típusnév-keresés két `ExecutionContext`-et talált. Mindkettőt elolvastam: megfigyelési azonosító, illetve workflow-változótár, így a lényegi állítás megmaradt. A dokumentumban pontosítottam.
+
+**A tulajdonos dönt (a dokumentum 6. szakasza)**
+- **A1-Q1:** az objektumbeli elhelyezési állítások maradnak-e az objektumban, a context ellenőrzése alatt, vagy a context lesz az egyetlen forrás.
+- **A1-Q2:** a végrehajtásonkénti identitás-feloldás a Relay dolga-e, és milyen API-n éri el a guest.
+- **A1-Q3:** a context digestje az `execution_digest`-be kerül, vagy külön approval-kötés lesz.
+- **A1-Q4:** a realization context elfogadott snapshot-fajta-e a Forms P5-4-ben.
+
+A thread-napló a #50 utáni szakaszt még nem tartalmazza. Mehet a pótlása helyi commitban, push nélkül?
+~~~~~
+
+### 2026-11-08 20:45 — Felhasználó
+
+~~~~~
+meht
 ~~~~~
