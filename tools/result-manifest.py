@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Print a path- and content-bound SHA-256 for a Factory job result set.
+
+The manifest is deterministic JSON over every regular file beneath output/
+plus the review file. Symlinks and special files are rejected instead of being
+silently omitted or followed outside the job boundary.
+"""
+import hashlib
+import json
+import os
+import stat
+import sys
+
+
+def sha256_file(path):
+    digest = hashlib.sha256()
+    size = 0
+    with open(path, "rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            size += len(chunk)
+            digest.update(chunk)
+    return size, digest.hexdigest()
+
+
+def main(output_dir, review_path):
+    root = os.path.abspath(output_dir)
+    review = os.path.abspath(review_path)
+    entries = []
+    for current, dirs, files in os.walk(root, followlinks=False):
+        dirs.sort()
+        files.sort()
+        for name in dirs:
+            path = os.path.join(current, name)
+            if os.path.islink(path):
+                raise ValueError(f"symlink directory is not allowed: {os.path.relpath(path, root)}")
+        for name in files:
+            path = os.path.join(current, name)
+            mode = os.lstat(path).st_mode
+            if not stat.S_ISREG(mode):
+                raise ValueError(f"non-regular output is not allowed: {os.path.relpath(path, root)}")
+            size, digest = sha256_file(path)
+            rel = os.path.relpath(path, root).replace(os.sep, "/")
+            entries.append({"path": f"output/{rel}", "mode": stat.S_IMODE(mode),
+                            "size": size, "sha256": digest})
+
+    mode = os.lstat(review).st_mode
+    if not stat.S_ISREG(mode):
+        raise ValueError("review.md must be a regular file")
+    size, digest = sha256_file(review)
+    entries.append({"path": "review.md", "mode": stat.S_IMODE(mode),
+                    "size": size, "sha256": digest})
+    entries.sort(key=lambda item: item["path"].encode("utf-8"))
+    paths = [item["path"] for item in entries]
+    if len(paths) != len(set(paths)):
+        raise ValueError("duplicate result path")
+    payload = json.dumps(
+        {"format": "cic-factory-result-manifest/v1", "files": entries},
+        ensure_ascii=False, sort_keys=True, separators=(",", ":"),
+    ).encode("utf-8")
+    print(hashlib.sha256(payload).hexdigest())
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3:
+        raise SystemExit("usage: result-manifest.py OUTPUT_DIR REVIEW_FILE")
+    try:
+        main(sys.argv[1], sys.argv[2])
+    except (OSError, ValueError) as exc:
+        print(f"result manifest refused: {exc}", file=sys.stderr)
+        raise SystemExit(1)
