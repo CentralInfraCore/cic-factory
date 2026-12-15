@@ -142,6 +142,11 @@
       "pattern": "^[a-f0-9]{64}$",
       "description": "SHA-256 of the canonical cic-factory-result-manifest/v1 inventory: each regular output file is bound by path, permission mode, byte length, and content digest, together with review.md. Symlinks and special files are refused."
     },
+    "result_digest_format": {
+      "type": "string",
+      "enum": ["cic-factory-result-manifest/v1"],
+      "description": "Encoding used for result_digest. Absent on historical records, whose digest used the legacy concatenated-byte format."
+    },
     "reviewed_run_id": {
       "type": "string",
       "description": "Melyik futás eredményét zárta le a close. A review-ban megnevezett run_id-vel egyezik."

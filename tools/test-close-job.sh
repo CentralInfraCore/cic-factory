@@ -269,6 +269,8 @@ check "  a státusz done" "done" "$(status_of "$T")"
 check "  reviewed_run_id rögzítve" "RUN-BBB" "$(bash "$SRC/meta-get.sh" "$T/jobs/t/meta.yaml" reviewed_run_id)"
 check "  result_digest rögzítve (sha256)" "1" \
     "$(bash "$SRC/meta-get.sh" "$T/jobs/t/meta.yaml" result_digest | grep -cE '^[0-9a-f]{64}$')"
+check "  a result digest formátuma explicit" "cic-factory-result-manifest/v1" \
+    "$(bash "$SRC/meta-get.sh" "$T/jobs/t/meta.yaml" result_digest_format)"
 rm -rf "$T"
 
 echo

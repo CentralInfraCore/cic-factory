@@ -194,6 +194,7 @@ bash "$WORKDIR/tools/meta-set.sh" "$META" \
     'status=done' \
     "timestamps.completed=$NOW" \
     "result_digest=$RESULT_DIGEST" \
+    'result_digest_format=cic-factory-result-manifest/v1' \
     "reviewed_run_id=$RUN_ID"
 
 bash "$WORKDIR/tools/update-index.sh"
