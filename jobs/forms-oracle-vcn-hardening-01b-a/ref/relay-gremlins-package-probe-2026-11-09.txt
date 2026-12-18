@@ -1,0 +1,28 @@
+packages found: 31
+PKG ./cmd/relay | tests | rc=0 | 9s | efficacy=100.00% | Killed: 327, Lived: 0, Not covered: 16
+PKG ./core/modules/certselfsigned | tests | rc=0 | 2s | efficacy=100.00% | Killed: 12, Lived: 0, Not covered: 0
+PKG ./core/modules/cibuild | tests | rc=0 | 1s | efficacy=100.00% | Killed: 7, Lived: 0, Not covered: 1
+PKG ./core/nexus/crypto | tests | rc=0 | 60s | efficacy=95.00% | Killed: 19, Lived: 1, Not covered: 0
+PKG ./core/nexus/drift | tests | rc=0 | 2s | efficacy=100.00% | Killed: 11, Lived: 0, Not covered: 0
+PKG ./core/nexus/git | tests | rc=0 | 3s | efficacy=65.00% | Killed: 13, Lived: 7, Not covered: 1
+PKG ./core/nexus/iac | tests | rc=0 | 26s | efficacy=88.71% | Killed: 110, Lived: 14, Not covered: 6
+PKG ./core/nexus/isolation | tests | rc=0 | 3s | efficacy=100.00% | Killed: 23, Lived: 0, Not covered: 0
+PKG ./core/nexus/operator | tests | rc=0 | 9s | efficacy=88.57% | Killed: 31, Lived: 4, Not covered: 1
+PKG ./core/nexus/recorder | tests | rc=0 | 9s | efficacy=98.00% | Killed: 49, Lived: 1, Not covered: 0
+PKG ./core/nexus/sync | tests | rc=0 | 2s | efficacy=84.62% | Killed: 11, Lived: 2, Not covered: 0
+PKG ./core/nexus/types | NO_TESTS | rc=0 | 1s | efficacy=n/a | no-mutants
+PKG ./embedded/pki | NO_TESTS | rc=0 | 0s | efficacy=n/a | no-mutants
+PKG ./pkg/canonicaljson | tests | rc=0 | 2s | efficacy=95.00% | Killed: 19, Lived: 1, Not covered: 0
+PKG ./pkg/cicffi | tests | rc=0 | 0s | efficacy=100.00% | Killed: 1, Lived: 0, Not covered: 9
+PKG ./pkg/merkle | tests | rc=0 | 3s | efficacy=100.00% | Killed: 14, Lived: 0, Not covered: 0
+PKG ./pkg/obs | tests | rc=0 | 4s | efficacy=80.00% | Killed: 24, Lived: 6, Not covered: 6
+PKG ./pkg/sourcedigest | tests | rc=0 | 1s | efficacy=77.78% | Killed: 7, Lived: 2, Not covered: 0
+PKG ./tools/affected | tests | rc=0 | 2s | efficacy=100.00% | Killed: 9, Lived: 0, Not covered: 0
+PKG ./tools/canonicalize | tests | rc=0 | 1s | efficacy=100.00% | Killed: 6, Lived: 0, Not covered: 0
+PKG ./tools/certutils | tests | rc=0 | 0s | efficacy=100.00% | Killed: 7, Lived: 0, Not covered: 0
+PKG ./tools/oci-sign-demo | NO_TESTS | rc=0 | 4s | efficacy=0.00% | Killed: 0, Lived: 0, Not covered: 20
+PKG ./tools/sourcehash | tests | rc=0 | 0s | efficacy=100.00% | Killed: 3, Lived: 0, Not covered: 0
+PKG ./tools/statechain-demo | NO_TESTS | rc=0 | 1s | efficacy=0.00% | Killed: 0, Lived: 0, Not covered: 30
+PKG ./tools/symbolsgen | tests | rc=0 | 1s | efficacy=100.00% | Killed: 33, Lived: 0, Not covered: 4
+PKG ./tools/trustflow-demo | NO_TESTS | rc=0 | 0s | efficacy=0.00% | Killed: 0, Lived: 0, Not covered: 16
+DONE

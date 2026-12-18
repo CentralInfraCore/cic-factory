@@ -1,0 +1,122 @@
+package observation
+
+// Throw-away CONSUMER side of the E4 boundary measurement (copied into a Relay worktree as zz_boundary_test.go by measure_e4_boundary.py).
+// The inputs are the bytes the Oracle module's real Observe produced ($E4_OUT) and the module's own expected coverage ($E4_ORACLE/module/testdata/vcn-v1).
+// Each subtest logs "E4B <name> <sha256 of the consumed bytes>" so that the harness can compare it with the producer's files.
+
+import (
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+
+	"centralrelay/pkg/realization"
+)
+
+func zsha(b []byte) string { s := sha256.Sum256(b); return hex.EncodeToString(s[:]) }
+
+type zEnvelope struct {
+	Status string          `json:"status"`
+	Result json.RawMessage `json:"result"`
+	Error  *struct {
+		Class string `json:"class"`
+	} `json:"error"`
+}
+
+func TestZZBoundaryConsume(t *testing.T) {
+	out, ora := os.Getenv("E4_OUT"), os.Getenv("E4_ORACLE")
+	if out == "" || ora == "" {
+		t.Skip("E4_OUT / E4_ORACLE not set")
+	}
+	// the rules the module dumps from its own tables are NOT parseable by the Relay (no derived_source_*): a measured finding, asserted
+	oraw, err := os.ReadFile(filepath.Join(out, "coverage-rules.json"))
+	require.NoError(t, err)
+	_, oerr := ParseRules(oraw, "sha256:"+zsha(oraw))
+	require.Error(t, oerr)
+	t.Logf("E4B module-dumped-rules parse=%v", oerr)
+	// the operator-pinned rules (the Relay's file) are what the admission runs with
+	rraw, err := os.ReadFile(filepath.Join(os.Getenv("E4_RELAY_RULES")))
+	require.NoError(t, err)
+	rules, err := ParseRules(rraw, "sha256:"+zsha(rraw))
+	require.NoError(t, err)
+	id, scopeID := os.Getenv("E4_RESOURCE_ID"), os.Getenv("E4_SCOPE_ID")
+	sc := realization.Context{ScopeID: scopeID}
+	kind := "cic:network:vcn"
+
+	files, _ := filepath.Glob(filepath.Join(out, "*.observe.json"))
+	require.Len(t, files, 9)
+	results := map[string][]byte{}
+	for _, f := range files {
+		name := strings.TrimSuffix(filepath.Base(f), ".observe.json")
+		raw, err := os.ReadFile(f)
+		require.NoError(t, err)
+		var env zEnvelope
+		require.NoError(t, json.Unmarshal(raw, &env))
+		var o Outcome
+		if env.Status == "ok" {
+			o = Outcome{Result: env.Result}
+			results[name] = env.Result
+		} else {
+			require.NotNil(t, env.Error)
+			o = Outcome{ErrorClass: env.Error.Class}
+		}
+		t.Run("fixture/"+name, func(t *testing.T) {
+			exp, err := os.ReadFile(filepath.Join(ora, "module/testdata/vcn-v1/cases", name, "expected/observed.oci.json"))
+			require.NoError(t, err)
+			var want struct {
+				Coverage map[string]string `json:"coverage"`
+			}
+			require.NoError(t, json.Unmarshal(exp, &want))
+			require.NotEmpty(t, want.Coverage)
+			acc, err := Accept(rules, kind, id, sc, o)
+			require.NoError(t, err)
+			got := acc.Coverage()
+			for p, w := range want.Coverage {
+				assert.Equal(t, w, string(got[p]), "%s %s", name, p)
+			}
+			require.NoError(t, Rederive(rules, kind, o, acc))
+			if env.Status == "ok" {
+				assert.Equal(t, "sha256:"+zsha(env.Result), acc.ObservationDigest)
+			}
+			t.Logf("E4B fixture/%s class=%q has_state=%v producer_sha256=%s", name, o.ErrorClass, acc.HasState, zsha(raw))
+		})
+	}
+	good := results["conformant"]
+	require.NotEmpty(t, good)
+	refuse := func(name, requested, scopeWant string, result []byte, want string) {
+		t.Run("rogue/"+name, func(t *testing.T) {
+			acc, err := Accept(rules, kind, requested, realization.Context{ScopeID: scopeWant}, Outcome{Result: result})
+			require.Error(t, err)
+			assert.Nil(t, acc)
+			assert.Contains(t, err.Error(), want)
+			t.Logf("E4B rogue/%s code=%s", name, want)
+		})
+	}
+	mutate := func(drop string) []byte {
+		var env map[string]json.RawMessage
+		require.NoError(t, json.Unmarshal(good, &env))
+		var st map[string]json.RawMessage
+		require.NoError(t, json.Unmarshal(env["state"], &st))
+		delete(st, drop)
+		env["state"], _ = json.Marshal(st)
+		b, _ := json.Marshal(env)
+		return b
+	}
+	refuse("another-object-requested", id+"x", scopeID, good, "OBSERVATION_RESOURCE_MISMATCH")
+	refuse("another-compartment-expected", id, scopeID+"x", good, "OBSERVATION_SCOPE_MISMATCH")
+	refuse("answer-without-compartment", id, scopeID, mutate("compartmentId"), "OBSERVATION_IDENTITY_MISSING")
+	refuse("answer-without-id", id, scopeID, mutate("id"), "OBSERVATION_IDENTITY_MISSING")
+	refuse("nothing-requested", "", scopeID, good, "OBSERVATION_IDENTITY_MISSING")
+	t.Run("rogue/result-not-an-observation", func(t *testing.T) {
+		_, err := Accept(rules, kind, id, sc, Outcome{Result: []byte(`[1]`)})
+		require.Error(t, err)
+		assert.Contains(t, err.Error(), "OBSERVATION_")
+		t.Logf("E4B rogue/result-not-an-observation err=%v", err)
+	})
+}

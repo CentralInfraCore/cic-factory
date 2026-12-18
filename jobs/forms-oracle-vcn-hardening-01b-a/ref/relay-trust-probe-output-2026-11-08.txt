@@ -1,0 +1,47 @@
+# Relay trust-path probes, 2026-11-08. Scratch copy of CentralInfraCore/CIC_Relay main@f5f4704 (git archive), docker golang:1.27.2, nothing in the user's clones changed.
+# Run: go test ./core/modules/schemacompile -run TestProbe -v ; go test ./cmd/relay -run 'TestProbePKI|TestEmbeddedTrustHasNoRepoKnownPrivateKey' -v
+
+## core/modules/schemacompile
+=== RUN   TestProbeBuildSign
+PROBE 5 raw_artifact sent to signer:
+apiVersion: cic.com/v1
+    kind: SchemaArtifact
+    metadata:
+      name: x
+    spec:
+      injected: true
+    #
+      version: 1
+    spec: {}
+    
+PROBE 5 parsed spec of the artifact to be signed = <nil>
+PROBE 5 sign err=<nil> cic_sign=vault:v1:probe signer_got_len=71
+--- PASS: TestProbeBuildSign (0.00s)
+=== RUN   TestProbeAssert
+PROBE A no-assertion + reject-all verifier: err=<nil> asserted=true
+PROBE B chain-valid cert (key discarded), sign="not-a-signature": err=<nil> asserted=true
+PROBE B chain-valid cert (key discarded), sign="": err=cic.source.assert: source_assertion metadata.sign is required asserted=<nil>
+PROBE C control, cert from untrusted CA: err=cic.source.assert: certificate verification failed: x509: certificate signed by unknown authority (possibly because of "x509: ECDSA verification failure" while trying to verify candidate authority certificate "Probe CA")
+--- PASS: TestProbeAssert (0.00s)
+PASS
+ok  	centralrelay/core/modules/schemacompile	0.004s
+
+## cmd/relay (vulnerable tree: EmbeddedTestRootCA.pem present)
+=== RUN   TestEmbeddedTrustHasNoRepoKnownPrivateKey
+    zz_guard_test.go:61: embedded trust cert EmbeddedTestRootCA.pem (CN=Embedded Test Root CA) has its private key in the repository: ../../embedded/pki/root_ca.key
+--- FAIL: TestEmbeddedTrustHasNoRepoKnownPrivateKey (0.01s)
+=== RUN   TestProbePKI
+PROBE 0 resolveTrustMode(env unset) = "dev"
+PROBE 1 dev: TrustStoreLoaded=true roots=2
+   DEV ROOT: CN=Embedded Test Root CA
+   DEV ROOT: CN=CIC Root CA,O=CentralInfraCore,C=HU
+PROBE 2a leaf minted with committed root key, production VerifyCertificateChain at NOW: err=certificate verification failed: x509: certificate has expired or is not yet valid: current time 2026-11-08T21:32:21Z is after 2026-09-22T17:44:35Z
+PROBE 2b same trust store, CurrentTime=2026-09-01: err=<nil>
+PROBE 3 prod: roots=1
+PROBE 3 prod, same leaf at 2026-09-01: err=x509: certificate signed by unknown authority
+PROBE 4 unsigned module (no .pem), dev trust store loaded: loadModule err=<nil>, module in cabinet err=<nil>
+PROBE 4b module with garbage .pem: loadModule err=<nil>, module in cabinet err=<nil>
+--- PASS: TestProbePKI (0.00s)
+FAIL
+FAIL	centralrelay/cmd/relay	0.018s
+FAIL

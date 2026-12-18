@@ -1,0 +1,38 @@
+package schemacompile
+
+import (
+	"context"
+	"fmt"
+	"strings"
+	"testing"
+
+	"centralrelay/pkg/merkle"
+	"gopkg.in/yaml.v3"
+)
+
+type recSigner struct{ got []byte }
+
+func (r *recSigner) Sign(_ context.Context, d []byte) (string, error) { r.got = d; return "vault:v1:probe", nil }
+
+func TestProbeBuildSign(t *testing.T) {
+	// the no-assertion path: assert passes through, build stubs a synthetic artifact, sign signs sha256(raw_artifact)
+	in := map[string]interface{}{"schema": "x\nspec:\n  injected: true\n#", "version": "1"}
+	a, err := assertSourceImpl(in, func(*x509Cert) error { return fmt.Errorf("never called") })
+	if err != nil {
+		t.Fatal(err)
+	}
+	b, err := BuildSchema(context.Background(), a)
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw := b.(map[string]interface{})["raw_artifact"].(string)
+	fmt.Printf("PROBE 5 raw_artifact sent to signer:\n%s\n", strings.ReplaceAll(raw, "\n", "\n    "))
+	var parsed map[string]interface{}
+	_ = yaml.Unmarshal([]byte(raw), &parsed)
+	fmt.Printf("PROBE 5 parsed spec of the artifact to be signed = %v\n", parsed["spec"])
+	rs := &recSigner{}
+	res, err := newSignArtifactResult(context.Background(), b, merkle.BuildContext{}, rs)
+	fmt.Printf("PROBE 5 sign err=%v cic_sign=%v signer_got_len=%d\n", err, res.(map[string]interface{})["cic_sign"], len(rs.got))
+}
+
+type x509Cert = x509CertAlias

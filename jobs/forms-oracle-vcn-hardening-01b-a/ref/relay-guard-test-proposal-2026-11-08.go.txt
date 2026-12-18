@@ -1,0 +1,70 @@
+package main
+
+import (
+	"crypto/sha256"
+	"crypto/x509"
+	"encoding/pem"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+// Guard: no certificate shipped in the embedded trust directory may have its private key in the repository.
+func TestEmbeddedTrustHasNoRepoKnownPrivateKey(t *testing.T) {
+	spki := func(pub []byte) [32]byte { return sha256.Sum256(pub) }
+	keys := map[[32]byte]string{}
+	_ = filepath.WalkDir("../..", func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() || !strings.HasSuffix(p, ".key") {
+			return nil
+		}
+		b, _ := os.ReadFile(p)
+		blk, _ := pem.Decode(b)
+		if blk == nil {
+			return nil
+		}
+		var pub []byte
+		if k, e := x509.ParsePKCS8PrivateKey(blk.Bytes); e == nil {
+			pub, _ = x509.MarshalPKIXPublicKey(pubOf(k))
+		} else if k, e := x509.ParseECPrivateKey(blk.Bytes); e == nil {
+			pub, _ = x509.MarshalPKIXPublicKey(&k.PublicKey)
+		} else if k, e := x509.ParsePKCS1PrivateKey(blk.Bytes); e == nil {
+			pub, _ = x509.MarshalPKIXPublicKey(&k.PublicKey)
+		}
+		if pub != nil {
+			keys[spki(pub)] = p
+		}
+		return nil
+	})
+	ents, err := fs.ReadDir(embeddedFS, "embedded/pki")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, e := range ents {
+		b, _ := fs.ReadFile(embeddedFS, "embedded/pki/"+e.Name())
+		for rest := b; len(rest) > 0; {
+			var blk *pem.Block
+			blk, rest = pem.Decode(rest)
+			if blk == nil {
+				break
+			}
+			if blk.Type != "CERTIFICATE" {
+				continue
+			}
+			c, err := x509.ParseCertificate(blk.Bytes)
+			if err != nil {
+				continue
+			}
+			pub, _ := x509.MarshalPKIXPublicKey(c.PublicKey)
+			if k, hit := keys[spki(pub)]; hit {
+				t.Errorf("embedded trust cert %s (%s) has its private key in the repository: %s", e.Name(), c.Subject, k)
+			}
+		}
+	}
+}
+package main
+
+import "crypto"
+
+func pubOf(k interface{}) crypto.PublicKey { return k.(interface{ Public() crypto.PublicKey }).Public() }

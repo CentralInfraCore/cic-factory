@@ -1,0 +1,13 @@
+CANON big ints 2^53+1 vs 2^53 (distinct values)            canonicalEqual=true
+CANON 1 vs 1.0 (same value, different text)                canonicalEqual=true
+CANON 1e2 vs 100                                           canonicalEqual=true
+CANON duplicate key (a:1,a:2) vs (a:2)                     canonicalEqual=true
+CANON duplicate key (a:1,a:2) vs (a:1)                     canonicalEqual=false
+CANON key order                                            canonicalEqual=true
+CANON unicode escape vs literal                            canonicalEqual=true
+CANON html chars escaped vs literal                        canonicalEqual=true
+CANON array order differs (control)                        canonicalEqual=false
+CANON trailing garbage after the value                     canonicalEqual=false
+CANON two values                                           canonicalEqual=false
+--- PASS: TestZZCanonProbe (0.00s)
+ok  	github.com/CentralInfraCore/wasm-module-template/module	0.003s
