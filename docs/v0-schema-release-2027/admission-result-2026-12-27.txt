@@ -1,0 +1,9 @@
+=== RUN   TestAdmit2027
+    probe_test.go:33: 2027 policy, signed 2027 release, now                      admitted=true refused=[]
+    probe_test.go:33: 2027 policy, signed 2027 release, 2027-06-01               admitted=true refused=[]
+    probe_test.go:33: 2027 policy, signed 2027 release, 2028-01-02 (expired)     admitted=false refused=[certificate_chain=CHAIN_NOT_ANCHORED signer_authorization=SIGNER_NOT_AUTHORIZED]
+    probe_test.go:33: 2026 policy (old chain), signed 2027 release, now          admitted=false refused=[certificate_chain=CHAIN_NOT_ANCHORED signer_authorization=SIGNER_NOT_AUTHORIZED]
+    probe_test.go:33: 2027 policy, tampered release, now                         admitted=false refused=[content_integrity=BUILD_HASH_MISMATCH release_signature=SIGNATURE_INVALID countersignature=SIGNATURE_INVALID]
+--- PASS: TestAdmit2027 (0.02s)
+PASS
+ok  	centralrelay/tools/admprobe2027	0.020s

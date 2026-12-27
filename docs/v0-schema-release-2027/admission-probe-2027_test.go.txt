@@ -1,0 +1,43 @@
+// Throwaway measurement harness (not part of any repository): admits the signed 2027 release with the unchanged Relay verifier.
+package admprobe2027
+
+import (
+	"crypto/sha256"
+	"encoding/hex"
+	"os"
+	"strings"
+	"testing"
+	"time"
+
+	"centralrelay/pkg/registryrelease"
+)
+
+func TestAdmit2027(t *testing.T) {
+	polRaw, _ := os.ReadFile(os.Getenv("POLICY"))
+	old, _ := os.ReadFile(os.Getenv("OLDPOLICY"))
+	rel, _ := os.ReadFile(os.Getenv("RELEASE"))
+	dig := func(b []byte) string { s := sha256.Sum256(b); return "sha256:" + hex.EncodeToString(s[:]) }
+	run := func(name string, pr []byte, file []byte, at time.Time, wantOK bool) {
+		p, err := registryrelease.AdmitPolicy(pr, dig(pr))
+		if err != nil {
+			t.Logf("%-58s policy refused: %v", name, err)
+			if wantOK { t.Errorf("%s: policy refused", name) }
+			return
+		}
+		r := registryrelease.Verify(file, p, registryrelease.Current, at)
+		refused := []string{}
+		for _, c := range r.Checks {
+			if c.Code != "" { refused = append(refused, c.ID+"="+c.Code) }
+		}
+		ok := len(refused) == 0
+		t.Logf("%-58s admitted=%v refused=%v", name, ok, refused)
+		if ok != wantOK { t.Errorf("%s: admitted=%v want %v", name, ok, wantOK) }
+	}
+	now := time.Now().UTC()
+	run("2027 policy, signed 2027 release, now", polRaw, rel, now, true)
+	run("2027 policy, signed 2027 release, 2027-06-01", polRaw, rel, time.Date(2027, 6, 1, 0, 0, 0, 0, time.UTC), true)
+	run("2027 policy, signed 2027 release, 2028-01-02 (expired)", polRaw, rel, time.Date(2028, 1, 2, 0, 0, 0, 0, time.UTC), false)
+	run("2026 policy (old chain), signed 2027 release, now", old, rel, now, false)
+	tam := []byte(strings.Replace(string(rel), "ComputeResourceOracleCloud", "ComputeResourceOracleCloux", 1))
+	run("2027 policy, tampered release, now", polRaw, tam, now, false)
+}

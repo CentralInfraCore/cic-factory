@@ -1,0 +1,701 @@
+---
+metadata:
+  name: ComputeResourceOracleCloud
+  version: v0.1.0
+  description: >
+    Oracle Cloud Infrastructure altípusa a canonical ComputeResource-nak (cic:compute:ComputeResource@v0.2.7), az OCI Compute
+    Instance API ellen (cic-module-oracle-cloud module/schemas/core/instance.json, a Launch/Update/Terminate és a Get ellen a
+    modulban). A StorageResourceOracleCloud és a SubnetOracleCloud mintáját követi: explicit teljes restatement a bázis
+    mezőiről, szűkítés nélkül. A bázis `backend: cloud`, `provider: oci` kulcsait a binding_surface hordozza.
+
+    Ami az OCI Instance-ra nem képződik le egyetlen mezőre (cpu_cores/memory_mb/disk_gb a `shapeConfig`/`sourceDetails`
+    beágyazott mezőiből, mértékegység-váltással; network_interfaces a VNIC-attachmentből; spot a `preemptibleInstanceConfig`-ból),
+    azt a megfeleltetés (compute-resource.correspondence.yaml) composition-ként és ismert hiányként nevezi meg, nem
+    eltérésként. Az Instance subnetje NEM config mező: a VNIC-attachment ténye, amit a modul külön olvasásból vezet le, és a
+    binding (az objektum azonosítója) és a szemantikai megfelelés két különböző állítás.
+  owner: Gabor Zoltan Sinko
+  tags:
+    - domain-composition
+    - compute
+  validatedBy:
+    name: cic-primitives
+    version: v0.2.0
+
+spec:
+  kind: DomainComposition
+  base:
+    aggregate: ComputeResource
+    ref: "cic:compute:ComputeResource@v0.2.7"
+
+  provider_resources:
+    - core.Instance
+
+  # ── PolicySurface — Access atom alapú jogosultság (cic-primitives D-011) ────
+  policy_surface:
+    default_access: open
+    default_modify: owner
+    surface_rules:
+      - surface: state_surface
+        modify: ["OU=adapters,O=cic"]
+      - surface: config_surface
+        access: [O=owner]
+        modify: [O=owner]
+    inherit_policy: true
+
+  # ── Identity ────────────────────────────────────────────────────────────────
+  identity:
+    atomic_ref: "cic:core:Identity@v0.2.0"
+    kind: ComputeResourceOracleCloud
+    namespace: "cic:compute"
+    version: v0.1.0
+    base: "cic:compute:ComputeResource@v0.2.7"
+    abstract: false
+    description: Oracle Cloud Infrastructure altípusa a platform-agnosztikus compute erőforrásnak
+
+  # ── ConfigSurface ────────────────────────────────────────────────────────────
+  config_surface:
+    aggregate_ref: "cic:core:ConfigSurface@v0.2.0"
+    nodes:
+      - name: cpu_cores
+        atomic_ref: "cic:core:Shape@v0.2.0"
+        shape_type: scalar
+        scalar_type: integer
+        role: config
+        mandatory: true
+        description: CPU magok száma
+        contract:
+          - type: range
+            expression: "1..256"
+
+      - name: memory_mb
+        atomic_ref: "cic:core:Shape@v0.2.0"
+        shape_type: scalar
+        scalar_type: integer
+        role: config
+        mandatory: true
+        description: Memória MB-ban
+        contract:
+          - type: range
+            expression: "128..1048576"
+
+      - name: disk_gb
+        atomic_ref: "cic:core:Shape@v0.2.0"
+        shape_type: scalar
+        scalar_type: integer
+        role: config
+        mandatory: true
+        description: Elsődleges lemez GB-ban
+        contract:
+          - type: range
+            expression: "1..65536"
+
+      - name: os_image
+        atomic_ref: "cic:core:Shape@v0.2.0"
+        shape_type: scalar
+        scalar_type: string
+        role: config
+        mandatory: true
+        description: OS image azonosítója (platform-specifikus alias vagy ID)
+
+      - name: network_interfaces
+        atomic_ref: "cic:core:Shape@v0.2.0"
+        shape_type: collection
+        collection_variant: list
+        role: config
+        optional: true
+        description: Hálózati interfészek
+        item_fields:
+          - name: name
+            shape_type: scalar
+            scalar_type: string
+            role: key
+          - name: network
+            shape_type: scalar
+            scalar_type: string
+            semantic_type: cic-reference
+            reference_target: "cic:network:NetworkInterface"
+          - name: mac_address
+            shape_type: scalar
+            scalar_type: string
+            optional: true
+
+      # capability: cloud — csak cloud backenden értelmezett
+      - name: availability_zone
+        atomic_ref: "cic:core:Shape@v0.2.0"
+        shape_type: scalar
+        scalar_type: string
+        role: config
+        optional: true
+        capability: cloud
+        description: Availability zone a régión belül (pl. eu-central-1a, europe-west1-b)
+
+      # capability: spot — csak ha az adapter támogatja
+      - name: spot
+        atomic_ref: "cic:core:Shape@v0.2.0"
+        shape_type: scalar
+        scalar_type: boolean
+        role: config
+        optional: true
+        default: false
+        capability: spot
+        description: Spot/preemptible instance (olcsóbb, megszakítható)
+
+      # capability: tagging — csak ha az adapter támogatja
+      - name: tags
+        atomic_ref: "cic:core:Shape@v0.2.0"
+        shape_type: collection
+        collection_variant: list
+        role: config
+        optional: true
+        capability: tagging
+        description: Platform tag-ek (cost allocation, environment stb.)
+        item_fields:
+          - name: key
+            shape_type: scalar
+            scalar_type: string
+            role: key
+          - name: value
+            shape_type: scalar
+            scalar_type: string
+
+  # ── StateSurface ─────────────────────────────────────────────────────────────
+  state_surface:
+    aggregate_ref: "cic:core:StateSurface@v0.2.0"
+    freshness:
+      ttl: 30s
+      strategy: event-driven
+    nodes:
+      - name: power_state
+        atomic_ref: "cic:core:Shape@v0.2.0"
+        shape_type: scalar
+        scalar_type: string
+        role: state
+        mandatory: true
+        description: >
+          Aktuális energiaállapot — adapter normalizálja a platform értékeket.
+          starting/stopping: tranziens állapot (boot folyamat, graceful shutdown, fizikai kivitel alatt).
+          terminated: törlés/decommission folyamatban — objektum még létezik, adapter törli ha kész.
+          paused: csak hypervisor adapter állítja be (capability: hypervisor_suspend).
+                  Cloud és physical adapter soha nem ad vissza paused értéket.
+        contract:
+          - type: enum
+            expression: [running, starting, stopping, stopped, paused, terminated, error, unknown]
+        capability_values:
+          paused: hypervisor_suspend
+
+      - name: ip_addresses
+        atomic_ref: "cic:core:Shape@v0.2.0"
+        shape_type: collection
+        collection_variant: list
+        role: state
+        optional: true
+        description: Kiosztott IP címek
+        item_fields:
+          - name: interface
+            shape_type: scalar
+            scalar_type: string
+            role: key
+          - name: address
+            shape_type: scalar
+            scalar_type: string
+          - name: family
+            shape_type: scalar
+            scalar_type: string
+            contract:
+              - type: enum
+                expression: [ipv4, ipv6]
+
+      - name: uptime_seconds
+        atomic_ref: "cic:core:Shape@v0.2.0"
+        shape_type: scalar
+        scalar_type: integer
+        role: operational
+        optional: true
+
+      # issue #16 — observed kapacitás, elkülönítve a kihasználtságtól
+      # (cpu_usage_pct lent): a resize leírása explicit megengedi, hogy az
+      # adapter a kérthez legközelebbi instance_type-ot válassza — enélkül
+      # a mező nélkül sehol nem jelenik meg strukturáltan, mennyi lett
+      # ténylegesen allokálva. A `must` kontraktus (Contract atom, meglévő
+      # típus) fejezi ki az elfogadható eltérést: csak felfelé térhet el.
+      - name: cpu_cores_actual
+        atomic_ref: "cic:core:Shape@v0.2.0"
+        shape_type: scalar
+        scalar_type: integer
+        role: state
+        optional: true
+        description: >
+          Ténylegesen allokált CPU magok száma — instance_type lookup esetén
+          eltérhet a config_surface.cpu_cores-tól, de csak felfelé.
+        contract:
+          - type: must
+            expression: "cpu_cores_actual >= ../config_surface/cpu_cores"
+            error_message: >
+              A ténylegesen allokált CPU kevesebb, mint a kért — az adapter
+              instance_type lookup-ja csak felfelé térhet el a kérttől.
+
+      - name: memory_mb_actual
+        atomic_ref: "cic:core:Shape@v0.2.0"
+        shape_type: scalar
+        scalar_type: integer
+        role: state
+        optional: true
+        description: >
+          Ténylegesen allokált memória MB-ban — instance_type lookup esetén
+          eltérhet a config_surface.memory_mb-től, de csak felfelé.
+        contract:
+          - type: must
+            expression: "memory_mb_actual >= ../config_surface/memory_mb"
+            error_message: >
+              A ténylegesen allokált memória kevesebb, mint a kért — az
+              adapter instance_type lookup-ja csak felfelé térhet el a kérttől.
+
+      - name: disk_gb_actual
+        atomic_ref: "cic:core:Shape@v0.2.0"
+        shape_type: scalar
+        scalar_type: integer
+        role: state
+        optional: true
+        description: >
+          Ténylegesen allokált elsődleges lemezméret GB-ban — eltérhet a
+          config_surface.disk_gb-től, de csak felfelé (lásd StorageResource
+          "resize kizárólag növelhet" mintáját, issue #17).
+        contract:
+          - type: must
+            expression: "disk_gb_actual >= ../config_surface/disk_gb"
+            error_message: >
+              A ténylegesen allokált lemezméret kisebb, mint a kért.
+
+      # capability: resource_metrics
+      - name: cpu_usage_pct
+        atomic_ref: "cic:core:Shape@v0.2.0"
+        shape_type: scalar
+        scalar_type: number
+        role: operational
+        optional: true
+        capability: resource_metrics
+
+      - name: memory_usage_mb
+        atomic_ref: "cic:core:Shape@v0.2.0"
+        shape_type: scalar
+        scalar_type: integer
+        role: operational
+        optional: true
+        capability: resource_metrics
+
+      # capability: hardware_monitoring
+      - name: hardware_health
+        atomic_ref: "cic:core:Shape@v0.2.0"
+        shape_type: scalar
+        scalar_type: string
+        role: state
+        optional: true
+        capability: hardware_monitoring
+        contract:
+          - type: enum
+            expression: [ok, degraded, critical, unknown]
+
+      - name: cpu_temperature_celsius
+        atomic_ref: "cic:core:Shape@v0.2.0"
+        shape_type: scalar
+        scalar_type: number
+        role: operational
+        optional: true
+        capability: hardware_monitoring
+
+      # capability: cloud
+      - name: provider_id
+        atomic_ref: "cic:core:Shape@v0.2.0"
+        shape_type: scalar
+        scalar_type: string
+        role: state
+        optional: true
+        capability: cloud
+        description: Cloud provider belső instance ID
+
+      # capability: spot
+      - name: spot_interrupted
+        atomic_ref: "cic:core:Shape@v0.2.0"
+        shape_type: scalar
+        scalar_type: boolean
+        role: state
+        optional: true
+        capability: spot
+
+  # ── OperationSurface ─────────────────────────────────────────────────────────
+  operation_surface:
+    aggregate_ref: "cic:core:OperationSurface@v0.2.0"
+    operations:
+
+      # ── Core: minden adapter ──────────────────────────────────────────────────
+      - name: start
+        atomic_ref: "cic:core:Behavior@v0.2.0"
+        type: action
+        idempotent: true
+        description: Indítás
+        input: null
+        output:
+          - name: power_state
+            shape_type: scalar
+            scalar_type: string
+
+      - name: stop
+        atomic_ref: "cic:core:Behavior@v0.2.0"
+        type: action
+        idempotent: true
+        description: Leállítás
+        input:
+          - name: force
+            shape_type: scalar
+            scalar_type: boolean
+            default: false
+        output:
+          - name: power_state
+            shape_type: scalar
+            scalar_type: string
+
+      # ── capability: restart ───────────────────────────────────────────────────
+      - name: restart
+        atomic_ref: "cic:core:Behavior@v0.2.0"
+        type: action
+        idempotent: false
+        capability: restart
+        description: Újraindítás
+        input:
+          - name: force
+            shape_type: scalar
+            scalar_type: boolean
+            default: false
+        output:
+          - name: power_state
+            shape_type: scalar
+            scalar_type: string
+
+      # ── capability: resize ────────────────────────────────────────────────────
+      - name: resize
+        atomic_ref: "cic:core:Behavior@v0.2.0"
+        type: operation
+        idempotent: false
+        capability: resize
+        description: >
+          CPU/memória/disk módosítása. Az adapter dönti el: direkt spec
+          (vm/physical/OCI flex) vagy legközelebbi instance_type lookup (AWS/GCP/Azure).
+        input:
+          - name: cpu_cores
+            shape_type: scalar
+            scalar_type: integer
+            optional: true
+          - name: memory_mb
+            shape_type: scalar
+            scalar_type: integer
+            optional: true
+          - name: disk_gb
+            shape_type: scalar
+            scalar_type: integer
+            optional: true
+        output:
+          - name: job_id
+            shape_type: scalar
+            scalar_type: string
+
+      # ── capability: snapshot ──────────────────────────────────────────────────
+      - name: snapshot
+        atomic_ref: "cic:core:Behavior@v0.2.0"
+        type: operation
+        idempotent: false
+        capability: snapshot
+        description: Pillanatkép készítése
+        input:
+          - name: snapshot_name
+            shape_type: scalar
+            scalar_type: string
+            mandatory: true
+        output:
+          - name: snapshot_id
+            shape_type: scalar
+            scalar_type: string
+
+      # ── capability: live_migration ────────────────────────────────────────────
+      - name: migrate
+        atomic_ref: "cic:core:Behavior@v0.2.0"
+        type: operation
+        idempotent: false
+        capability: live_migration
+        description: Élő migráció másik hostra (hypervisor)
+        input:
+          - name: target_host
+            shape_type: scalar
+            scalar_type: string
+            mandatory: true
+        output:
+          - name: job_id
+            shape_type: scalar
+            scalar_type: string
+
+      # ── capability: bare_metal_provision ─────────────────────────────────────
+      - name: provision
+        atomic_ref: "cic:core:Behavior@v0.2.0"
+        type: operation
+        idempotent: false
+        capability: bare_metal_provision
+        description: OS telepítése PXE/network boot alapján (bare metal)
+        input:
+          - name: os_image
+            shape_type: scalar
+            scalar_type: string
+            mandatory: true
+        output:
+          - name: job_id
+            shape_type: scalar
+            scalar_type: string
+
+      # ── capability: cloud ─────────────────────────────────────────────────────
+      - name: terminate
+        atomic_ref: "cic:core:Behavior@v0.2.0"
+        type: operation
+        idempotent: false
+        capability: cloud
+        description: "Instance végleges törlése — MANUAL ONLY (confirm: mandatory)"
+        input:
+          - name: confirm
+            shape_type: scalar
+            scalar_type: boolean
+            mandatory: true
+            # issue #17: mandatory:true eddig nem tiltotta a `false` értéket
+            # — a "MANUAL ONLY" szabály csak a leírásban élt. A `must` a
+            # Contract atom meglévő, dokumentált típusa (nem új primitívum),
+            # ugyanaz a minta, mint a StorageResource.delete-nél (v0.1.4).
+            contract:
+              - type: must
+                expression: "confirm = true()"
+                error_message: >
+                  A törlés csak explicit confirm: true mellett hajtható
+                  végre — confirm: false nem elfogadható bemenet.
+        output:
+          - name: power_state
+            shape_type: scalar
+            scalar_type: string
+
+  # ── NotificationSurface ──────────────────────────────────────────────────────
+  notification_surface:
+    events:
+      - name: power-state-changed
+        atomic_ref: "cic:core:Event@v0.2.0"
+        trigger: state_change
+        severity: info
+        description: Energiaállapot megváltozott
+        payload:
+          - name: previous_state
+            shape_type: scalar
+            scalar_type: string
+          - name: current_state
+            shape_type: scalar
+            scalar_type: string
+
+      # capability: resource_metrics
+      - name: resource-threshold-exceeded
+        atomic_ref: "cic:core:Event@v0.2.0"
+        trigger: threshold
+        severity: warning
+        capability: resource_metrics
+        description: CPU vagy memória küszöb átlépve
+        payload:
+          - name: resource
+            shape_type: scalar
+            scalar_type: string
+          - name: value
+            shape_type: scalar
+            scalar_type: number
+          - name: threshold
+            shape_type: scalar
+            scalar_type: number
+
+      # capability: hardware_monitoring
+      - name: hardware-health-degraded
+        atomic_ref: "cic:core:Event@v0.2.0"
+        trigger: state_change
+        severity: warning
+        capability: hardware_monitoring
+        description: Hardver egészségi állapot romlott
+        payload:
+          - name: component
+            shape_type: scalar
+            scalar_type: string
+          - name: health
+            shape_type: scalar
+            scalar_type: string
+
+      - name: temperature-threshold-exceeded
+        atomic_ref: "cic:core:Event@v0.2.0"
+        trigger: threshold
+        severity: critical
+        capability: hardware_monitoring
+        description: CPU hőmérséklet kritikus küszöböt átlépett
+        payload:
+          - name: temperature_celsius
+            shape_type: scalar
+            scalar_type: number
+          - name: threshold_celsius
+            shape_type: scalar
+            scalar_type: number
+
+      # capability: spot
+      - name: spot-interrupted
+        atomic_ref: "cic:core:Event@v0.2.0"
+        trigger: explicit
+        severity: critical
+        capability: spot
+        description: Spot/preemptible instance megszakítás (2 perces figyelmeztetés)
+        payload:
+          - name: termination_time
+            shape_type: scalar
+            scalar_type: string
+
+  # ── BindingSurface ───────────────────────────────────────────────────────────
+  binding_surface:
+    addresses:
+      - atomic_ref: "cic:core:Address@v0.2.0"
+        schema_path: "/cic-compute:resources/resource={backend}, {provider}, {location}, {id}"
+        api_path: "/restconf/data/cic-compute:resources/resource={backend}, {provider}, {location}, {id}"
+        logical_id: "cic:compute:{backend}:{provider}:{location}:{id}"
+        namespace: "cic:compute"
+        key_fields:
+          - name: backend
+            type: enum
+            values: [vm, physical, cloud]
+          - name: provider
+            type: string
+            description: >
+              Ki kezeli az erőforrást — routing kulcs az adapter kiválasztásához.
+              cloud: enum [aws, gcp, azure, hcloud, do, ovh, oci]
+              vm: hypervisor azonosítója (pl. proxmox-01, esxi-cluster-a)
+              physical: datacenter/cluster azonosítója (pl. dc-ams-01)
+          - name: location
+            type: string
+            description: >
+              Hol fut az erőforrás.
+              cloud: provider region (pl. eu-central-1, europe-west1) — kötelező
+              vm: cluster/pool azonosítója vagy "-" ha a hypervisor kezeli
+              physical: rack/zone azonosítója vagy "-" ha a datacenter kezeli
+          - name: id
+            type: string
+    adapter_capabilities:
+      description: >
+        Az adapter deklarálja a támogatott capability-ket a binding rétegben.
+        A schema felsorolja az összeset — az adapter szűri le, amit tud kezelni.
+        Routing: backend + provider együtt azonosítja az adapter implementációt.
+      known_adapters:
+        - name: hypervisor-adapter
+          backend: vm
+          provider: "<hypervisor-id>"
+          capabilities: [restart, resize, snapshot, live_migration, resource_metrics]
+        - name: ipmi-adapter
+          backend: physical
+          provider: "<datacenter-id>"
+          capabilities: [restart, bare_metal_provision, hardware_monitoring]
+        - name: cloud-provider-adapter
+          backend: cloud
+          provider: [aws, gcp, azure, hcloud, do, ovh, oci]
+          capabilities: [cloud, restart, resize, spot, tagging]
+
+# ── Levezetési lánc ───────────────────────────────────────────────────────────
+release:
+  createdBy:
+    name: Gabor Zoltan Sinko
+    email: sinkog@centralinfracore.hu
+    certificate: '-----BEGIN CERTIFICATE-----
+
+      MIICKzCCAdKgAwIBAgIUFFkGi3mAB0rV5i1alcTHw+OcPL4wCgYIKoZIzj0EAwIw
+
+      QzELMAkGA1UEBhMCSFUxGTAXBgNVBAoMEENlbnRyYWxJbmZyYUNvcmUxGTAXBgNV
+
+      BAMMEENJQyBEZXZlbG9wZXIgQ0EwHhcNMjYxMjI0MTM1MDUzWhcNMjcxMjMwMTM1
+
+      MDUzWjBFMQswCQYDVQQGEwJIVTEZMBcGA1UECgwQQ2VudHJhbEluZnJhQ29yZTEb
+
+      MBkGA1UEAwwSR2Fib3IgWm9sdGFuIFNpbmtvMFkwEwYHKoZIzj0CAQYIKoZIzj0D
+
+      AQcDQgAEkTfnkcNdmMqhi2RnkAe7DRuFZZHw5K/XpPuYKTyMPc793BHFU9SVTCtL
+
+      c316aO3XxEEaKitbl720JFQowuX5e6OBoTCBnjAiBgNVHREEGzAZgRdzZ3pAY2Vu
+
+      dHJhbGluZnJhY29yZS5odTAJBgNVHRMEAjAAMB0GA1UdDgQWBBRDSLP03lUGWvgs
+
+      XVwRMqJ6RlT0XjAfBgNVHSMEGDAWgBTtOmV3fhodecEQv5XwjVrGCPtH+DAOBgNV
+
+      HQ8BAf8EBAMCB4AwHQYDVR0lBBYwFAYIKwYBBQUHAwIGCCsGAQUFBwMEMAoGCCqG
+
+      SM49BAMCA0cAMEQCIFBssQJd6rtnkdMdiuDs/WgRcmcSxJLEXOaBQymPfOwvAiAq
+
+      MVeQaitgq6e5wa+/KWDmwkS1SI0hJodEgvpV0Ntn+A==
+
+      -----END CERTIFICATE-----
+
+      '
+  build_hash: Foy3B1FVbhBMOgbSR/xpQ5wdl8r2Kq/zz7abwhL4AXk=
+  sign: vault:v1:MEQCIC4P/vzQ+lfP7KHCu0efO4DCUiq8VfNGx7dQxtr4FFkKAiBRVPNzdmlydOZwF4sg/U8JfJupTkCk9Hx8zdLbdfkRCw==
+cic_countersign:
+  authority:
+    name: CIC Source CA
+    certificate: '-----BEGIN CERTIFICATE-----
+
+      MIICLzCCAdagAwIBAgIUOzZywX3DtZJghxbc0k/IuCldCtwwCgYIKoZIzj0EAwIw
+
+      PjELMAkGA1UEBhMCSFUxGTAXBgNVBAoMEENlbnRyYWxJbmZyYUNvcmUxFDASBgNV
+
+      BAMMC0NJQyBSb290IENBMB4XDTI2MTIyNDE0MDMyOVoXDTI3MTIzMTE0MDMyOVow
+
+      QDELMAkGA1UEBhMCSFUxGTAXBgNVBAoMEENlbnRyYWxJbmZyYUNvcmUxFjAUBgNV
+
+      BAMMDUNJQyBTb3VyY2UgQ0EwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQuKFXv
+
+      61Z2HE0+oY54duXICfQGLK4pFfpMgNALCpm1AWbB2ceyIij15JQuLU8/Y2AvP1cn
+
+      gfcC4llDaJbBvx5Ro4GvMIGsMB0GA1UdDgQWBBQp7BrB2CmFnneI4QIT6dHwirE7
+
+      5zBnBgNVHSMEYDBegBS5g2PIXewAKkDxRyoXZdG0MQYoU6FCpEAwPjELMAkGA1UE
+
+      BhMCSFUxGTAXBgNVBAoMEENlbnRyYWxJbmZyYUNvcmUxFDASBgNVBAMMC0NJQyBS
+
+      b290IENBggIQCDASBgNVHRMBAf8ECDAGAQH/AgEAMA4GA1UdDwEB/wQEAwIBhjAK
+
+      BggqhkjOPQQDAgNHADBEAiAOZ2FBUZ9eiIgMhOgQ0h5/M8F/fU+FjpPB8VH77K7w
+
+      8AIgKOgCiaJUemznGXFWisDubStaaeOUJHh5vDb9rNc4ZMw=
+
+      -----END CERTIFICATE-----
+
+      '
+    root_certificate: '-----BEGIN CERTIFICATE-----
+
+      MIICGzCCAcKgAwIBAgICEAgwCgYIKoZIzj0EAwIwPjELMAkGA1UEBhMCSFUxGTAX
+
+      BgNVBAoMEENlbnRyYWxJbmZyYUNvcmUxFDASBgNVBAMMC0NJQyBSb290IENBMB4X
+
+      DTI2MTIyNDEzNDkwMVoXDTI3MTIzMTIzNTk1OVowPjELMAkGA1UEBhMCSFUxGTAX
+
+      BgNVBAoMEENlbnRyYWxJbmZyYUNvcmUxFDASBgNVBAMMC0NJQyBSb290IENBMFkw
+
+      EwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEOjWPPcaQO75nZDNK7xaSisayJmVVw3RB
+
+      GtzgLtAfPhXeE8DDkG+GFtEDpuBDWl//zKqYdcb8sFdskCAhnwsGtaOBrzCBrDAd
+
+      BgNVHQ4EFgQUuYNjyF3sACpA8UcqF2XRtDEGKFMwZwYDVR0jBGAwXoAUuYNjyF3s
+
+      ACpA8UcqF2XRtDEGKFOhQqRAMD4xCzAJBgNVBAYTAkhVMRkwFwYDVQQKDBBDZW50
+
+      cmFsSW5mcmFDb3JlMRQwEgYDVQQDDAtDSUMgUm9vdCBDQYICEAgwEgYDVR0TAQH/
+
+      BAgwBgEB/wIBAzAOBgNVHQ8BAf8EBAMCAYYwCgYIKoZIzj0EAwIDRwAwRAIgGmFF
+
+      ND5x1/rOThN/EX3gr/qSkb3r8Mtw11coLHWoqyoCIEFxrrcYhQyZgMIm/U6RnBol
+
+      sAWYJPpfjfMWjXfxXjE5
+
+      -----END CERTIFICATE-----
+
+      '
+  signed_payload: build_hash
+  sign: vault:v1:MEUCIEfH2saR+41FNmU4xDgYHP2RZddljgyznKeoxyOwo3b1AiEAxTrIIlA/LHcoAR3rvPhKhAWZXHR8f6ASWa4/ag17MSQ=
+  workflow: cic-schema-registry-sign@v1
+  ts: '2026-12-27T22:42:41Z'
