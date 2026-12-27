@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/stamper.css" type="text/css">
+    <title>Stamper Timestamping Service</title>
+</head>
+
+<body>
+
+<h1>Stamper Timestamping Service</h1>
+
+<p>
+The Stamper Timestamping Service has been in operation since 1995 and has been
+significantly upgraded in 2025, with these <a href=changes2025.html>changes</a>.
+</p>
+
+<p>
+It provides free PGP timestamps and (more recently) free RFC 3161 timestamps.  PGP timestamps are available via email and HTTPS, whereas RFC 3161 timestamps are only via HTTPS.
+</p>
+<p>
+It prevents timestamps being backdated by timestamping all its signatures for the previous day, that signature in turn being in the following day's timestamps.  This is similar to blockchain, albeit that blockchain did not yet exist in 1995.
+</p>
+<p>
+For the RFC 3161 timestamps, each "timestamp response" (TSR) is also timestamped with PGP, with the PGP signature going into set for daily signing.  The PGP signature and the TSR have the same number.
+</p>
+<p>
+Every timestamp issued is serial numbered, and all timestamps (but not the data which was timestamped) is a matter of public record not available from a Git repository.
+</p>
+
+<p>
+The service is free to use subject to each user's acceptance
+of these <a href=terms.html>Terms of use</a>.
+</p>
+<p>
+It provides the following services:-
+<ul>
+<li><a href="/stamp-email.html">PGP timestamps via Email</a></li>
+<li><a href="/stamp-https.html">PGP timestamps via HTTPS</a></li>
+<li><a href="/stamp-tsa.html">RFC3161 timestamps via HTTPS</a></li>
+<li><a href="/get-https.html">Retrieving individual timestamps via HTTPS</a></li>
+<li><a href="/gitrepo.html">GIT repository containing all timestamps made</a></li>
+</ul>
+
+</p>
+<p>
+Additionally:-
+<ul>
+<li><a href="/keys.html">Stamper's Cryptographic Keys</a></li>
+<li><a href="/trust.html">Trusting Stamper</a></li>
+<li><a href="/whatsnew.html">What's New</a></li>
+<li><a href="/stamper-files/">stamper-files</a></li>
+<li><a href="/stamper-status.txt">Stamper Key & Timestamp Status</a></li>
+</ul>
+</p>
+
+<footer>
+<br>
+<hr size=2 width=100%>
+<address>
+<a href="/">Stamper Timestamping Service</a> provided by:-<br>
+<a href="https://www.itconsult.co.uk/">I. T. Consultancy Limited</a>, Jersey, Channel Islands<br>
+Last updated: 27 December 2026
+</address>
+</footer>
+
+</body>
+</html>
+
