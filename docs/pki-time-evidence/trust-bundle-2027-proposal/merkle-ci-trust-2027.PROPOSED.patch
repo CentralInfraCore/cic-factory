@@ -1,0 +1,117 @@
+diff -ruN a/tools/signing-v4/pre_push.py b/tools/signing-v4/pre_push.py
+--- a/tools/signing-v4/pre_push.py	2026-12-27 13:58:58.455762752 +0100
++++ b/tools/signing-v4/pre_push.py	2026-12-27 13:58:58.474005720 +0100
+@@ -174,7 +174,7 @@
+             fail("cannot load pinned v4 verifier")
+         verifier = importlib.util.module_from_spec(spec)
+         spec.loader.exec_module(verifier)
+-        results = verifier.verify_commits(ROOT, sorted(commits), SIGNING.parent.parent / "trust" / "cic-2026")
++        results = verifier.verify_commits(ROOT, sorted(commits), SIGNING.parent.parent / "trust")
+         print(f"CIC v4 pre-push: {len(results)} introduced commit(s) verified for {repo_id}")
+         return 0
+     except Exception as exc:
+diff -ruN a/tools/signing-v4/verify_range.py b/tools/signing-v4/verify_range.py
+--- a/tools/signing-v4/verify_range.py	2026-12-27 13:58:58.455613938 +0100
++++ b/tools/signing-v4/verify_range.py	2026-12-27 13:58:58.473868605 +0100
+@@ -177,14 +177,39 @@
+     return run_git(repo, "rev-list", "--topo-order", head, "--not", base).stdout.split()
+ 
+ 
++def signer_spki(message: str) -> str:
++    cert_bytes = certificate_from_message(message)
++    pub_der = run_openssl(["x509", "-noout", "-pubkey"], stdin=cert_bytes)
++    return hashlib.sha256(run_openssl(["pkey", "-pubin", "-outform", "DER"], stdin=pub_der)).hexdigest()
++
++
++def read_trust_set(trust_root: Path) -> list[tuple[dict, bytes, bytes]]:
++    """Every pinned bundle under trust_root (one directory each, each with its own trust.json)."""
++    if (trust_root / "trust.json").exists():
++        return [read_trust(trust_root)]
++    bundles = [read_trust(d) for d in sorted(trust_root.iterdir()) if (d / "trust.json").is_file()]
++    if not bundles:
++        raise VerificationError("no pinned trust bundle found")
++    return bundles
++
++
++def select_bundle(bundles: list[tuple[dict, bytes, bytes]], spki: str) -> tuple[dict, bytes, bytes]:
++    # Exactly one bundle may authorise a key; its own root and intermediate then verify the chain.
++    hits = [b for b in bundles if any(s["spki_sha256"] == spki for s in b[0]["authorized_signers"])]
++    if len(hits) != 1:
++        raise VerificationError(f"signer key matches {len(hits)} trust bundles: {spki}")
++    return hits[0]
++
++
+ def verify_commits(repo: Path, commits: list[str], trust_dir: Path) -> dict[str, str]:
+     if run_git(repo, "rev-parse", "--show-toplevel").stdout.strip() != str(repo.resolve()):
+         raise VerificationError("repository path did not resolve exactly")
+-    policy, root_bytes, intermediate_bytes = read_trust(trust_dir)
++    bundles = read_trust_set(trust_dir)
+     result: dict[str, str] = {}
+     for commit in commits:
+         if commit in result:
+             continue
++        policy, root_bytes, intermediate_bytes = select_bundle(bundles, signer_spki(commit_message(repo, commit)))
+         result[commit] = verify_one(repo, commit, policy, root_bytes, intermediate_bytes)
+     return result
+ 
+@@ -194,7 +219,7 @@
+     parser.add_argument("--repo", type=Path, default=Path.cwd())
+     parser.add_argument("--base", required=True)
+     parser.add_argument("--head", required=True)
+-    parser.add_argument("--trust-dir", type=Path, default=SIGNING.parent.parent / "trust" / "cic-2026")
++    parser.add_argument("--trust-dir", type=Path, default=SIGNING.parent.parent / "trust")
+     args = parser.parse_args()
+     try:
+         repo = args.repo.resolve(strict=True)
+diff -ruN a/trust/cic-2027/developer-ca.pem b/trust/cic-2027/developer-ca.pem
+--- a/trust/cic-2027/developer-ca.pem	1970-01-01 01:00:00.000000000 +0100
++++ b/trust/cic-2027/developer-ca.pem	2026-12-27 13:58:58.481304603 +0100
+@@ -0,0 +1,14 @@
++-----BEGIN CERTIFICATE-----
++MIICNDCCAdmgAwIBAgIUOzZywX3DtZJghxbc0k/IuCldCtkwCgYIKoZIzj0EAwIw
++PjELMAkGA1UEBhMCSFUxGTAXBgNVBAoMEENlbnRyYWxJbmZyYUNvcmUxFDASBgNV
++BAMMC0NJQyBSb290IENBMB4XDTI2MTIyNDEzNTAxNloXDTI3MTIzMTEzNTAxNlow
++QzELMAkGA1UEBhMCSFUxGTAXBgNVBAoMEENlbnRyYWxJbmZyYUNvcmUxGTAXBgNV
++BAMMEENJQyBEZXZlbG9wZXIgQ0EwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQe
++i3Q7onnlqD5R3LmfxEuqSCDytN0SH+kHNC7UJnoCvIfVX9SksfVF0wig/KElK8dm
++RtwGOqVI/qL8fOQnf3bBo4GvMIGsMB0GA1UdDgQWBBTtOmV3fhodecEQv5XwjVrG
++CPtH+DBnBgNVHSMEYDBegBS5g2PIXewAKkDxRyoXZdG0MQYoU6FCpEAwPjELMAkG
++A1UEBhMCSFUxGTAXBgNVBAoMEENlbnRyYWxJbmZyYUNvcmUxFDASBgNVBAMMC0NJ
++QyBSb290IENBggIQCDASBgNVHRMBAf8ECDAGAQH/AgEAMA4GA1UdDwEB/wQEAwIB
++hjAKBggqhkjOPQQDAgNJADBGAiEA/j+JsZGb2ekusmTu1AIh1dg4ZB2D8MeibnIc
++9QtwCMUCIQDAKz2z7e1BtzYRssv5+tMLGeIThWp/KzKMMPU4u8bjZw==
++-----END CERTIFICATE-----
+diff -ruN a/trust/cic-2027/root.pem b/trust/cic-2027/root.pem
+--- a/trust/cic-2027/root.pem	1970-01-01 01:00:00.000000000 +0100
++++ b/trust/cic-2027/root.pem	2026-12-27 13:58:58.481261643 +0100
+@@ -0,0 +1,14 @@
++-----BEGIN CERTIFICATE-----
++MIICGzCCAcKgAwIBAgICEAgwCgYIKoZIzj0EAwIwPjELMAkGA1UEBhMCSFUxGTAX
++BgNVBAoMEENlbnRyYWxJbmZyYUNvcmUxFDASBgNVBAMMC0NJQyBSb290IENBMB4X
++DTI2MTIyNDEzNDkwMVoXDTI3MTIzMTIzNTk1OVowPjELMAkGA1UEBhMCSFUxGTAX
++BgNVBAoMEENlbnRyYWxJbmZyYUNvcmUxFDASBgNVBAMMC0NJQyBSb290IENBMFkw
++EwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEOjWPPcaQO75nZDNK7xaSisayJmVVw3RB
++GtzgLtAfPhXeE8DDkG+GFtEDpuBDWl//zKqYdcb8sFdskCAhnwsGtaOBrzCBrDAd
++BgNVHQ4EFgQUuYNjyF3sACpA8UcqF2XRtDEGKFMwZwYDVR0jBGAwXoAUuYNjyF3s
++ACpA8UcqF2XRtDEGKFOhQqRAMD4xCzAJBgNVBAYTAkhVMRkwFwYDVQQKDBBDZW50
++cmFsSW5mcmFDb3JlMRQwEgYDVQQDDAtDSUMgUm9vdCBDQYICEAgwEgYDVR0TAQH/
++BAgwBgEB/wIBAzAOBgNVHQ8BAf8EBAMCAYYwCgYIKoZIzj0EAwIDRwAwRAIgGmFF
++ND5x1/rOThN/EX3gr/qSkb3r8Mtw11coLHWoqyoCIEFxrrcYhQyZgMIm/U6RnBol
++sAWYJPpfjfMWjXfxXjE5
++-----END CERTIFICATE-----
+diff -ruN a/trust/cic-2027/trust.json b/trust/cic-2027/trust.json
+--- a/trust/cic-2027/trust.json	1970-01-01 01:00:00.000000000 +0100
++++ b/trust/cic-2027/trust.json	2026-12-27 13:58:58.481319826 +0100
+@@ -0,0 +1,12 @@
++{
++  "schema_version": 1,
++  "trust_bundle": "cic-2027",
++  "root_sha256": "d4549b53f1373ae8852b041e3f04f08f43e4d854f162f02fd472b9ac00b5dada",
++  "intermediate_sha256": "4d42304971d75e6f20591eec5a9ed0c2d6fb8afbd76c6d38cfde5bb2a826a630",
++  "authorized_signers": [
++    {
++      "subject_cn": "Gabor Zoltan Sinko",
++      "spki_sha256": "3f02dbaf9970b3ec3331d1699c886e2438f5500e5c992992f13c90b896a48c50"
++    }
++  ]
++}

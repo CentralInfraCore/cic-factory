@@ -1,0 +1,14 @@
+P1 today's code, 2026 commit, bundle cic-2026                                  PASS    accepted  
+N1 today's code, 2027 commit, bundle cic-2026 (the observed push rejection)    PASS    rejected  unauthorized signer key: 3f02dbaf9970b3ec3331d1699c886e2438f5500e5c992992f13c90b896a48c50
+P2 proposed selector, 2026 commit                                              PASS    accepted  
+P3 proposed selector, 2027 commit                                              PASS    accepted  
+N2 only the 2026 bundle present, 2027 commit                                   PASS    rejected  signer key matches 0 trust bundles: 3f02dbaf9970b3ec3331d1699c886e2438f5500e5c992992f13c90b896a48c50
+N3 only the 2027 bundle present, 2026 commit (historical)                      PASS    rejected  signer key matches 0 trust bundles: da48ac551665c4c82f7cec3f3e4dd5618bfce104fb5bccb01e22a4c4f86d1893
+N4 2027 key added to the 2026 bundle (wrong chain)                             PASS    rejected  signer key matches 2 trust bundles: 3f02dbaf9970b3ec3331d1699c886e2438f5500e5c992992f13c90b896a48c50
+N5 2027 root digest altered                                                    PASS    rejected  trust root digest mismatch
+N6 2027 intermediate file altered after pinning                                PASS    rejected  intermediate CA digest mismatch
+N7 2027 bundle pointing at the 2026 root (digest re-pinned)                    PASS    rejected  openssl verify -purpose any -no-CApath -no-CAstore -CAfile /tmp/cir-signature-v4-9n9j97vk/root.pem -untrusted 
+N8 same key authorised by two bundles (ambiguous)                              PASS    rejected  signer key matches 2 trust bundles: 3f02dbaf9970b3ec3331d1699c886e2438f5500e5c992992f13c90b896a48c50
+N9 tampered embedded certificate                                               PASS    rejected  openssl x509 -noout -pubkey failed: Could not find certificate from <stdin>
+40578FE9507E0000:error:1608010C:ST
+FAIL** count: 0
