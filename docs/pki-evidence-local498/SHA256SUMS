@@ -1,0 +1,5 @@
+68c536c307e1359e55d4da7e4ffb69f36e12e17620f55471195a43b398af9fb7  commit-evidence-manifest-LOCAL498-CANDIDATE-2026-12-27.jsonl
+ad3909d8d75ae134add6d29034214d8092acb42f77cf386bf5f03ccf7b6fb144  corpus-descriptor-LOCAL498-2026-12-27.json
+b835fa178cf74e16a484654fb963e926141faa978e984272a927fb4f1958910c  requests/request-stamper-LOCAL498-2026-12-27.tsq
+e86b1dffdfd0af6bbf3c3d880a451acd8bfffaf5b60c1270e135c0fd88efba1b  go-record-stamper-LOCAL498-TEMPLATE-2026-12-27.yaml
+4a5061851d0a74fec88fe2e936569b544773da4907e4e0e0740eacd680abca51  builder-source.py.txt

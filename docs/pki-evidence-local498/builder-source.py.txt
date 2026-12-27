@@ -1,0 +1,55 @@
+# One-off candidate builder for the local, unpushed, 2026-12-31-expiring commits (no network, no key, read-only on the repositories).
+import json, os, re, subprocess, hashlib, base64, collections, concurrent.futures as cf
+from pathlib import Path
+from cryptography import x509
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import ec, utils
+O = Path(os.environ["O"]); H = Path.home(); C = O / "c2"
+members = json.load(open(C / "members.json"))
+def real(label): return Path(label.replace("~/sync/", str(H / "sync") + "/"))
+def git(repo, *a): return subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True, errors="replace")
+common = {}; bysha = collections.defaultdict(list)
+for label, rows in members.items():
+    p = real(label); c = git(p, "rev-parse", "--path-format=absolute", "--git-common-dir").stdout.strip()
+    url = git(p, "remote", "get-url", "origin").stdout.strip()
+    common[label] = (c, re.sub(r"^.*[:/]([^/:]+/[^/]+?)(\.git)?$", r"\1", url) if url else "no-origin")
+    for sha in rows: bysha[sha].append(label)
+shas = sorted(bysha)
+print("unique SHAs:", len(shas), "| (repo,sha) pairs:", sum(len(v) for v in members.values()))
+certcache = {}
+def cinfo(pem):
+    if pem not in certcache:
+        c = x509.load_pem_x509_certificate(pem.encode()); der = c.public_bytes(serialization.Encoding.DER)
+        certcache[pem] = (c, hashlib.sha256(der).hexdigest(), c.not_valid_after_utc.strftime("%Y-%m-%dT%H:%M:%SZ"))
+    return certcache[pem]
+vs = C / "vs/tools/verify-signatures.sh"
+def one(sha):
+    label = bysha[sha][0]; gd = common[label][0]
+    f = git(gd, "show", "-s", "--format=%T%x1f%P%x1f%cI%x1f%B", sha).stdout
+    tree, par, ci, body = f.split("\x1f", 3)
+    blocks = re.findall(r"\[signing-metadata\](.*?)(?=\n\[certificate\])", body, re.S)
+    certs = re.findall(r"(-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----)", body, re.S)
+    rec = dict(commit=sha, tree=tree, committer_time_claimed=ci, merge=len(par.split()) > 1, signature_blocks=len(blocks))
+    ok_all = True; first = None
+    for i, b in enumerate(blocks):
+        sig = re.search(r"^signature = vault:v\d+:(\S+)", b, re.M); dig = re.search(r"^digest = (\S+)", b, re.M)
+        c, der, na = cinfo(certs[min(i, len(certs) - 1)])
+        try: c.public_key().verify(base64.b64decode(sig.group(1)), base64.b64decode(dig.group(1)), ec.ECDSA(utils.Prehashed(hashes.SHA256()))); ok = True
+        except Exception: ok = False
+        ok_all &= ok
+        if first is None: first = dict(recorded_digest=dig.group(1), signature_b64=sig.group(1), cert_der_sha256=der, cert_not_after=na)
+    rec.update(first or {}); rec["signature_math_valid"] = bool(first) and ok_all
+    env = dict(os.environ, GIT_DIR=gd); env.pop("GIT_WORK_TREE", None)
+    p = subprocess.run(["bash", str(vs), "--range", f"{sha}^!"], env=env, capture_output=True, text=True, errors="replace", timeout=120)
+    line = next((l.strip() for l in p.stdout.splitlines() if re.match(r"\s+(OK|FAIL|FEL|HIBA)\b", l)), "")
+    rec["tree_digest_binding"] = "OK" if p.returncode == 0 else "MISMATCH"
+    rec["verifier_line"] = line[:90] if p.returncode else ""
+    rec["verdict"] = "BOUND" if p.returncode == 0 and rec["signature_math_valid"] else ("UNBOUND_DIGEST" if p.returncode else "SIGNATURE_MATH_INVALID")
+    uniq = sorted({common[l][1] for l in bysha[sha]}); rec["origins"] = uniq; rec["local_repo_labels"] = sorted(bysha[sha])
+    return rec
+with cf.ThreadPoolExecutor(6) as ex: rows = list(ex.map(one, shas))
+rows.sort(key=lambda r: (r["committer_time_claimed"], r["commit"]))
+json.dump(rows, open(C / "rows.json", "w"))
+print(collections.Counter(r["verdict"] for r in rows), collections.Counter(r["cert_der_sha256"][:8] for r in rows if "cert_der_sha256" in r))
+print("not_after:", collections.Counter(r.get("cert_not_after") for r in rows))
+print("multi-origin SHAs:", sum(1 for r in rows if len(r["origins"]) > 1), "| origins:", collections.Counter(o for r in rows for o in r["origins"]).most_common(12))

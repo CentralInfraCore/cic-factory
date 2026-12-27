@@ -1,0 +1,23 @@
+# OWNER GO RECORD TEMPLATE for the SECOND Stamper request (unit_1b). It is NOT a GO. Nothing was sent.
+# The manual send blocks of docs/commit-idobelyegzes-stamper-kezi-kuldes-2026-12-27.md are bound to the FIRST manifest and
+# request; for this unit they need their paths and digests parametrised first (a separate, reviewed step), so this record
+# is only the input for that step. The first manifest and its request stay unchanged.
+go_format: 1
+approved: false
+stated_by: owner
+date: <UTC date of the GO>
+authority: Stamper
+endpoint: https://timestamp.stamper.itconsult.co.uk/stamp-tsa
+unit: unit_1b_local_unpushed_2026_expiring
+manifest_file: pki-evidence-local498/commit-evidence-manifest-LOCAL498-CANDIDATE-2026-12-27.jsonl
+manifest_sha256: 68c536c307e1359e55d4da7e4ffb69f36e12e17620f55471195a43b398af9fb7
+manifest_lines: 498
+request_file: pki-evidence-local498/requests/request-stamper-LOCAL498-2026-12-27.tsq
+request_bytes: 69
+request_sha256: b835fa178cf74e16a484654fb963e926141faa978e984272a927fb4f1958910c
+request_nonce: 0x6723FE2B8AB214AD
+max_requests: 1
+probe: skipped
+send_not_before: <UTC time>
+package_commit: <the full 40-hex id of the commit that holds this package>
+deadline_utc: 2026-12-31T13:22:39Z

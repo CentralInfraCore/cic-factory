@@ -1,0 +1,69 @@
+{
+ "schema": 1,
+ "unit": "unit_1b_local_unpushed_2026_expiring",
+ "generated_utc": "2026-12-27T13:27:51Z",
+ "manifest_file": "commit-evidence-manifest-LOCAL498-CANDIDATE-2026-12-27.jsonl",
+ "manifest_sha256": "68c536c307e1359e55d4da7e4ffb69f36e12e17620f55471195a43b398af9fb7",
+ "manifest_lines": 498,
+ "manifest_bytes": 316114,
+ "relation_to_first_manifest": {
+  "first_manifest_sha256": "3d3ee0274365cfaede85d7a5ed3e8e01b7d6d838584da62f3b325ac2c3ae6e0a",
+  "first_manifest_changed": false,
+  "shared_commit_shas": 0
+ },
+ "scope_rule": "signed commits present in a local git repository, not reachable from any fetched remote-tracking ref (git fetch origin, 2026-12-27), signed with a certificate expiring 2026-12-31, SHA not in the first manifest; deduplicated by commit SHA (498 unique, 0 SHA in more than one repository)",
+ "verdicts": {
+  "BOUND": 481,
+  "UNBOUND_DIGEST": 17
+ },
+ "certificates": {
+  "97053f438da7 notAfter 2026-12-31T14:23:11Z": 38,
+  "5ef739dc91cf notAfter 2026-12-31T13:22:59Z": 460
+ },
+ "origins": {
+  "CentralInfraCore/CIC_Relay": 346,
+  "CentralInfraCore/CIC_Schemas": 1,
+  "CentralInfraCore/.github": 2,
+  "CentralInfraCore/github_private": 1,
+  "CentralInfraCore/cic-mcp-public": 4,
+  "CentralInfraCore/cic-network": 4,
+  "CentralInfraCore/cic-primitives": 2,
+  "CentralInfraCore/primitives-group": 3,
+  "CentralInfraCore/cic-kubernetes": 13,
+  "CentralInfraCore/cic-storage": 9,
+  "CentralInfraCore/cic-compute": 5,
+  "CentralInfraCore/cic-primitive-forms": 19,
+  "CentralInfraCore/cic-factory": 25,
+  "CentralInfraCore/base-repo": 1,
+  "CentralInfraCore/cic-primitive-engine": 57,
+  "CentralInfraResearch/CIC_Relay": 6
+ },
+ "github_presence_at_generation": {
+  "on_github (reachable by SHA in the origin repository, e.g. via a pull-request ref; not in the first manifest because it covers heads and tags only)": 263,
+  "absent_from_github (local only)": 235
+ },
+ "uncertain_origin_repositories": {
+  "definition": "git fetch origin failed in these local repositories (missing or wrong remote), so their remote-tracking refs may be stale",
+  "repositories": [
+   "claude_factory/CIC/zoli-mcp-work",
+   "git.partners/CentralInfraCore/CIC-Schemas_01",
+   "git.partners/CentralInfraCore/base-repo-golang",
+   "git.partners/CentralInfraCore/base-repo-main",
+   "git.partners/CentralInfraCore/base-repo-schemas"
+  ],
+  "unpushed_commits_found_in_them_total": {
+   "~/sync/claude_factory/CIC/zoli-mcp-work": 0,
+   "~/sync/git.partners/CentralInfraCore/CIC-Schemas_01": 9,
+   "~/sync/git.partners/CentralInfraCore/base-repo-golang": 0,
+   "~/sync/git.partners/CentralInfraCore/base-repo-main": 0,
+   "~/sync/git.partners/CentralInfraCore/base-repo-schemas": 0
+  },
+  "commits_of_this_candidate_that_live_only_in_them": 0,
+  "note": "None of the 498 candidate commits belongs to them; the flag is recorded so that a later re-scan does not silently inherit stale refs."
+ },
+ "preservation": {
+  "object_packs": "~/pki-stamps/local-commits-2026-12-27/packs (git pack-objects of the commit-only objects; digests in PACKS.sha256); they stay local and unpublished",
+  "note": "The commit SHA binds the whole tree; the pack lets the commit be reconstructed together with its remote-reachable base objects"
+ },
+ "not_published": true
+}

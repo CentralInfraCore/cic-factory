@@ -1,0 +1,10 @@
+--- BEFORE this change (origin/main), original M02 mutant: the original test is what kills it
+before: skip signer trust (original M02)                           | orig test: KILLED (test fails)    | rogue-leaf test (ported to the old code): KILLED (test fails)
+--- AFTER (this branch): unmodified code
+unmodified two-bundle code                                         | orig test: survives (test passes) | retargeted: survives (test passes) | rogue-leaf test: survives (test passes)
+--- AFTER: single-layer mutants (each layer alone is redundant: defence in depth)
+skip verify_signer (the original M02 text)                         | orig test: survives (test passes) | retargeted: KILLED (test fails)    | rogue-leaf test: survives (test passes)
+no authorisation in select_bundle (always the first bundle)        | orig test: survives (test passes) | retargeted: survives (test passes) | rogue-leaf test: survives (test passes)
+no authorisation/subject check inside verify_signer                | orig test: survives (test passes) | retargeted: KILLED (test fails)    | rogue-leaf test: survives (test passes)
+--- AFTER: the invariant itself (BOTH key-authorisation layers removed): the rogue-leaf test must kill it
+JOINT: no key authorisation in select_bundle AND none in verify_signer | orig test: survives (test passes) | retargeted: KILLED (test fails)    | rogue-leaf test: KILLED (test fails)

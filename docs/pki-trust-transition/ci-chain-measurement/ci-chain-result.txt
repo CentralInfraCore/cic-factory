@@ -1,0 +1,20 @@
+=== A. the OLD chain (reusable workflow 0ee8a6de -> research-core 837a113, --trust-dir trusted-core/trust/cic-2026)
+old pin: trusted verifier regression tests (Ran 22 tests in 10.427s)                     expect PASS got PASS as expected   
+old pin: trusted verifier mutation suite (7 killed, survivors=[])                        expect PASS got PASS as expected   
+OLD pin verifies the research-core PR (2027-signed commits)                              expect FAIL got FAIL as expected   FAIL: unauthorized signer key: 3f02dbaf9970b3ec3331d1699c886e2438f5500e5c992992f13c90b896a48c50
+OLD pin verifies the .github PR (2027-signed commits)                                    expect FAIL got FAIL as expected   FAIL: unauthorized signer key: 3f02dbaf9970b3ec3331d1699c886e2438f5500e5c992992f13c90b896a48c50
+OLD pin verifies the merkle-ci PR (2027-signed commits)                                  expect FAIL got FAIL as expected   FAIL: unauthorized signer key: 3f02dbaf9970b3ec3331d1699c886e2438f5500e5c992992f13c90b896a48c50
+=== B. the NEW chain (reusable workflow 37609dc -> research-core 2a4d77f, --trust-dir trusted-core/trust)
+new pin: trusted verifier regression tests (Ran 31 tests in 17.524s)                     expect PASS got PASS as expected   
+new pin: trusted verifier mutation suite (12 killed, survivors=[])                       expect PASS got PASS as expected   
+NEW pin verifies the research-core PR                                                    expect PASS got PASS as expected   PASS: 1 introduced commit(s), v4 policy and signer trust verified
+NEW pin verifies the .github PR                                                          expect PASS got PASS as expected   PASS: 2 introduced commit(s), v4 policy and signer trust verified
+NEW pin verifies the merkle-ci PR                                                        expect PASS got PASS as expected   PASS: 4 introduced commit(s), v4 policy and signer trust verified
+=== C. controls on the new chain
+NEW pin, 2026-era history (a30a8cc..5eb0a28), now                                        expect PASS got PASS as expected   PASS: 26 introduced commit(s), v4 policy and signer trust verified
+NEW pin, 2026-era history (a30a8cc..5eb0a28), after the 2026 expiry (2027-01-02)         expect FAIL got FAIL as expected   error signer.pem: verification failed
+NEW pin, merkle-ci PR (2027-signed), after the 2026 expiry (2027-01-02)                  expect PASS got PASS as expected   PASS: 4 introduced commit(s), v4 policy and signer trust verified
+NEW pin, merkle-ci PR (2027-signed), after the 2027 expiry (2028-01-02)                  expect FAIL got FAIL as expected   error signer.pem: verification failed
+NEW pin, merkle-ci PR, before the 2027 chain starts (2026-12-01)                         expect FAIL got FAIL as expected   error signer.pem: verification failed
+
+UNEXPECTED count: 0 of 15

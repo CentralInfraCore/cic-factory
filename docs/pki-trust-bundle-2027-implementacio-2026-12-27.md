@@ -29,7 +29,7 @@ A CI `signature-integrity-v4` munkafolyamata **nem a merkle-ci másolatát** fut
 - **M02 átcélozva:** a „jogosulatlan kulcs elutasítva" teszt már a bundle-kiválasztás miatt bukik, így az M02 mutáns (a `verify_signer` kihagyása) túlélte volna: ezt **nem hagytam**, hanem új teszttel (`..._other_subject_...`) ölöm meg; az eredeti teszt megmaradt.
 - Új mutánsok: M08 (többértelműség), M09 (hiányzó bundle), M10 (bundle saját gyökere), M11 (stray bejegyzés); mindegyik pontosan 1 célzott teszttel, KILLED.
 - A merkle-ci saját kapui helyben: `check_core.py` (kettő, rc 0), `validate.py` PASS, unittest: gate 6, dependency 12, collector 6, dc_001 27, mind OK. **Nem futtattam** (Docker/OS-tracer igényesek, a módosítás nem érinti): `runtime_trace`, `trace_prediction_bridge`, `build_inputs`, `verified_synthetic_reuse`, a `research-core` saját `run_tests`/`mutations` (rögzített, változatlan snapshot).
-- A `research-core` ellen alkalmazható kísérő-javítás: `pki-time-evidence/trust-bundle-2027-proposal/research-core-837a113-two-bundle-companion.PATCH` (tiszta `837a113` fán alkalmazva: 30 teszt OK).
+- A `research-core` ellen alkalmazható kísérő-javítás: `pki-trust-transition/research-core-837a113-two-bundle-companion.PATCH` (tiszta `837a113` fán alkalmazva: 30 teszt OK).
 
 ## 4. Teljes pre-push folyamat, izolált környezetben (nem csak a függvények)
 
@@ -62,7 +62,7 @@ Minden elutasításnál a távoli ref **változatlan** maradt (ellenőrizve), mi
 
 ## 6. Még nem pusholt, 2026-os aláírású commitok leltára és a Stamper-lefedettség
 
-Fájl: `pki-time-evidence/trust-bundle-2027-proposal/unpushed-2026-signed-inventory-2026-12-27.json` (repónként a SHA-lista). Módszer: gépen lévő 59 git-repó (közös `.git`-re deduplikálva) minden helyi refje és worktree-HEAD-je, `--not --remotes`, előtte `git fetch origin` (csak olvasás; a távoli követő refeket frissíti); a lefedettség = a SHA szerepel a 3694 soros jelölt manifestben.
+Fájl: `pki-trust-transition/unpushed-2026-signed-inventory-2026-12-27.json` (repónként a SHA-lista). Módszer: gépen lévő 59 git-repó (közös `.git`-re deduplikálva) minden helyi refje és worktree-HEAD-je, `--not --remotes`, előtte `git fetch origin` (csak olvasás; a távoli követő refeket frissíti); a lefedettség = a SHA szerepel a 3694 soros jelölt manifestben.
 
 - **26 repóban 1019 helyi, nem pusholt commit** (repónkénti számlálás; ugyanaz az SHA több repóban is szerepelhet); ebből **523** a 2026-12-31-én lejáró tanúsítvánnyal aláírt (SPKI `da48…`), **228** aláíratlan, **260** korábban lejárt tanúsítvánnyal aláírt (2025-09-05: 132; 2026-10-05: 128), **7** 2027-es kulccsal, 1 a 2027-03-19-én lejáró tanúsítvánnyal.
 - A 523 lejáró aláírású közül **25 szerepel a manifestben** (ugyanez az SHA fent van a szervezet egy repójában is), **498 nem**: ezeket a 3694-es Stamper-egység **nem fedi**, mert a manifest a távoli refekből készült. Legnagyobb tételek: `CIC-Relay` 346, `cic-primitive-engine` 57, a cic-factory (`_wt/factory-poc-demo` néven) 25, `cic-primitive-forms` 19, az archivált domain-repók 13+9+5+4, `CentralInfraResearch/CIC_Relay` 6.

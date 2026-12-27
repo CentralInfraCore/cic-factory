@@ -1,6 +1,6 @@
 # Bizalmi konfiguráció: a 2027-es kulcs átmeneti bevezetése: feltárás, javasolt diff, kontrollok (2026-12-27)
 
-**Állapot: javaslat. Semmilyen bizalmi konfigurációt nem módosítottam** (sem a trust bundle-t, sem a verifiert, sem pint). A javasolt diff és a bundle csak a `docs/pki-time-evidence/trust-bundle-2027-proposal/` alatt van. A választott modell (tulajdonos): **a 2027-es kulcs az új aláírások alapja, a 2026-os lánc megmarad a történeti ellenőrzéshez** (átmenet, nem csere).
+**Állapot: javaslat. Semmilyen bizalmi konfigurációt nem módosítottam** (sem a trust bundle-t, sem a verifiert, sem pint). A javasolt diff és a bundle csak a `docs/pki-trust-transition/` alatt van. A választott modell (tulajdonos): **a 2027-es kulcs az új aláírások alapja, a 2026-os lánc megmarad a történeti ellenőrzéshez** (átmenet, nem csere).
 
 ## 1. A ténylegesen végrehajtott lánc (a `git push` kudarcát okozó pre-push)
 
@@ -22,7 +22,7 @@ A pre-push **nem** a `~/sync/git.partners/CentralInfraCore/hooks` alól jön (ot
 
 ## 2. A javasolt változás (nem alkalmazva)
 
-Fájlok: `docs/pki-time-evidence/trust-bundle-2027-proposal/`
+Fájlok: `docs/pki-trust-transition/`
 
 - `merkle-ci-trust-2027.PROPOSED.patch`: `tools/signing-v4/verify_range.py` (+`signer_spki`, `read_trust_set`, `select_bundle`; `verify_commits` bundle-t választ **commitonként** a SPKI alapján), `pre_push.py` (az egyetlen bundle helyett a `trust/` gyökeret adja át), és az új `trust/cic-2027/` fájlok.
 - `cic-2027/{trust.json,root.pem,developer-ca.pem}`: `root.pem` = `rootCA2027.short.pem` (sha `d4549b53…dada`), `developer-ca.pem` = `CICDeveloperCA2027.short.pem` (sha `4d423049…a630`), signer SPKI `3f02dbaf…8c50`, CN `Gabor Zoltan Sinko`. A `trust/cic-2026/` **változatlan marad** (történeti ellenőrzés).

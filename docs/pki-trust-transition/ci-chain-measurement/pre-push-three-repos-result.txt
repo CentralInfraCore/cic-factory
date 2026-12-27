@@ -1,0 +1,17 @@
+research-core NEW  FF update of an existing branch, now                       expect ACCEPT  got ACCEPT  remote advanced   ok           CIC v4 pre-push: 1 introduced commit(s) verified for CentralInfraResearch/research-core
+research-core NEW  FF update of an existing branch, after 2026 expiry (2027-01-02) expect ACCEPT  got ACCEPT  remote advanced   ok           CIC v4 pre-push: 1 introduced commit(s) verified for CentralInfraResearch/research-core
+research-core NEW  NEW branch (baseline-relative history), now                expect ACCEPT  got ACCEPT  remote advanced   ok           CIC v4 pre-push: 12 introduced commit(s) verified for CentralInfraResearch/research-core
+research-core NEW  NEW branch (baseline-relative history), after 2026 expiry  expect REJECT  got REJECT  remote unchanged  ok           CIC v4 pre-push: REJECT — openssl verify -purpose any -no-CApath -no-CAstore -CAfile /tmp/cir-signature-v4-mzt
+research-core OLD  FF update, the OLD hook code of the same repository, now   expect REJECT  got REJECT  remote unchanged  ok           CIC v4 pre-push: REJECT — unauthorized signer key: 3f02dbaf9970b3ec3331d1699c886e2438f5500e5c992992f13c90b896a
+.github       NEW  FF update of an existing branch, now                       expect ACCEPT  got ACCEPT  remote advanced   ok           CIC v4 pre-push: 2 introduced commit(s) verified for CentralInfraResearch/.github
+.github       NEW  FF update of an existing branch, after 2026 expiry (2027-01-02) expect ACCEPT  got ACCEPT  remote advanced   ok           CIC v4 pre-push: 2 introduced commit(s) verified for CentralInfraResearch/.github
+.github       NEW  NEW branch (baseline-relative history), now                expect ACCEPT  got ACCEPT  remote advanced   ok           CIC v4 pre-push: 11 introduced commit(s) verified for CentralInfraResearch/.github
+.github       NEW  NEW branch (baseline-relative history), after 2026 expiry  expect REJECT  got REJECT  remote unchanged  ok           CIC v4 pre-push: REJECT — openssl verify -purpose any -no-CApath -no-CAstore -CAfile /tmp/cir-signature-v4-e_y
+.github       OLD  FF update, the OLD hook code of the same repository, now   expect REJECT  got REJECT  remote unchanged  ok           CIC v4 pre-push: REJECT — unauthorized signer key: 3f02dbaf9970b3ec3331d1699c886e2438f5500e5c992992f13c90b896a
+merkle-ci     NEW  FF update of an existing branch, now                       expect ACCEPT  got ACCEPT  remote advanced   ok           CIC v4 pre-push: 4 introduced commit(s) verified for CentralInfraResearch/merkle-ci
+merkle-ci     NEW  FF update of an existing branch, after 2026 expiry (2027-01-02) expect ACCEPT  got ACCEPT  remote advanced   ok           CIC v4 pre-push: 4 introduced commit(s) verified for CentralInfraResearch/merkle-ci
+merkle-ci     NEW  NEW branch (baseline-relative history), now                expect ACCEPT  got ACCEPT  remote advanced   ok           CIC v4 pre-push: 30 introduced commit(s) verified for CentralInfraResearch/merkle-ci
+merkle-ci     NEW  NEW branch (baseline-relative history), after 2026 expiry  expect REJECT  got REJECT  remote unchanged  ok           CIC v4 pre-push: REJECT — openssl verify -purpose any -no-CApath -no-CAstore -CAfile /tmp/cir-signature-v4-vmf
+merkle-ci     OLD  FF update, the OLD hook code of the same repository, now   expect REJECT  got REJECT  remote unchanged  ok           CIC v4 pre-push: REJECT — unauthorized signer key: 3f02dbaf9970b3ec3331d1699c886e2438f5500e5c992992f13c90b896a
+
+UNEXPECTED: 0 of 15
