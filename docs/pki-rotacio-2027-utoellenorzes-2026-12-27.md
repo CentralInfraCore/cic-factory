@@ -44,7 +44,7 @@ Kérdés: a levél → köztes CA → root lánc érvényes-e **egy megadott id�
 | Az új 2027-es lánc (SGZ → Developer CA 2027 → root 2027) | érvényes, a Vaultból visszaolvasott anyagra is | mért |
 | Visszavonás (CRL/OCSP) a fő láncra | **nincs információ** | a tanúsítványok nem neveznek CRL-t/OCSP-t; fő lánchoz CRL nincs (csak az emergency-CA-hoz). Nem mért, hanem hiány. |
 | A `verify-signatures.sh` | **nem ellenőriz gyökeret és lejáratot** | kódból olvasott és a futásokból következik (nem horgonyoz rootra); a lánc-ellenőrzés fent külön, `openssl`-lal történt |
-| A registry `verify.py` | **nem kezel érvényességi időt** | kódból olvasott (a fájlban nincs időkezelés); **nem mértem lejárat utáni időpontban**, csak ma |
+| A registry `verify.py` (a tényleges verifier, `cic-schema-registry` `origin/main` `0bd728f44541`) lejárat után | **nem kezel érvényességi időt: 89 / 90 továbbra is elfogadja** | **mért** (2026-12-27 utólagos mérés): izolált környezet (`bwrap`, hálózat nélkül, a tárgyfa csak olvasható), a folyamaton belül a `time`/`datetime` 2027-01-02 12:00 UTC-re rögzítve — a gazdagép órája nem módosult. Eredmény: 89 OK, 1 `UNSUPPORTED_ENVELOPE` (a 90., lásd 5. pont). A verifier **egyszer sem olvasta az órát** (az óra-hívások száma 0 a saját kiírásomon kívül). Negatív kontroll: egy bájttal módosított fájl 88 OK + 1 `SignatureVerificationError`. **Következmény:** a registry-verifier lejárat után is elfogadja a régi aláírásokat, vagyis a lejárat nem védi a registryben; ez megfigyelés, nem változtatás (nincs új ellenőrzés bevezetve). |
 
 **Megőrzés:** a régi láncot a `EEC/archive/2026/` őrzi (root, CA-k, SGZ-kulcs); a régi
 aláírások ellenőrzéséhez a 2026-os root és Developer CA tanúsítványa kell, a régi privát kulcs nem.
@@ -76,7 +76,7 @@ hogy *akkor* készültek, azt csak a committer és a platform állítja.
 |---|---|---|---|
 | Commitok (297) | igen (297/297); tartalomhoz kötés 293/297 | igen a commit idején, **a commit-idő állítás**; lejárat után nem | **nincs** |
 | Registry (89 ellenőrzött) | igen | beágyazott roottal igen; időkezelés nincs a verifierben (kódból olvasott) | **van**, manifest-szinten (2 bélyeg) |
-| Registry (a 90., külön tétel) | **nem ellenőrizve itt** | **nem ellenőrizve itt** | a 92 része, manifest-szinten **van** |
+| Registry (a 90., külön tétel) | igen (a saját eszközével, ma) | pinelt rootig érvényes ma; lejárat után az eszköz elutasít | a 92 része, manifest-szinten **van** |
 | cic-primitives tag-rekordok (3) | nem külön mértem | az inventory szerint a bélyeg ideje az ablakon belül | **van**, 3/3 |
 | Template-kiadások (4) | nem mértem | három határideje elmúlt | **nincs** |
 | Új Vault-kulcsok | igen | igen | nincs (nem kell még) |
@@ -93,20 +93,28 @@ hogy *akkor* készültek, azt csak a committer és a platform állítja.
   szerint ez **nem bizonyítéka a megbízhatatlanságnak**, csak annak, hogy ott nem ellenőrizhető.
 - A blokk szerkezete egyébként azonos (`release.sign` `vault:v1:…`, `cic_countersign` a szokásos
   kulcsokkal).
-- **Ebben az utóellenőrzésben sem az aláírása, sem a lánca nem lett ellenőrizve.** Ez nem hiba a
-  fenti 89-ben, hanem külön nyitott tétel: az ellenőrzés a másik lánc saját ellenőrzőjének dolga.
-  **Nem vezettem be új aláírási formátumot vagy ellenőrzési kivételt** ennek feloldására.
+- **Ellenőrizve a saját eszközével** (utólagos mérés, 2026-12-27): a cic-primitives `tools/compiler.py verify-release`
+  a `primitives/@v0.2.0` címkén, a registry-másolattal és a kiadási rekorddal (`release/cic-primitives-v0.2.0.yaml`) is,
+  a rögzített 2026-os root ellen (`--trust-root`, SHA-256 `34f18d78…`), izolált környezetben (`bwrap`, hálózat nélkül).
+  Mindkét fájl `build_hash` (`xTVuxiF+…`), `release.sign`, a `cic_countersign` és a root-lánc ellenőrzése OK, **"Verified against
+  the pinned CIC trust anchor"**, kilépési kód 0, az óra 2026-12-27-re rögzítve. A két fájl `build_hash`-e azonos.
+  Figyelmeztetések: `commitment.yaml` nincs (a pledge nem ellenőrizhető — az eredeti fa nem tartalmazza, nem töröltem mást).
+- **Lejárat után (óra 2027-01-02):** ugyanez az eszköz **elutasít** (`Release signature FAILED: Certificate not valid:
+  2026-03-20 → 2026-12-31`, kilépési kód 1) — a primitives-verifiernek nincs "as of" módja. A registry-verifier ezt a fájlt
+  nem ellenőrzi, a primitives-verifier lejárat után nem fogadja el: **a két verifier lejárat után eltérően viselkedik**.
+- Az eszköz importjához egy üres `semver` modul-pótlás kellett a wrapperben (csak a kiadás-építő kód használja, a
+  `run_verify_release` nem); a verifier logikához nem nyúltam. **Nem vezettem be új aláírási formátumot vagy ellenőrzési kivételt.**
 - Időbizonyíték: a 92 nyitott rekord része, tehát a manifest-szintű két bélyeg fedi.
 
 ## 6. Nyitott / HOLD
 
 - **A bizalmi konfiguráció módosítása** (a repók beágyazott root-jai és pinjei, a 2026-os és a
   2027-es root együtt): **HOLD**, nem módosítva.
-- **Registry-verifikáció lejárat utáni időponttal:** csak kódból olvasott, nem mért.
-- **A 4 commit digest-eltérése** (v1-manifest): a rotációtól független, korábbi állapot; nem javítva.
-- **Commitokra független időbizonyíték:** nincs; a bélyegzésük külön döntés (nem indult el).
+- **Registry-verifikáció lejárat utáni időponttal:** MÉRVE (89/90 elfogad; a verifier nem olvassa az órát). Hogy ez kívánatos-e, tulajdonosi döntés; nem módosítottam.
+- **A 4 commit digest-eltérése** (v1-manifest): külön lelet, `commit-v1-manifest-elteresek-2026-12-27.md`; az aláírt történet érintetlen.
+- **Commitokra független időbizonyíték:** nincs; javaslat: `commit-idobelyegzes-javaslat-2026-12-27.md` — külső bélyegzés HOLD.
 - **A 4 template-kiadás:** időbizonyíték nincs és három esetben már nem is pótolható.
-- **A 90. registry-fájl:** külön ellenőrzés a másik lánc eszközével — nem történt meg.
+- **A 90. registry-fájl:** a saját eszközével ellenőrizve (ma OK, lejárat után elutasít); a két verifier eltérő lejárat-viselkedése nyitott tétel.
 - **Régi (2026) Vault transit-kulcs:** a Vault leállításával megszűnt; a titkosított kulcsfájl az
   `EEC/archive/2026/`-ban megvan. A régi aláírások ellenőrzéséhez nincs rá szükség.
 
