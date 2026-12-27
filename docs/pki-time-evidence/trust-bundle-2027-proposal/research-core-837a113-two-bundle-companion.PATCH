@@ -1,0 +1,387 @@
+
+--- a/tests/test_signing_v4.py
++++ b/tests/test_signing_v4.py
+@@ -40,6 +40,22 @@
+         cls.ca.mkdir()
+         cls._make_ca("primary", "Test Root", "Test Developer CA", "Test Signer")
+         cls._make_ca("alternate", "Test Root", "Test Developer CA", "Unauthorized Signer")
++        # Two synthetic PKI eras for the two-bundle tests: era A expires first (2 days), era B later (20 days).
++        cls._make_ca("eraa", "Test Root A", "Test Developer CA A", "Test Signer", days=2)
++        cls._make_ca("erab", "Test Root B", "Test Developer CA B", "Test Signer", days=20)
++        cls.clock_bin = cls.root / "clockbin"
++        cls.clock_bin.mkdir()
++        shim = cls.clock_bin / "openssl"
++        shim.write_text("""#!/usr/bin/env python3
++import os, sys
++real = "/usr/bin/openssl"
++args = sys.argv[1:]
++at = os.environ.get("TEST_ATTIME_EPOCH")
++if at and args and args[0] == "verify":
++    args = [args[0], "-attime", at] + args[1:]
++os.execv(real, [real] + args)
++""", encoding="utf-8")
++        shim.chmod(0o755)
+         cls.trust = cls.root / "trust"
+         cls.trust.mkdir()
+         shutil.copyfile(cls.ca / "primary-root.pem", cls.trust / "root.pem")
+@@ -85,12 +101,12 @@
+         cls.temp.cleanup()
+ 
+     @classmethod
+-    def _make_ca(cls, prefix, root_cn, intermediate_cn, leaf_cn):
++    def _make_ca(cls, prefix, root_cn, intermediate_cn, leaf_cn, days=2):
+         d = cls.ca
+         root_key = d / f"{prefix}-root.key"
+         root_cert = d / f"{prefix}-root.pem"
+         run(["openssl", "req", "-new", "-x509", "-nodes", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1",
+-             "-keyout", str(root_key), "-out", str(root_cert), "-days", "2", "-subj", f"/CN={root_cn}",
++             "-keyout", str(root_key), "-out", str(root_cert), "-days", str(days), "-subj", f"/CN={root_cn}",
+              "-addext", "basicConstraints=critical,CA:TRUE", "-addext", "keyUsage=critical,keyCertSign,cRLSign"])
+         int_key, int_csr, int_cert = d / f"{prefix}-int.key", d / f"{prefix}-int.csr", d / f"{prefix}-intermediate.pem"
+         run(["openssl", "req", "-new", "-nodes", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1",
+@@ -98,14 +114,14 @@
+         int_ext = d / f"{prefix}-int.ext"
+         int_ext.write_text("basicConstraints=critical,CA:TRUE\nkeyUsage=critical,keyCertSign,cRLSign\nsubjectKeyIdentifier=hash\nauthorityKeyIdentifier=keyid,issuer\n", encoding="utf-8")
+         run(["openssl", "x509", "-req", "-in", str(int_csr), "-CA", str(root_cert), "-CAkey", str(root_key), "-CAcreateserial",
+-             "-out", str(int_cert), "-days", "2", "-extfile", str(int_ext)])
++             "-out", str(int_cert), "-days", str(days), "-extfile", str(int_ext)])
+         leaf_key, leaf_csr, leaf_cert = d / f"{prefix}-leaf.key", d / f"{prefix}-leaf.csr", d / f"{prefix}-leaf.pem"
+         run(["openssl", "req", "-new", "-nodes", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1",
+              "-keyout", str(leaf_key), "-out", str(leaf_csr), "-subj", f"/CN={leaf_cn}"])
+         leaf_ext = d / f"{prefix}-leaf.ext"
+         leaf_ext.write_text("basicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature\nextendedKeyUsage=clientAuth,emailProtection\nsubjectKeyIdentifier=hash\nauthorityKeyIdentifier=keyid,issuer\n", encoding="utf-8")
+         run(["openssl", "x509", "-req", "-in", str(leaf_csr), "-CA", str(int_cert), "-CAkey", str(int_key), "-CAcreateserial",
+-             "-out", str(leaf_cert), "-days", "2", "-extfile", str(leaf_ext)])
++             "-out", str(leaf_cert), "-days", str(days), "-extfile", str(leaf_ext)])
+ 
+     def setUp(self):
+         self.temp_repo = tempfile.TemporaryDirectory(prefix="cir-signing-v4-repo-")
+@@ -270,6 +286,139 @@
+         with self.assertRaises(VERIFY.VerificationError):
+             self.verify([tampered])
+ 
++    # ---- two-bundle transition (trust root holds one directory per bundle) ----
++    @classmethod
++    def _spki_of(cls, leaf):
++        pub = run(["openssl", "x509", "-in", str(leaf), "-noout", "-pubkey"]).stdout
++        der = subprocess.run(["openssl", "pkey", "-pubin", "-outform", "DER"], input=pub.encode(),
++                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True).stdout
++        return hashlib.sha256(der).hexdigest()
++
++    def make_bundle(self, base, name, era, *, cn="Test Signer", root_from=None, spki_from=None):
++        d = Path(base) / name
++        d.mkdir(parents=True)
++        root_src = self.ca / f"{root_from or era}-root.pem"
++        shutil.copyfile(root_src, d / "root.pem")
++        shutil.copyfile(self.ca / f"{era}-intermediate.pem", d / "developer-ca.pem")
++        (d / "trust.json").write_text(json.dumps({
++            "schema_version": 1, "trust_bundle": name,
++            "root_sha256": hashlib.sha256((d / "root.pem").read_bytes()).hexdigest(),
++            "intermediate_sha256": hashlib.sha256((d / "developer-ca.pem").read_bytes()).hexdigest(),
++            "authorized_signers": [{"subject_cn": cn, "spki_sha256": self._spki_of(self.ca / f"{spki_from or era}-leaf.pem")}],
++        }), encoding="utf-8")
++        return d
++
++    def two_bundle_root(self):
++        base = self.root / f"bundles-{len(list(self.root.glob('bundles-*')))}"
++        base.mkdir()
++        self.make_bundle(base, "cic-a", "eraa")
++        self.make_bundle(base, "cic-b", "erab")
++        return base
++
++    def signed_as(self, era, message):
++        self.env["TEST_SIGNING_KEY"] = str(self.ca / f"{era}-leaf.key")
++        self.env["TEST_SIGNER_CERT"] = str(self.ca / f"{era}-leaf.pem")
++        (self.repo / f"payload-{hashlib.sha256(message.encode()).hexdigest()[:12]}.txt").write_text(message + "\n", encoding="utf-8")
++        run(["git", "add", "-A"], cwd=self.repo)
++        run(["git", "commit", "-q", "-m", message], cwd=self.repo, env=self.env)
++        return run(["git", "rev-parse", "HEAD"], cwd=self.repo).stdout.strip()
++
++    def verify_at(self, commits, trust_root, days_ahead=0):
++        old = dict(os.environ)
++        try:
++            if days_ahead:
++                os.environ["PATH"] = f"{self.clock_bin}:{old['PATH']}"
++                os.environ["TEST_ATTIME_EPOCH"] = str(int(__import__("time").time()) + days_ahead * 86400)
++            return VERIFY.verify_commits(self.repo, commits, trust_root)
++        finally:
++            os.environ.clear(); os.environ.update(old)
++
++    def test_two_bundles_verify_both_eras(self):
++        root = self.two_bundle_root()
++        a = self.signed_as("eraa", "commit signed in era A")
++        b = self.signed_as("erab", "commit signed in era B")
++        self.assertEqual(self.verify_at([a, b], root), {a: "v4", b: "v4"})
++
++    def test_missing_bundle_for_signer_is_rejected(self):
++        root = self.two_bundle_root()
++        shutil.rmtree(root / "cic-b")
++        commit = self.signed_as("erab", "era B commit, only bundle A present")
++        with self.assertRaisesRegex(VERIFY.VerificationError, "matches 0 trust bundles"):
++            self.verify_at([commit], root)
++
++    def test_ambiguous_signer_in_two_bundles_is_rejected(self):
++        base = self.root / f"bundles-amb-{len(list(self.root.glob('bundles-amb-*')))}"
++        base.mkdir()
++        self.make_bundle(base, "cic-a", "erab")
++        self.make_bundle(base, "cic-b", "erab")
++        commit = self.signed_as("erab", "key authorised by two bundles")
++        with self.assertRaisesRegex(VERIFY.VerificationError, "matches 2 trust bundles"):
++            self.verify_at([commit], base)
++
++    def test_authorized_key_under_the_other_root_is_rejected(self):
++        base = self.root / f"bundles-root-{len(list(self.root.glob('bundles-root-*')))}"
++        base.mkdir()
++        self.make_bundle(base, "cic-a", "eraa")
++        self.make_bundle(base, "cic-b", "erab", root_from="eraa")  # era B key pinned to era A root
++        commit = self.signed_as("erab", "era B key against the era A root")
++        with self.assertRaises(VERIFY.VerificationError):
++            self.verify_at([commit], base)
++
++    def test_authorized_key_with_other_subject_is_rejected(self):
++        base = self.root / f"bundles-cn-{len(list(self.root.glob('bundles-cn-*')))}"
++        base.mkdir()
++        self.make_bundle(base, "cic-a", "eraa", cn="Someone Else")
++        commit = self.signed_as("eraa", "authorised key, wrong subject")
++        with self.assertRaisesRegex(VERIFY.VerificationError, "subject does not match"):
++            self.verify_at([commit], base)
++
++    def test_stray_entry_in_trust_root_is_rejected(self):
++        root = self.two_bundle_root()
++        (root / "stray.txt").write_text("not a bundle\n", encoding="utf-8")
++        commit = self.signed_as("eraa", "stray entry next to the bundles")
++        with self.assertRaises(VERIFY.VerificationError):
++            self.verify_at([commit], root)
++
++    def test_chain_expiry_applies_to_each_bundle_independently(self):
++        root = self.two_bundle_root()
++        a = self.signed_as("eraa", "era A, checked after its expiry")
++        b = self.signed_as("erab", "era B, checked after era A expiry")
++        self.assertEqual(self.verify_at([a], root)[a], "v4")              # before expiry: both valid
++        self.assertEqual(self.verify_at([b], root)[b], "v4")
++        with self.assertRaises(VERIFY.VerificationError):                  # day +10: era A expired
++            self.verify_at([a], root, days_ahead=10)
++        self.assertEqual(self.verify_at([b], root, days_ahead=10)[b], "v4")  # era B still valid
++        with self.assertRaises(VERIFY.VerificationError):                  # day +30: both expired
++            self.verify_at([b], root, days_ahead=30)
++
++    def test_full_pre_push_two_bundles_before_and_after_expiry(self):
++        self.prepare_push_baseline()
++        shutil.rmtree(self.repo / "trust")
++        shutil.copytree(self.two_bundle_root(), self.repo / "trust")
++        bare = self.make_bare_remote()
++        env = self.env.copy()
++        a = self.signed_as("eraa", "push: era A")
++        b = self.signed_as("erab", "push: era B")
++        ok = run(["git", "push", "origin", f"{b}:refs/heads/both-eras"], cwd=self.repo, env=env, check=False)
++        self.assertEqual(ok.returncode, 0, ok.stdout)
++        self.assertEqual(run(["git", "--git-dir", str(bare), "rev-parse", "refs/heads/both-eras"], cwd=self.repo).stdout.strip(), b)
++        late = self.env.copy()
++        late["PATH"] = f"{self.clock_bin}:{late['PATH']}"
++        late["TEST_ATTIME_EPOCH"] = str(int(__import__("time").time()) + 10 * 86400)
++        c = self.signed_as("eraa", "push: era A after its expiry")
++        rej = run(["git", "push", "origin", f"{c}:refs/heads/era-a-late"], cwd=self.repo, env=late, check=False)
++        self.assertNotEqual(rej.returncode, 0, rej.stdout)
++        absent = run(["git", "--git-dir", str(bare), "show-ref", "--verify", "refs/heads/era-a-late"], cwd=self.repo, check=False)
++        self.assertNotEqual(absent.returncode, 0)
++        run(["git", "reset", "-q", "--hard", b], cwd=self.repo)  # d must not descend from the rejected era A commit
++        d = self.signed_as("erab", "push: era B after era A expiry")
++        # Fast-forward of an existing ref re-verifies only the commits after the remote tip: era B is still valid.
++        late_ok = run(["git", "push", "origin", f"{d}:refs/heads/both-eras"], cwd=self.repo, env=late, check=False)
++        self.assertEqual(late_ok.returncode, 0, late_ok.stdout)
++        # A NEW ref verifies every commit since the activation baseline, era A commits included: the expired chain is rejected, not waived.
++        fresh = run(["git", "push", "origin", f"{d}:refs/heads/new-ref-after-expiry"], cwd=self.repo, env=late, check=False)
++        self.assertNotEqual(fresh.returncode, 0, fresh.stdout)
++
+     def test_unauthorized_signer_key_is_rejected(self):
+         self.env["TEST_SIGNING_KEY"] = str(self.ca / "alternate-leaf.key")
+         self.env["TEST_SIGNER_CERT"] = str(self.ca / "alternate-leaf.pem")
+
+--- a/tools/signing-v4/mutations.py
++++ b/tools/signing-v4/mutations.py
+@@ -22,7 +22,7 @@
+         "    verify_signer(message, policy, root_bytes, intermediate_bytes)\n",
+         "    pass  # mutation: skip signer trust\n",
+         "tools/signing-v4/verify_range.py",
+-        "test_unauthorized_signer_key_is_rejected",
++        "test_authorized_key_with_other_subject_is_rejected",
+     ),
+     "M03_V4_DIGEST": (
+         'if proc.returncode:\n        raise VerificationError(f\"CIC v4 manifest/signature verification failed for {commit}: {proc.stdout.strip()}\")',
+@@ -43,7 +43,7 @@
+         "test_shallow_history_is_rejected",
+     ),
+     "M06_HOOK_PROVENANCE": (
+-        "results = verifier.verify_commits(ROOT, sorted(commits), SIGNING.parent.parent / \"trust\" / \"cic-2026\")",
++        "results = verifier.verify_commits(ROOT, sorted(commits), SIGNING.parent.parent / \"trust\")",
+         'results = {commit: "v4" for commit in commits}  # mutation: skip verification',
+         "tools/signing-v4/pre_push.py",
+         "test_failed_pre_push_leaves_remote_ref_unchanged",
+@@ -54,6 +54,30 @@
+         "tools/check-hook-provenance.sh",
+         "test_modified_hook_implementation_is_rejected_after_install",
+     ),
++    "M08_AMBIGUOUS_BUNDLE": (
++        "    if len(hits) != 1:\n",
++        "    if len(hits) < 1:\n",
++        "tools/signing-v4/verify_range.py",
++        "test_ambiguous_signer_in_two_bundles_is_rejected",
++    ),
++    "M09_MISSING_BUNDLE": (
++        "    if len(hits) != 1:\n",
++        "    if len(hits) > 1:\n",
++        "tools/signing-v4/verify_range.py",
++        "test_missing_bundle_for_signer_is_rejected",
++    ),
++    "M10_OWN_ROOT_PER_BUNDLE": (
++        "    return hits[0]\n",
++        "    return bundles[0]\n",
++        "tools/signing-v4/verify_range.py",
++        "test_two_bundles_verify_both_eras",
++    ),
++    "M11_STRAY_TRUST_ENTRY": (
++        "    for entry in sorted(trust_root.iterdir()):\n        bundles.append(read_trust(entry))\n",
++        "    for entry in sorted(trust_root.iterdir()):\n        if entry.is_dir():\n            bundles.append(read_trust(entry))\n",
++        "tools/signing-v4/verify_range.py",
++        "test_stray_entry_in_trust_root_is_rejected",
++    ),
+ }
+ 
+ 
+
+--- a/tools/signing-v4/pre_push.py
++++ b/tools/signing-v4/pre_push.py
+@@ -174,7 +174,7 @@
+             fail("cannot load pinned v4 verifier")
+         verifier = importlib.util.module_from_spec(spec)
+         spec.loader.exec_module(verifier)
+-        results = verifier.verify_commits(ROOT, sorted(commits), SIGNING.parent.parent / "trust" / "cic-2026")
++        results = verifier.verify_commits(ROOT, sorted(commits), SIGNING.parent.parent / "trust")
+         print(f"CIC v4 pre-push: {len(results)} introduced commit(s) verified for {repo_id}")
+         return 0
+     except Exception as exc:
+
+--- a/tools/signing-v4/verify_range.py
++++ b/tools/signing-v4/verify_range.py
+@@ -136,7 +136,7 @@
+     return run_git(repo, "rev-parse", f"{commit}^{{tree}}").stdout.strip()
+ 
+ 
+-def verify_one(repo: Path, commit: str, policy: dict, root_bytes: bytes, intermediate_bytes: bytes) -> str:
++def verify_one(repo: Path, commit: str, bundles: list[tuple[dict, bytes, bytes]]) -> str:
+     parents = parent_ids(repo, commit)
+     tree = commit_tree(repo, commit)
+     if len(parents) > 1 and any(commit_tree(repo, parent) == tree for parent in parents):
+@@ -147,6 +147,7 @@
+     manifest = _single(r"^manifest = (\S+)$", message, "manifest version")
+     if manifest != "cic-tree-manifest/v4":
+         raise VerificationError(f"new commit is not signed with v4: {commit} ({manifest})")
++    policy, root_bytes, intermediate_bytes = select_bundle(bundles, signer_spki(message))
+     verify_signer(message, policy, root_bytes, intermediate_bytes)
+     # Use the pinned CIC verifier adjacent to this trusted wrapper, never a
+     # copy supplied by the repository being inspected. GIT_DIR/GIT_WORK_TREE
+@@ -177,15 +178,41 @@
+     return run_git(repo, "rev-list", "--topo-order", head, "--not", base).stdout.split()
+ 
+ 
++def signer_spki(message: str) -> str:
++    cert_bytes = certificate_from_message(message)
++    pub_der = run_openssl(["x509", "-noout", "-pubkey"], stdin=cert_bytes)
++    return hashlib.sha256(run_openssl(["pkey", "-pubin", "-outform", "DER"], stdin=pub_der)).hexdigest()
++
++
++def read_trust_set(trust_root: Path) -> list[tuple[dict, bytes, bytes]]:
++    """Every pinned bundle under trust_root (one directory each, each with its own trust.json)."""
++    if (trust_root / "trust.json").exists():
++        return [read_trust(trust_root)]
++    bundles = []
++    for entry in sorted(trust_root.iterdir()):
++        bundles.append(read_trust(entry))
++    if not bundles:
++        raise VerificationError("no pinned trust bundle found")
++    return bundles
++
++
++def select_bundle(bundles: list[tuple[dict, bytes, bytes]], spki: str) -> tuple[dict, bytes, bytes]:
++    # Exactly one bundle may authorise a key; its own root and intermediate then verify the chain.
++    hits = [b for b in bundles if any(s["spki_sha256"] == spki for s in b[0]["authorized_signers"])]
++    if len(hits) != 1:
++        raise VerificationError(f"signer key matches {len(hits)} trust bundles: {spki}")
++    return hits[0]
++
++
+ def verify_commits(repo: Path, commits: list[str], trust_dir: Path) -> dict[str, str]:
+     if run_git(repo, "rev-parse", "--show-toplevel").stdout.strip() != str(repo.resolve()):
+         raise VerificationError("repository path did not resolve exactly")
+-    policy, root_bytes, intermediate_bytes = read_trust(trust_dir)
++    bundles = read_trust_set(trust_dir)
+     result: dict[str, str] = {}
+     for commit in commits:
+         if commit in result:
+             continue
+-        result[commit] = verify_one(repo, commit, policy, root_bytes, intermediate_bytes)
++        result[commit] = verify_one(repo, commit, bundles)
+     return result
+ 
+ 
+@@ -194,7 +221,7 @@
+     parser.add_argument("--repo", type=Path, default=Path.cwd())
+     parser.add_argument("--base", required=True)
+     parser.add_argument("--head", required=True)
+-    parser.add_argument("--trust-dir", type=Path, default=SIGNING.parent.parent / "trust" / "cic-2026")
++    parser.add_argument("--trust-dir", type=Path, default=SIGNING.parent.parent / "trust")
+     args = parser.parse_args()
+     try:
+         repo = args.repo.resolve(strict=True)
+
+--- a/trust/cic-2027/developer-ca.pem
++++ b/trust/cic-2027/developer-ca.pem
+@@ -0,0 +1,14 @@
++-----BEGIN CERTIFICATE-----
++MIICNDCCAdmgAwIBAgIUOzZywX3DtZJghxbc0k/IuCldCtkwCgYIKoZIzj0EAwIw
++PjELMAkGA1UEBhMCSFUxGTAXBgNVBAoMEENlbnRyYWxJbmZyYUNvcmUxFDASBgNV
++BAMMC0NJQyBSb290IENBMB4XDTI2MTIyNDEzNTAxNloXDTI3MTIzMTEzNTAxNlow
++QzELMAkGA1UEBhMCSFUxGTAXBgNVBAoMEENlbnRyYWxJbmZyYUNvcmUxGTAXBgNV
++BAMMEENJQyBEZXZlbG9wZXIgQ0EwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQe
++i3Q7onnlqD5R3LmfxEuqSCDytN0SH+kHNC7UJnoCvIfVX9SksfVF0wig/KElK8dm
++RtwGOqVI/qL8fOQnf3bBo4GvMIGsMB0GA1UdDgQWBBTtOmV3fhodecEQv5XwjVrG
++CPtH+DBnBgNVHSMEYDBegBS5g2PIXewAKkDxRyoXZdG0MQYoU6FCpEAwPjELMAkG
++A1UEBhMCSFUxGTAXBgNVBAoMEENlbnRyYWxJbmZyYUNvcmUxFDASBgNVBAMMC0NJ
++QyBSb290IENBggIQCDASBgNVHRMBAf8ECDAGAQH/AgEAMA4GA1UdDwEB/wQEAwIB
++hjAKBggqhkjOPQQDAgNJADBGAiEA/j+JsZGb2ekusmTu1AIh1dg4ZB2D8MeibnIc
++9QtwCMUCIQDAKz2z7e1BtzYRssv5+tMLGeIThWp/KzKMMPU4u8bjZw==
++-----END CERTIFICATE-----
+
+--- a/trust/cic-2027/root.pem
++++ b/trust/cic-2027/root.pem
+@@ -0,0 +1,14 @@
++-----BEGIN CERTIFICATE-----
++MIICGzCCAcKgAwIBAgICEAgwCgYIKoZIzj0EAwIwPjELMAkGA1UEBhMCSFUxGTAX
++BgNVBAoMEENlbnRyYWxJbmZyYUNvcmUxFDASBgNVBAMMC0NJQyBSb290IENBMB4X
++DTI2MTIyNDEzNDkwMVoXDTI3MTIzMTIzNTk1OVowPjELMAkGA1UEBhMCSFUxGTAX
++BgNVBAoMEENlbnRyYWxJbmZyYUNvcmUxFDASBgNVBAMMC0NJQyBSb290IENBMFkw
++EwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEOjWPPcaQO75nZDNK7xaSisayJmVVw3RB
++GtzgLtAfPhXeE8DDkG+GFtEDpuBDWl//zKqYdcb8sFdskCAhnwsGtaOBrzCBrDAd
++BgNVHQ4EFgQUuYNjyF3sACpA8UcqF2XRtDEGKFMwZwYDVR0jBGAwXoAUuYNjyF3s
++ACpA8UcqF2XRtDEGKFOhQqRAMD4xCzAJBgNVBAYTAkhVMRkwFwYDVQQKDBBDZW50
++cmFsSW5mcmFDb3JlMRQwEgYDVQQDDAtDSUMgUm9vdCBDQYICEAgwEgYDVR0TAQH/
++BAgwBgEB/wIBAzAOBgNVHQ8BAf8EBAMCAYYwCgYIKoZIzj0EAwIDRwAwRAIgGmFF
++ND5x1/rOThN/EX3gr/qSkb3r8Mtw11coLHWoqyoCIEFxrrcYhQyZgMIm/U6RnBol
++sAWYJPpfjfMWjXfxXjE5
++-----END CERTIFICATE-----
+
+--- a/trust/cic-2027/trust.json
++++ b/trust/cic-2027/trust.json
+@@ -0,0 +1,12 @@
++{
++  "schema_version": 1,
++  "trust_bundle": "cic-2027",
++  "root_sha256": "d4549b53f1373ae8852b041e3f04f08f43e4d854f162f02fd472b9ac00b5dada",
++  "intermediate_sha256": "4d42304971d75e6f20591eec5a9ed0c2d6fb8afbd76c6d38cfde5bb2a826a630",
++  "authorized_signers": [
++    {
++      "subject_cn": "Gabor Zoltan Sinko",
++      "spki_sha256": "3f02dbaf9970b3ec3331d1699c886e2438f5500e5c992992f13c90b896a48c50"
++    }
++  ]
++}

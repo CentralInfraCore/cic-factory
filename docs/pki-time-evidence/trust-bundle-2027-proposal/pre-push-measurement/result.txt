@@ -1,0 +1,22 @@
+
+=== OLD(main)
+OLD(main) R1 2026 chain, now: real 2026 history, new ref                   ACCEPT  ACCEPT  remote advanced   PASS    CIC v4 pre-push: 26 introduced commit(s) verified for CentralInfraResearch/merkle-ci
+OLD(main) R2 2026 chain, after expiry (2027-01-02): same push              REJECT  REJECT  remote unchanged  PASS    CIC v4 pre-push: REJECT — openssl verify -purpose any -no-CApath -no-CAstore -CAfile root.pem -untrusted /tmp/cir-sign
+OLD(main) R3 2027 chain, now: 2027-signed commit, fast-forward             REJECT  REJECT  remote unchanged  PASS    CIC v4 pre-push: REJECT — unauthorized signer key: 3f02dbaf9970b3ec3331d1699c886e2438f5500e5c992992f13c90b896a48c50
+
+=== NEW(feature)
+NEW(feature) R1 2026 chain, now: real 2026 history, new ref                ACCEPT  ACCEPT  remote advanced   PASS    CIC v4 pre-push: 26 introduced commit(s) verified for CentralInfraResearch/merkle-ci
+NEW(feature) R2 2026 chain, after expiry (2027-01-02): same push           REJECT  REJECT  remote unchanged  PASS    CIC v4 pre-push: REJECT — openssl verify -purpose any -no-CApath -no-CAstore -CAfile root.pem -untrusted /tmp/cir-sign
+NEW(feature) R3 2027 chain, now: 2027-signed commit, fast-forward          ACCEPT  ACCEPT  remote advanced   PASS    CIC v4 pre-push: 1 introduced commit(s) verified for CentralInfraResearch/merkle-ci
+NEW(feature) R4 2027 chain, after 2026 expiry (2027-01-02): fast-forward   ACCEPT  ACCEPT  remote advanced   PASS    CIC v4 pre-push: 1 introduced commit(s) verified for CentralInfraResearch/merkle-ci
+NEW(feature) R5 2027 chain, after its own expiry (2028-01-02): fast-forward REJECT  REJECT  remote unchanged  PASS    CIC v4 pre-push: REJECT — openssl verify -purpose any -no-CApath -no-CAstore -CAfile root.pem -untrusted /tmp/cir-sig
+NEW(feature) R6 2027 chain, before its start (2026-12-01): fast-forward    REJECT  REJECT  remote unchanged  PASS    CIC v4 pre-push: REJECT — openssl verify -purpose any -no-CApath -no-CAstore -CAfile root.pem -untrusted /tmp/cir-sign
+NEW(feature) R7 2026 history + 2027 commit together, now (new ref)         ACCEPT  ACCEPT  remote advanced   PASS    CIC v4 pre-push: 27 introduced commit(s) verified for CentralInfraResearch/merkle-ci
+NEW(feature) R8 2026 commits fast-forward after expiry (2027-01-02)        REJECT  REJECT  remote unchanged  PASS    CIC v4 pre-push: REJECT — openssl verify -purpose any -no-CApath -no-CAstore -CAfile root.pem -untrusted /tmp/cir-sign
+NEW(feature) R9 unsigned commit, now                                       REJECT  REJECT  remote unchanged  PASS    CIC v4 pre-push: REJECT — expected exactly one manifest version; observed 0 match(es)
+NEW(feature) R10 cic-2027 bundle removed: 2027 commit                      REJECT  REJECT  remote unchanged  PASS    CIC v4 pre-push: REJECT — signer key matches 0 trust bundles: 3f02dbaf9970b3ec3331d1699c886e2438f5500e5c992992f13c90b8
+NEW(feature) R11 2027 key also authorised by the 2026 bundle (ambiguous)   REJECT  REJECT  remote unchanged  PASS    CIC v4 pre-push: REJECT — signer key matches 2 trust bundles: 3f02dbaf9970b3ec3331d1699c886e2438f5500e5c992992f13c90b8
+NEW(feature) R12 cic-2027 root.pem changed after pinning                   REJECT  REJECT  remote unchanged  PASS    CIC v4 pre-push: REJECT — trust root digest mismatch
+NEW(feature) R13 stray file in trust/                                      REJECT  REJECT  remote unchanged  PASS    CIC v4 pre-push: REJECT — cannot load pinned trust bundle: [Errno 20] Not a directory: '/home/sinkog/.claude-personal/
+
+FAIL** count: 0 of 16
