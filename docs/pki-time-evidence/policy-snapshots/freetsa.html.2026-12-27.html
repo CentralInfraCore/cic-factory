@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FreeTSA — Service Information, Usage Policy and Dedicated Instances</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 18mm; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0; background: #fff; color: #16181d;
+    font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI", sans-serif;
+    font-size: 10.5pt; line-height: 1.52;
+  }
+  .sheet { max-width: 174mm; margin: 0 auto; padding: 14mm 0 8mm; }
+
+  header.doc {
+    display: flex; align-items: center; gap: 5mm;
+    padding-bottom: 4mm; margin-bottom: 7mm;
+    border-bottom: 1.6pt solid #16181d;
+  }
+  header.doc img.logo { height: 15mm; width: auto; display: block; }
+  .doc-title h1 { margin: 0; font-size: 19pt; letter-spacing: .2pt; }
+  .doc-title p  { margin: 1mm 0 0; font-size: 10pt; color: #4a4f57; }
+
+  section { margin: 0 0 6mm; }
+  h2 {
+    font-size: 11.5pt; margin: 0 0 2mm; padding-bottom: 1mm;
+    border-bottom: .6pt solid #cfd3da; break-after: avoid;
+  }
+  h2 .num { display: inline-block; min-width: 6mm; color: #4a4f57; }
+  p  { margin: 0 0 2.6mm; text-align: justify; hyphens: auto; }
+  ul { margin: 0 0 2.6mm; padding-left: 5mm; }
+  li { margin-bottom: 1.8mm; break-inside: avoid; }
+  code { font-size: 9pt; overflow-wrap: anywhere; }
+
+  footer.doc {
+    margin-top: 8mm; padding-top: 3mm;
+    border-top: .6pt solid #cfd3da;
+    font-size: 9pt; color: #4a4f57;
+    display: flex; justify-content: space-between; align-items: center; gap: 6mm;
+  }
+  .contact-line { display: flex; align-items: center; gap: 2.5mm; }
+  img.email-img { display: block; height: 6mm; width: auto; cursor: pointer; }
+  .placeholder { color: #b00020; font-size: 9pt; }
+
+  @media print {
+    .sheet { padding-top: 0; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="doc">
+    <img class="logo" src="https://freetsa.org/public/images/tsa.png" alt="FreeTSA">
+    <div class="doc-title">
+      <h1>FreeTSA</h1>
+      <p>Service Information, Usage Policy and Dedicated Instances</p>
+      <p>Last updated: 16 December 2026</p>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="num">1.</span>Public Service and Usage Limits</h2>
+    <p>FreeTSA provides a publicly accessible timestamping service. To ensure fair access and protect the service from excessive load, a maximum of one timestamping request per second per IP address is permitted.</p>
+    <p>Applications requiring higher request rates or more predictable service capacity should consider a dedicated instance.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">2.</span>Availability and Service Limitations</h2>
+    <p>FreeTSA is maintained with the intention of keeping the service available at all times. In the event of technical issues or service interruptions, reasonable efforts are made to restore normal operation as quickly as possible.</p>
+    <p>However, FreeTSA is a free service provided on a best-effort basis, without guarantees of any kind, including accuracy, availability, response times, or restoration times. No Service Level Agreement (SLA) is offered, and there is no commitment to restore the service within a specific timeframe.</p>
+    <p>Users should take these limitations into account when integrating FreeTSA into their applications and workflows.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">3.</span>Commercial Use and Attribution</h2>
+    <p>Timestamps issued by FreeTSA may be used for commercial purposes. Projects and applications may incorporate FreeTSA timestamps without requiring a separate commercial licence from the service operator.</p>
+    <p>You are also welcome to mention or reference FreeTSA in your project documentation, website, or other materials. Attribution is appreciated but not required.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">4.</span>Donations and Project Status</h2>
+    <p>FreeTSA is an independent project operated on a non-profit basis. It is not a company, partnership, or foundation, and it has no profit-making purpose.</p>
+    <p>Donations are entirely voluntary and help support the continued operation, maintenance, and development of the service. You may contribute any amount at any time using the PayPal donation button available on the FreeTSA website.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">5.</span>Dedicated Private Instances</h2>
+    <p>Projects requiring greater service stability, higher request rates, or dedicated infrastructure can enquire about a private FreeTSA timestamping engine.</p>
+    <p>For a donation of &euro;500, FreeTSA will arrange and configure a dedicated VPS reserved exclusively for the donor&rsquo;s project for an initial period of one year.</p>
+    <p>The arrangement includes:</p>
+    <ul>
+      <li><b>Dedicated infrastructure:</b> The VPS is procured and configured by FreeTSA and is reserved exclusively for the donor&rsquo;s project.</li>
+      <li><b>Hosting location:</b> The instance is normally hosted in a trusted data centre selected by FreeTSA. Alternative hosting arrangements can be discussed based on the project&rsquo;s specific requirements.</li>
+      <li><b>Security and isolation:</b> For security reasons, the VPS must remain under FreeTSA&rsquo;s infrastructure and administration. It cannot be hosted within the donor&rsquo;s own infrastructure, and the donor is not granted access to the server&rsquo;s internal files. This separation helps protect the timestamping authority and its sensitive server-side data.</li>
+      <li><b>Performance:</b> The instance is designed to support approximately 100 timestamping requests per second, depending on the workload and operating conditions. Actual performance may vary.</li>
+      <li><b>System-level customisation:</b> The initial contribution includes agreed system-level configuration, such as firewall rules, SSL/TLS certificates, and service port selection.</li>
+      <li><b>Renewal:</b> The dedicated instance is provided for one year. Continued operation beyond the initial term requires a further &euro;500 donation for each additional year, subject to renewal arrangements.</li>
+      <li><b>Multiple instances:</b> Additional dedicated instances can be arranged for projects requiring separate environments or additional capacity.</li>
+    </ul>
+    <p>Dedicated instances offer greater control over capacity and deployment configuration than the public service. However, they are provided on a best-effort basis, without a formal SLA or guarantees of uninterrupted availability.</p>
+    <p>If your project requires a dedicated instance, higher request rates, or a customised deployment, please get in touch to discuss your requirements and the available options.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">6.</span>Hosting</h2>
+    <p>The data centre currently hosting the FreeTSA engine is <b>Racknerd</b>.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">7.</span>Time Source and Accuracy</h2>
+    <p>Timestamps issued by FreeTSA have a declared accuracy of <b>&plusmn;500&nbsp;ms</b> with respect to UTC. This value is included in the signed <code>accuracy</code> field of every timestamp token (RFC&nbsp;3161).</p>
+    <p>The <code>genTime</code> field is encoded with millisecond resolution. Sub-millisecond digits are truncated, not rounded, which adds less than 1&nbsp;ms to the error. Ordering is not asserted (<code>ordering</code> = false): two timestamps can be reliably ordered only if their <code>genTime</code> values differ by more than the sum of their accuracies (1&nbsp;s).</p>
+    <p>Timestamps issued before 14 December 2026 do not include the <code>accuracy</code> field and encode <code>genTime</code> with one-second resolution (truncated). No accuracy bound was documented for those timestamps, and none should be inferred from them.</p>
+    <p>The server clock is synchronised by NTP, using the median of the valid sources among the following servers:</p>
+    <ul>
+      <li><code>time-a-wwv.nist.gov</code> (NIST, traceable to UTC(NIST))</li>
+      <li><code>time-b-wwv.nist.gov</code> (NIST, traceable to UTC(NIST))</li>
+      <li><code>time-a-g.nist.gov</code> (NIST, traceable to UTC(NIST))</li>
+      <li><code>time.cloudflare.com</code> (Cloudflare)</li>
+    </ul>
+    <p>Clock synchronisation is checked automatically every 5 minutes. If a loss of synchronisation is detected, or the measured clock offset exceeds an internal threshold of 100&nbsp;ms, the timestamping service is automatically suspended until synchronisation is restored, to reduce the risk of timestamps being issued outside the declared accuracy. Under normal conditions, such an interruption should not exceed 15 minutes. As checks are periodic, a sudden clock error may not be detected immediately. The declared accuracy is therefore not a guarantee for every individual timestamp.</p>
+    <p>Each suspension and resumption is recorded in the server&rsquo;s system logs together with its cause. These events are not currently reported publicly.</p>
+    <p>FreeTSA is an independent, non-qualified service. It is not subject to any third-party audit or formal conformity assessment.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">8.</span>Timestamp Policy and Signing Certificate</h2>
+    <p>Timestamp tokens carry the policy OID <code>1.2.3.4.1</code> by default. Requests may also ask for <code>1.2.3.4.5.6</code> or <code>1.2.3.4.5.7</code>, which are accepted as well. These are OpenSSL default values; they do not identify registered policies. Whatever OID is requested, the applicable terms are those described in this document and in the FreeTSA CPS (<a href="https://www.freetsa.org/freetsa_cps.html">freetsa_cps.html</a>), in the versions currently published.</p>
+    <p>The TSA signing certificate has the following profile:</p>
+    <ul>
+      <li><b>Key:</b> ECDSA P-384.</li>
+      <li><b>Issuer and signature:</b> FreeTSA Root CA, <code>sha512WithRSAEncryption</code>.</li>
+      <li><b>Validity:</b> 15 February 2026 to 2 February 2040.</li>
+      <li><b>Extended Key Usage:</b> <code>id-kp-timeStamping</code> (critical).</li>
+      <li><b>Key Usage:</b> <code>digitalSignature</code>, <code>nonRepudiation</code>.</li>
+      <li><b>Certificate policy:</b> <code>1.3.5.8</code> (internal identifier).</li>
+    </ul>
+    <p>Timestamp tokens are signed using SHA-512. Since 15 December 2026, they include the <code>SigningCertificateV2</code> attribute with an <code>ESSCertIDv2</code> (SHA-256) identifying the signer certificate, as per RFC&nbsp;5816. Tokens issued earlier use the original <code>SigningCertificate</code> attribute (<code>ESSCertID</code>, SHA-1).</p>
+  </section>
+
+  <section>
+    <h2><span class="num">9.</span>Certificate Fingerprints and Revocation</h2>
+    <p>The SHA-256 values published on the FreeTSA website are digests of the certificate files as distributed (<code>tsa.crt</code> and <code>cacert.pem</code>, both PEM, hashed byte for byte). They are not the standard certificate fingerprints, which are computed over the DER encoding. They are shown as lowercase hexadecimal without separators and can be checked with <code>sha256sum &lt;file&gt;</code>.</p>
+    <p>For reference, the standard SHA-256 fingerprints (DER) are:</p>
+    <ul>
+      <li><b>TSA signing certificate</b> (<code>tsa.crt</code>), serial <code>C2E986160DA8E9CD</code>:<br>
+      <code>32:E8:41:A9:5C:C1:16:41:01:FF:DE:41:29:8E:F2:FC:75:C1:C4:37:2E:F0:95:E8:8A:6B:BD:47:DF:B1:91:FC</code></li>
+      <li><b>FreeTSA Root CA</b> (<code>cacert.pem</code>), serial <code>C1E986160DA8E980</code>:<br>
+      <code>A6:37:9E:7C:EC:C0:5F:AA:3C:BF:07:60:13:D7:45:E3:27:BB:BA:A3:8C:0B:9A:F2:24:69:D4:70:1D:18:AA:BC</code></li>
+    </ul>
+    <p>Revocation status is available in two ways:</p>
+    <ul>
+      <li><b>OCSP (recommended):</b> <code>http://www.freetsa.org:2560</code>, as indicated in the Authority Information Access extension of the TSA certificate, which also points to the issuing CA certificate (<a href="https://www.freetsa.org/files/cacert.pem">cacert.pem</a>).</li>
+      <li><b>CRL:</b> <a href="http://www.freetsa.org/crl/root_ca.crl">http://www.freetsa.org/crl/root_ca.crl</a> (DER-encoded, also available at <a href="https://www.freetsa.org/root_ca.crl">https://www.freetsa.org/root_ca.crl</a>), issued by the FreeTSA Root CA and covering all certificates issued by that CA, including the TSA signing certificate. The CRL has a validity period of one year and is normally reissued before it expires. As it is not updated frequently, OCSP should be preferred for current revocation status.</li>
+    </ul>
+    <p>Previous TSA signing certificates remain published on the FreeTSA website for the verification of timestamps issued with them. For long-term offline verification, users are advised to store the relevant certificates and an OCSP response (or a copy of the CRL) together with each timestamp token.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">10.</span>Logs and Privacy</h2>
+    <p>FreeTSA does not keep general service logs. Only the IP addresses that submit requests are recorded, and solely for the purpose of detecting and investigating abuse.</p>
+    <p>The hashes of timestamped data are not stored.</p>
+    <p>The retention period for these records is variable and depends on the volume of requests received.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">11.</span>Certificate Notifications</h2>
+    <p>Notices of certificate revocations or updates are published exclusively on the FreeTSA website.</p>
+    <p>FreeTSA does not operate social media channels, mailing lists, or any other notification channels. Users are advised to check the website periodically.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">12.</span>Contact</h2>
+    <p>For enquiries about dedicated instances, hosting arrangements, or other project-related matters, please contact FreeTSA using the contact details provided below.</p>
+  </section>
+
+  <footer class="doc">
+    <span>FreeTSA &middot; independent, non-profit project</span>
+    <span class="contact-line">
+      <span>Contact:</span>
+      <span data-email-slot class="placeholder">[address]</span>
+    </span>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var EMAIL_B64 = "YnVzaWxlemFzQGJ1c2luZHJlLmNvbQ==";
+
+  function renderEmailImage() {
+    var slot = document.querySelector('[data-email-slot]');
+    if (!slot) return;
+
+    var addr;
+    try { addr = atob(EMAIL_B64); } catch (e) { return; }
+
+    var FONT_PX = 17, PAD_X = 6;
+    var FONT = '600 ' + FONT_PX + 'px "Helvetica Neue", Helvetica, Arial, sans-serif';
+    var dpr  = Math.max(2, window.devicePixelRatio || 1);
+
+    var probe = document.createElement('canvas').getContext('2d');
+    probe.font = FONT;
+    var w = Math.ceil(probe.measureText(addr).width) + PAD_X * 2;
+    var h = Math.ceil(FONT_PX * 1.35);
+
+    var cv = document.createElement('canvas');
+    cv.width  = Math.round(w * dpr);
+    cv.height = Math.round(h * dpr);
+    var ctx = cv.getContext('2d');
+    ctx.scale(dpr, dpr);
+    ctx.font = FONT;
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#16181d';
+    ctx.fillText(addr, PAD_X, h / 2 + 1);
+
+    var img = new Image();
+    img.className = 'email-img';
+    img.alt = 'Contact address (shown as image to prevent spam)';
+    img.title = 'Click to copy';
+    img.style.height = h + 'px';
+    img.onload = function () { slot.replaceWith(img); };
+    img.onclick = function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(addr);
+    };
+    img.src = cv.toDataURL('image/png');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderEmailImage);
+  } else {
+    renderEmailImage();
+  }
+})();
+</script>
+</body>
+</html>

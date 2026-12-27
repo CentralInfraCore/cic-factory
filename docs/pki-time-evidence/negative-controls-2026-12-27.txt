@@ -1,0 +1,247 @@
+NEGATIVE AND POSITIVE CONTROLS OF THE MANUAL STAMPER PROCEDURE (2026-12-27)
+=====================================================================================
+What this is: the four procedure blocks of docs/commit-idobelyegzes-stamper-kezi-kuldes-2026-12-27.md, run unmodified except for the substitutions
+listed below, against a LOCAL stand-in (a throw-away test CA/TSA and a stdlib HTTP server on 127.0.0.1). No real authority was contacted by these runs.
+Test scaffolding only (stub server and driver, appended below): it is NOT part of the procedure and not a system function.
+
+Substitutions (sed) applied to a copy of each block, and only these: WD (a test git repository holding a copy of the package), EV (a test evidence directory),
+the TSA URL and the Stamper page host -> http://127.0.0.1:<port>/stamper, "--proto '=https' --tlsv1.2" -> "--proto '=http'", CA/TSA -> the test CA/TSA files,
+and for one control the DEADLINE constant. Everything else (all checks, the curl flags, the claim, the digest lists) is the text that is in the document.
+
+Tested block text SHA-256: send c44b798dcd3a83a92bbbe30e734d45255942cecbf2b22f84b294fc2a3898634f
+                           probe 2a2e5fefa1bfd6a04770ed80ce12a926d07f7a1008e0419d3d67a2ed319538c0
+                           verify 1c6bd21f59f53c3ddf4c5627ec5f6fab1da9eea970c93b47e9d04db0c722bf4f
+                           package d4fe654ba44466f7121b7c7e2b80345feff741c0b7ea0eb84090ddfdc9a6c28d
+Manifest sha256 (unchanged) 3d3ee0274365cfaede85d7a5ed3e8e01b7d6d838584da62f3b325ac2c3ae6e0a; request-file sha256 (unchanged) 46c72d4d5b9ebfc2858593493aaba909540f8603441fea698f23834df9af6ebf.
+
+Reading: "rc=" is the exit code of the whole block; every NEGATIVE control must be non-zero (PASS) and "hits=" is the number of requests the stand-in TSA received
+(0 = the check stopped the block before any request; an unchanged number after a repeat = no second request). A line without PASS is a POSITIVE control (must be rc=0).
+
+=== RESULTS ===
+##### POZITÍV KONTROLL (a folyamat sikerülni tud) #####
+P1 küldés (preflight + claim + egy kérés)                  rc=0  PREFLIGHT OK request=46c72d4d… commit=db9da63d… SENT, reply kep | hits=1
+P2 teljes visszaellenőrzés                                   rc=0  stat(/etc/ssl/openssl.conf.d) STAMP OK genT
+P3 offline csomag + digestlista + visszaolvasás               rc=0  PACKAGE OK: 28 files, digest list PACKAGE-SHA256SUMS, offline copy read back 
+##### N5 ISMÉTELT KÜLDÉS #####
+N5 második küldés ugyanarra az evidence-re                  rc=1  PREFLIGHT OK request=46c72d4d… commit=db9da63d… STOP: this requ | hits 1 -> 1 | PASS
+##### N1 HIBÁS DIGEST #####
+N1a a GO-ban hibás kérés-digest                             rc=1  STOP: the GO record lacks the exact line: request_sha256: 46c72d4d5b9ebfc2858593493aaba909540f8603441fea698f23834df9af6ebf  | hits=0 | PASS
+N1b a kérés-fájl bájtja módosult (commitolt, tiszta)      rc=1  STOP: request digest differs from the GO  | hits=0 | PASS
+##### N2 SIKERTELEN PREFLIGHT #####
+N2a a Stamper oldala eltér a pintől                          rc=1  STOP: a Stamper page or certificate differs from its pin  | hits=0 | PASS
+N2b a csomag nem tiszta (módosított fájl)                   rc=1  STOP: the package is not clean  | hits=0 | PASS
+N2c a GO-rekord approved: false                                rc=1  STOP: the GO record lacks the exact line: approved: true  | hits=0 | PASS
+N2d nincs GO-rekord                                            rc=1  STOP: no GO record: ~/.claude-personal/jobs/f766a997/tmp/st2/ev4/go-record.yaml  | hits=0 | PASS
+N2e nincs kifejezett küldő-szó (ELKULDOM)                   rc=1  STOP: no explicit send word (ELKULDOM=igen)  | hits=0 | PASS
+N2f kevesebb mint 12 óra a határidőig                       rc=1  STOP: less than 12 hours to the deadline  | hits=0 | PASS
+N2g a send_not_before még nem érkezett el                    rc=1  STOP: before send_not_before  | hits=0 | PASS
+N2h a GO csomag-commitja nem a HEAD                            rc=1  STOP: package_commit is unknown  | hits=0 | PASS
+N2j-kontroll: a GO UTÁN csomagon kívüli commit (nem blokkol) rc=0  PREFLIGHT OK request=46c72d4d… commit=f31f1ebe… SENT, reply kep | hits=1
+N2i a csomag a GO commitja UTÁN megváltozott (commitolva)    rc=1  STOP: the package changed since the GO commit  | PASS
+##### N3 HIBÁS IDŐABLAK / HATÁRIDŐ #####
+N3-0 kontroll: ugyanez a friss evidence rendben                rc=0  stat(/etc/ssl/openssl.conf.d) STAMP OK genT
+N3a genTime a küldési ablak ELŐTT (konzisztens digestlistával) rc=1  STOP: genTime is before the send window STOP: verification failed (exit 1); the log is ~/.claude-personal/jobs/f766a997/tmp/st2/ev5/stamper/verify.log  | PASS
+N3b genTime a fogadási ablak UTÁN (konzisztens digestlistával) rc=1  STOP: genTime is after the receive window STOP: verification failed (exit 1); the log is ~/.claude-personal/jobs/f766a997/tmp/st2/ev5/stamper/verify.log  | PASS
+N3c genTime a határidő UTÁN (a határidő 2020-ra állítva) rc=1  STOP: genTime is not before the deadline 2020-01-01 00:00:00 STOP: verification failed (exit 1); the log is ~/.claude-personal/jobs/f766a997/tmp/st2/ev5/stampe | PASS
+N3-kontroll helyreállított evidence ismét rendben           rc=0  stat(/etc/ssl/openssl.conf.d) STAMP OK genT
+##### N4 SIKERTELEN VERIFIER #####
+N4-garbage: küldés rc=0 hits=1 | verifier                    rc=1  STOP: the reply does not parse STOP: verification failed (exit 1); the log is ~/.claude-personal/jobs/f766a997/tmp/st2/ev6garbage/stamper/verify.log  | PASS
+N4-wrongsigner: küldés rc=0 hits=1 | verifier                rc=1  STOP: token does not answer the request (imprint, nonce, signature or chain) STOP: verification failed (exit 1); the log is ~/.claude-personal/jobs/f766a997/tm | PASS
+N4-http500: küldés rc=1 hits=1 | verifier                    rc=1  STOP: HTTP status not 200 STOP: verification failed (exit 1); the log is ~/.claude-personal/jobs/f766a997/tmp/st2/ev6http500/stamper/verify.log  | PASS
+N4-redirect: küldés rc=1 hits=1 | verifier                   rc=1  STOP: HTTP status not 200 STOP: verification failed (exit 1); the log is ~/.claude-personal/jobs/f766a997/tmp/st2/ev6redirect/stamper/verify.log  | PASS
+N4-tamper: a megőrzött válasz bájtja megváltozott         rc=1  STOP: verification failed (exit 1); the log is ~/.claude-personal/jobs/f766a997/tmp/st2/ev7/stamper/verify.log  | PASS
+##### N6 CURL: nincs örökölt újrapróbálás / átirányítás-követés #####
+N6-kontroll: sima curl + ~/.curlrc retry=5 (500)               rc=0  hits=6 (a veszély valós)
+N6-kontroll: sima curl + ~/.curlrc location (302)              rc=0  hits=1
+N6a curl -q + ~/.curlrc retry=5 (500)                          rc=0  hits=1 (-q: a konfig nem olvasódik)
+N6b a küldő blokk, ~/.curlrc retry=5, a szerver 500          rc=1  PREFLIGHT OK request=46c72d4d… commit=fdd2aff6… STOP: HTTP stat | hits=1 | PASS
+N6c a küldő blokk, ~/.curlrc location, a szerver 302         rc=1  PREFLIGHT OK request=46c72d4d… commit=fdd2aff6… STOP: HTTP stat | hits=1 | http=302 | PASS
+##### N7 PRÓBA: sikertelen próba esetén a valódi kérés nem indulhat #####
+N7-0 pozitív: a próba lefut                                  rc=0  stat(/etc/ssl/openssl.conf.d) PROBE OK genT | hits=1
+N7-0 pozitív: a valódi kérés a sikeres próba után indulhat rc=0  PREFLIGHT OK request=46c72d4d… commit=fdd2aff6… SENT, reply kep | hits=2
+N7a a próba elbukik (500)                                     rc=1  PREFLIGHT OK request=956ba0f7… commit=fdd2aff6… STOP: HTTP stat | hits=1 | PASS | PROBE_FAILED=van
+N7b a valódi kérés a sikertelen próba után (szerver már jó) rc=1  PREFLIGHT OK request=46c72d4d… commit=fdd2aff6… STOP: the probe | hits 1 -> 1 | PASS
+N7c a próba 200, de a válasz érvénytelen                   rc=1  stat(/etc/ssl/openssl.conf.d) STOP: the pro | PASS
+N7d a valódi kérés érvénytelen próba után               rc=1  PREFLIGHT OK request=46c72d4d… commit=fdd2aff6… STOP: the probe | hits 1 -> 1 | PASS
+N7e a GO próbát ír elő, de nem volt próba                 rc=1  PREFLIGHT OK request=46c72d4d… commit=fdd2aff6… STOP: the GO re | hits=0 | PASS
+N7f félkész próba-könyvtár (nincs PROBE_OK)               rc=1  PREFLIGHT OK request=46c72d4d… commit=fdd2aff6… STOP: the probe | PASS
+##### VÉGE #####
+
+Summary: 28 negative controls, all rejected with a non-zero exit code; 0 accepted. Positive controls (P1, P2, P3, N3-0, N3-kontroll, N2j, N7-0) succeeded.
+The offline package of P3: 28 files, PACKAGE-SHA256SUMS verified at assembly and on the copy.
+
+Reproduced shell defects (the old procedure, measured before the fix):
+  E1  ( set -eu; false; echo x ) 2>&1 | tee f.log   -> exit code 0  (a failed block reported success)
+  E2  set -e; [ 1 -ge 2 ] && [ 1 -le 2 ]            -> the block continued (the time-window check could be skipped)
+  E3  curl <dead port> | tee st.txt                 -> the block continued, curl failure swallowed
+  plain curl with ~/.curlrc (retry=5) against a 500 -> 6 requests; with curl -q -> 1 request
+
+=== TEST SCAFFOLDING SOURCE (not part of the procedure) ===
+--- stub.py ---
+# TEST SCAFFOLDING ONLY: a local stand-in for the TSA and the pages, to prove how the procedure blocks react. Not part of the procedure.
+import http.server, subprocess, sys, os, tempfile
+PORT=int(sys.argv[1]); HERE=os.path.dirname(os.path.abspath(__file__))
+def rd(n,d=""):
+    try: return open(os.path.join(HERE,n)).read().strip()
+    except OSError: return d
+class H(http.server.BaseHTTPRequestHandler):
+    def log_message(self,*a): pass
+    def do_GET(self):
+        m={"/stamper/":"index.html","/stamper/terms.html":"terms.html","/stamper/stamp-tsa.html":"stamp-tsa.html","/stamper/keys/stamper-ca.pem":"keys/stamper-ca.pem"}
+        f=m.get(self.path)
+        if not f: self.send_response(404); self.end_headers(); return
+        b=open(os.path.join(HERE,"pages",f),"rb").read()
+        if rd("badpin")=="1" and f=="terms.html": b+=b"<!-- changed -->"
+        self.send_response(200); self.end_headers(); self.wfile.write(b)
+    def do_POST(self):
+        n=int(self.headers.get("Content-Length","0")); body=self.rfile.read(n)
+        open(os.path.join(HERE,"hits"),"a").write("hit\n")
+        mode=rd("mode","good")
+        if mode=="http500": self.send_response(500); self.end_headers(); self.wfile.write(b"boom"); return
+        if mode=="redirect": self.send_response(302); self.send_header("Location","/stamper/stamp-tsa"); self.end_headers(); return
+        if mode=="garbage": self.send_response(200); self.end_headers(); self.wfile.write(b"not a timestamp response"); return
+        cfg="ts2.cnf" if mode=="wrongsigner" else "ts.cnf"
+        with tempfile.TemporaryDirectory() as t:
+            open(t+"/q","wb").write(body)
+            r=subprocess.run(["openssl","ts","-reply","-queryfile",t+"/q","-config",os.path.join(HERE,"tsa",cfg),"-section","t","-out",t+"/r"],capture_output=True)
+            if r.returncode: self.send_response(500); self.end_headers(); return
+            out=open(t+"/r","rb").read()
+        self.send_response(200); self.send_header("Content-Type","application/timestamp-reply"); self.end_headers(); self.wfile.write(out)
+http.server.HTTPServer(("127.0.0.1",PORT),H).serve_forever()
+
+--- drive.sh ---
+#!/usr/bin/env bash
+# TEST SCAFFOLDING (not part of the procedure): runs the real procedure blocks against a local stand-in, with only the listed substitutions.
+O=$HOME/.claude-personal/jobs/f766a997/tmp/st2; B=$HOME/.claude-personal/jobs/f766a997/tmp/blocks
+PORT=$(cat $O/port); REPO=$O/repo; REAL=$HOME/sync/claude_factory/CIC/workdir/docs/pki-time-evidence
+REQ=46c72d4d5b9ebfc2858593493aaba909540f8603441fea698f23834df9af6ebf; MAN=3d3ee0274365cfaede85d7a5ed3e8e01b7d6d838584da62f3b325ac2c3ae6e0a; PROBE=$(cat $B/probe_sha)
+adapt() { # $1 block, $2 evidence dir, optional $3 deadline override
+  sed -e "s#^WD=.*#WD=$REPO#" -e "s#^EV=.*#EV=$2#" \
+      -e "s#https://timestamp.stamper.itconsult.co.uk/stamp-tsa#http://127.0.0.1:$PORT/stamper/stamp-tsa#" \
+      -e "s#https://stamper.itconsult.co.uk#http://127.0.0.1:$PORT/stamper#g" \
+      -e "s#--proto '=https' --tlsv1.2#--proto '=http'#" \
+      -e "s#^CA=.*#CA=$O/tsa/ca.pem#" -e "s#^TSA=.*#TSA=$O/tsa/tsa.pem#" \
+      ${3:+-e "s#^DEADLINE=.*#DEADLINE='$3'#"} $B/$1.sh > $O/run-$1.sh
+}
+mkgo() { # $1 file $2 req_sha $3 approved $4 probe-line
+  cat > "$1" <<EOG
+go_format: 1
+approved: $3
+authority: Stamper
+max_requests: 1
+request_sha256: $2
+manifest_sha256: $MAN
+package_commit: $(git -C $REPO rev-parse HEAD)
+send_not_before: 2026-12-27T00:00:00Z
+probe: ${4:-skipped}
+EOG
+}
+hits() { [ -f $O/hits ] && wc -l < $O/hits || echo 0; }
+RES=$O/results.txt; : > $RES
+report() { printf '%-62s rc=%s  %s\n' "$1" "$2" "$3" | tee -a $RES; }
+runb() { # $1 block, rest: env assignments -> sets RC, LAST
+  local blk=$1; shift
+  env "$@" bash $O/run-$blk.sh > $O/last.out 2>&1; RC=$?
+  LAST=$(grep -E "STOP|SENT|PROBE OK|STAMP OK|PACKAGE OK|PREFLIGHT OK|unbound|No such" $O/last.out | tail -2 | tr '\n' ' ' | cut -c1-170)
+}
+newev() { chmod -R u+w "$1" 2>/dev/null; rm -rf "$1"; mkdir -p "$1"; echo "$1"; }
+
+--- scenarios.sh ---
+source $HOME/.claude-personal/jobs/f766a997/tmp/st2/drive.sh
+cd $O
+rm -rf $REPO && mkdir -p $REPO/docs && cp -r ~/sync/claude_factory/CIC/workdir/docs/pki-time-evidence $REPO/docs/ && cp ~/sync/claude_factory/CIC/workdir/docs/commit-idobelyegzes-*.md $REPO/docs/ && ( cd $REPO && git init -q && git config user.email t@t && git config user.name t && git config core.hooksPath /dev/null && git add -A && git commit -q -m test )
+exp_fail() { [ "$RC" -ne 0 ] && echo PASS || echo "**FAIL (rc=0 where non-zero was required)**"; }
+echo "##### POZITÍV KONTROLL (a folyamat sikerülni tud) #####" | tee -a $RES
+EV=$(newev $O/ev1); rm -f $O/hits; echo good > $O/mode; mkgo $EV/go-record.yaml $REQ true
+adapt send $EV; adapt verify $EV; adapt package $EV; mkdir -p $O/off
+runb send ELKULDOM=igen; report "P1 küldés (preflight + claim + egy kérés)" $RC "$LAST | hits=$(hits)"
+runb verify; report "P2 teljes visszaellenőrzés" $RC "$LAST"
+chmod -R u+w $O/off 2>/dev/null; rm -rf $O/off/*; runb package OFF=$O/off; report "P3 offline csomag + digestlista + visszaolvasás" $RC "$LAST"
+echo "csomag fájlok: $(wc -l < $EV/offline-package/PACKAGE-SHA256SUMS)"; cut -c67- $EV/offline-package/PACKAGE-SHA256SUMS | head -40 | tr '\n' ' '; echo
+
+echo "##### N5 ISMÉTELT KÜLDÉS #####" | tee -a $RES
+H0=$(hits); runb send ELKULDOM=igen; report "N5 második küldés ugyanarra az evidence-re" $RC "$LAST | hits $H0 -> $(hits) | $(exp_fail)"
+
+echo "##### N1 HIBÁS DIGEST #####" | tee -a $RES
+EV=$(newev $O/ev2); rm -f $O/hits; mkgo $EV/go-record.yaml 0000000000000000000000000000000000000000000000000000000000000000 true; adapt send $EV
+runb send ELKULDOM=igen; report "N1a a GO-ban hibás kérés-digest" $RC "$LAST | hits=$(hits) | $(exp_fail)"
+# a kérés-fájl bájtja megváltozik a (tiszta, commitolt) tesztrepóban
+cp $REPO/docs/pki-time-evidence/requests/request-stamper-2026-12-27.tsq $O/req.bak
+printf 'X' >> $REPO/docs/pki-time-evidence/requests/request-stamper-2026-12-27.tsq
+( cd $REPO && sed -i "s#.*requests/request-stamper-2026-12-27.tsq#$(sha256sum docs/pki-time-evidence/requests/request-stamper-2026-12-27.tsq | cut -d' ' -f1)  requests/request-stamper-2026-12-27.tsq#" docs/pki-time-evidence/SHA256SUMS && git add -A && git commit -q -m tamper-request )
+EV=$(newev $O/ev3); mkgo $EV/go-record.yaml $REQ true; adapt send $EV
+runb send ELKULDOM=igen; report "N1b a kérés-fájl bájtja módosult (commitolt, tiszta)" $RC "$LAST | hits=$(hits) | $(exp_fail)"
+cp $O/req.bak $REPO/docs/pki-time-evidence/requests/request-stamper-2026-12-27.tsq
+( cd $REPO && git checkout -q HEAD~1 -- docs/pki-time-evidence/SHA256SUMS && git add -A && git commit -q -m restore-request )
+mkgo $EV/go-record.yaml $REQ true   # a package_commit az új HEAD-hez
+
+echo "##### N2 SIKERTELEN PREFLIGHT #####" | tee -a $RES
+EV=$(newev $O/ev4); mkgo $EV/go-record.yaml $REQ true; adapt send $EV
+echo 1 > $O/badpin; runb send ELKULDOM=igen; report "N2a a Stamper oldala eltér a pintől" $RC "$LAST | hits=$(hits) | $(exp_fail)"; rm -f $O/badpin
+echo "x" >> $REPO/docs/pki-time-evidence/stamper-pins.sha256
+runb send ELKULDOM=igen; report "N2b a csomag nem tiszta (módosított fájl)" $RC "$LAST | hits=$(hits) | $(exp_fail)"
+( cd $REPO && git checkout -q -- docs/pki-time-evidence/stamper-pins.sha256 )
+mkgo $EV/go-record.yaml $REQ false; runb send ELKULDOM=igen; report "N2c a GO-rekord approved: false" $RC "$LAST | hits=$(hits) | $(exp_fail)"
+rm -f $EV/go-record.yaml; runb send ELKULDOM=igen; report "N2d nincs GO-rekord" $RC "$LAST | hits=$(hits) | $(exp_fail)"
+mkgo $EV/go-record.yaml $REQ true; runb send; report "N2e nincs kifejezett küldő-szó (ELKULDOM)" $RC "$LAST | hits=$(hits) | $(exp_fail)"
+adapt send $EV "2026-12-27 20:00:00"; runb send ELKULDOM=igen; report "N2f kevesebb mint 12 óra a határidőig" $RC "$LAST | hits=$(hits) | $(exp_fail)"
+adapt send $EV
+sed -i 's/^send_not_before: .*/send_not_before: 2099-01-01T00:00:00Z/' $EV/go-record.yaml; runb send ELKULDOM=igen; report "N2g a send_not_before még nem érkezett el" $RC "$LAST | hits=$(hits) | $(exp_fail)"
+mkgo $EV/go-record.yaml $REQ true; sed -i 's/^package_commit: .*/package_commit: 0000000000000000000000000000000000000000/' $EV/go-record.yaml; runb send ELKULDOM=igen; report "N2h a GO csomag-commitja nem a HEAD" $RC "$LAST | hits=$(hits) | $(exp_fail)"
+
+mkgo $EV/go-record.yaml $REQ true
+( cd $REPO && echo "unrelated" > unrelated.txt && git add unrelated.txt && git commit -q -m unrelated )
+runb send ELKULDOM=igen; report "N2j-kontroll: a GO UTÁN csomagon kívüli commit (nem blokkol)" $RC "$LAST | hits=$(hits)"
+mkgo $EV/go-record.yaml $REQ true; EV=$(newev $O/ev4b); mkgo $EV/go-record.yaml $REQ true; adapt send $EV
+( cd $REPO && echo "x" >> docs/pki-time-evidence/stamper-pins.sha256 && git add -A && git commit -q -m package-change-after-go )
+runb send ELKULDOM=igen; report "N2i a csomag a GO commitja UTÁN megváltozott (commitolva)" $RC "$LAST | $(exp_fail)"
+( cd $REPO && git reset -q --hard HEAD~1 )
+echo "##### N3 HIBÁS IDŐABLAK / HATÁRIDŐ #####" | tee -a $RES
+mkgo $O/ev1/go-record.yaml $REQ true >/dev/null 2>&1 || true
+EV=$(newev $O/ev5); rm -f $O/hits; echo good > $O/mode; mkgo $EV/go-record.yaml $REQ true; adapt send $EV; adapt verify $EV
+runb send ELKULDOM=igen; runb verify; report "N3-0 kontroll: ugyanez a friss evidence rendben" $RC "$LAST"
+D=$EV/stamper; chmod u+w $D $D/*; S=$(cat $D/sent_epoch); echo $((S+86400)) > $D/sent_epoch; echo $((S+86500)) > $D/received_epoch; ( cd $D && sha256sum request.tsq go-record.yaml response.tsr response.headers http_status curl_exit sent_epoch sent_utc received_epoch received_utc > SHA256SUMS.reply )
+runb verify; report "N3a genTime a küldési ablak ELŐTT (konzisztens digestlistával)" $RC "$LAST | $(exp_fail)"
+echo $((S-90000)) > $D/sent_epoch; echo $((S-86500)) > $D/received_epoch; ( cd $D && sha256sum request.tsq go-record.yaml response.tsr response.headers http_status curl_exit sent_epoch sent_utc received_epoch received_utc > SHA256SUMS.reply )
+runb verify; report "N3b genTime a fogadási ablak UTÁN (konzisztens digestlistával)" $RC "$LAST | $(exp_fail)"
+echo $S > $D/sent_epoch; echo $((S+2)) > $D/received_epoch; ( cd $D && sha256sum request.tsq go-record.yaml response.tsr response.headers http_status curl_exit sent_epoch sent_utc received_epoch received_utc > SHA256SUMS.reply )
+adapt verify $EV "2020-01-01 00:00:00"; runb verify; report "N3c genTime a határidő UTÁN (a határidő 2020-ra állítva)" $RC "$LAST | $(exp_fail)"
+adapt verify $EV; runb verify; report "N3-kontroll helyreállított evidence ismét rendben" $RC "$LAST"
+
+echo "##### N4 SIKERTELEN VERIFIER #####" | tee -a $RES
+for m in garbage wrongsigner http500 redirect; do
+  EV=$(newev $O/ev6$m); rm -f $O/hits; echo $m > $O/mode; mkgo $EV/go-record.yaml $REQ true; adapt send $EV; adapt verify $EV
+  runb send ELKULDOM=igen; R1=$RC; L1="$LAST"; H=$(hits)
+  if [ -d $EV/stamper ]; then runb verify; else RC=NA; LAST="(nincs evidence)"; fi
+  report "N4-$m: küldés rc=$R1 hits=$H | verifier" $RC "$LAST | $(exp_fail)"
+done
+EV=$O/ev6garbage; echo good > $O/mode
+EV=$(newev $O/ev7); rm -f $O/hits; mkgo $EV/go-record.yaml $REQ true; adapt send $EV; adapt verify $EV; runb send ELKULDOM=igen
+D=$EV/stamper; chmod u+w $D $D/response.tsr; printf 'X' >> $D/response.tsr; runb verify; report "N4-tamper: a megőrzött válasz bájtja megváltozott" $RC "$LAST | $(exp_fail)"
+
+echo "##### N6 CURL: nincs örökölt újrapróbálás / átirányítás-követés #####" | tee -a $RES
+T=$(mktemp -d); printf 'retry = 5\nretry-all-errors\nlocation\nmax-redirs = 10\n' > $T/.curlrc
+Q=$REAL/requests/request-stamper-2026-12-27.tsq
+echo http500 > $O/mode; rm -f $O/hits; HOME=$T curl -s -o /dev/null --retry-delay 0 -H "Content-Type: application/timestamp-query" --data-binary @$Q http://127.0.0.1:$PORT/stamper/stamp-tsa; report "N6-kontroll: sima curl + ~/.curlrc retry=5 (500)" 0 "hits=$(hits) (a veszély valós)"
+rm -f $O/hits; echo redirect > $O/mode; HOME=$T curl -s -o /dev/null -H "Content-Type: application/timestamp-query" --data-binary @$Q http://127.0.0.1:$PORT/stamper/stamp-tsa; report "N6-kontroll: sima curl + ~/.curlrc location (302)" 0 "hits=$(hits)"
+rm -f $O/hits; echo http500 > $O/mode; HOME=$T curl -q -s -o /dev/null -H "Content-Type: application/timestamp-query" --data-binary @$Q http://127.0.0.1:$PORT/stamper/stamp-tsa; report "N6a curl -q + ~/.curlrc retry=5 (500)" 0 "hits=$(hits) (-q: a konfig nem olvasódik)"
+EV=$(newev $O/ev8); rm -f $O/hits; echo http500 > $O/mode; mkgo $EV/go-record.yaml $REQ true; adapt send $EV; HOME=$T CURL_HOME=$T runb send ELKULDOM=igen HOME=$T CURL_HOME=$T; report "N6b a küldő blokk, ~/.curlrc retry=5, a szerver 500" $RC "$LAST | hits=$(hits) | $(exp_fail)"
+EV=$(newev $O/ev9); rm -f $O/hits; echo redirect > $O/mode; mkgo $EV/go-record.yaml $REQ true; adapt send $EV; runb send ELKULDOM=igen HOME=$T CURL_HOME=$T; report "N6c a küldő blokk, ~/.curlrc location, a szerver 302" $RC "$LAST | hits=$(hits) | http=$(cat $EV/stamper/http_status 2>/dev/null) | $(exp_fail)"
+rm -rf $T
+
+echo "##### N7 PRÓBA: sikertelen próba esetén a valódi kérés nem indulhat #####" | tee -a $RES
+EV=$(newev $O/ev10); rm -f $O/hits; echo good > $O/mode; mkgo $EV/go-record.yaml $REQ true; mkgo $EV/go-record-probe.yaml $PROBE true; adapt probe $EV; adapt send $EV
+runb probe ELKULDOM_PROBE=igen; report "N7-0 pozitív: a próba lefut" $RC "$LAST | hits=$(hits)"
+runb send ELKULDOM=igen; report "N7-0 pozitív: a valódi kérés a sikeres próba után indulhat" $RC "$LAST | hits=$(hits)"
+EV=$(newev $O/ev11); rm -f $O/hits; echo http500 > $O/mode; mkgo $EV/go-record.yaml $REQ true; mkgo $EV/go-record-probe.yaml $PROBE true; adapt probe $EV; adapt send $EV
+runb probe ELKULDOM_PROBE=igen; report "N7a a próba elbukik (500)" $RC "$LAST | hits=$(hits) | $(exp_fail) | PROBE_FAILED=$([ -e $EV/probe/PROBE_FAILED ] && echo van || echo nincs)"
+echo good > $O/mode; H0=$(hits); runb send ELKULDOM=igen; report "N7b a valódi kérés a sikertelen próba után (szerver már jó)" $RC "$LAST | hits $H0 -> $(hits) | $(exp_fail)"
+EV=$(newev $O/ev12); rm -f $O/hits; echo garbage > $O/mode; mkgo $EV/go-record.yaml $REQ true; mkgo $EV/go-record-probe.yaml $PROBE true; adapt probe $EV; adapt send $EV
+runb probe ELKULDOM_PROBE=igen; report "N7c a próba 200, de a válasz érvénytelen" $RC "$LAST | $(exp_fail)"
+echo good > $O/mode; H0=$(hits); runb send ELKULDOM=igen; report "N7d a valódi kérés érvénytelen próba után" $RC "$LAST | hits $H0 -> $(hits) | $(exp_fail)"
+EV=$(newev $O/ev13); rm -f $O/hits; echo good > $O/mode; mkgo $EV/go-record.yaml $REQ true "required"; adapt send $EV
+runb send ELKULDOM=igen; report "N7e a GO próbát ír elő, de nem volt próba" $RC "$LAST | hits=$(hits) | $(exp_fail)"
+EV=$(newev $O/ev14); mkdir -p $EV/probe; mkgo $EV/go-record.yaml $REQ true; adapt send $EV; runb send ELKULDOM=igen; report "N7f félkész próba-könyvtár (nincs PROBE_OK)" $RC "$LAST | $(exp_fail)"
+echo "##### VÉGE #####" | tee -a $RES
+grep -c "FAIL\*\*" $RES | sed 's/^/rc=0-val átment negatív kontroll: /'
+

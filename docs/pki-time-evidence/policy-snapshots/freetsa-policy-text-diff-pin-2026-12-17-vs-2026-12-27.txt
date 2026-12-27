@@ -1,0 +1,13 @@
+--- pinned-2026-12-17
++++ served-2026-12-27
+@@ -12 +12 @@
+-However, FreeTSA is provided on a best-effort basis, without any guarantee of availability, uptime, response times, or restoration times. No Service Level Agreement (SLA) is offered, and there is no commitment to restore the service within a specific timeframe.
++However, FreeTSA is a free service provided on a best-effort basis, without guarantees of any kind, including accuracy, availability, response times, or restoration times. No Service Level Agreement (SLA) is offered, and there is no commitment to restore the service within a specific timeframe.
+@@ -76 +76 @@
+-Clock synchronisation is checked automatically every 5 minutes. If a loss of synchronisation is detected, or the measured clock offset exceeds an internal threshold of 100 ms, the timestamping service is automatically suspended until synchronisation is restored, so that no timestamps are issued outside the declared accuracy. Under normal conditions, such an interruption should not exceed 15 minutes.
++Clock synchronisation is checked automatically every 5 minutes. If a loss of synchronisation is detected, or the measured clock offset exceeds an internal threshold of 100 ms, the timestamping service is automatically suspended until synchronisation is restored, to reduce the risk of timestamps being issued outside the declared accuracy. Under normal conditions, such an interruption should not exceed 15 minutes. As checks are periodic, a sudden clock error may not be detected immediately. The declared accuracy is therefore not a guarantee for every individual timestamp.
+@@ -151 +151,3 @@
+-, issued by the FreeTSA Root CA and covering all certificates issued by that CA, including the TSA signing certificate. The CRL has a validity period of one year and is normally reissued before it expires. As it is not updated frequently, OCSP should be preferred for current revocation status.
++(DER-encoded, also available at
++https://www.freetsa.org/root_ca.crl
++), issued by the FreeTSA Root CA and covering all certificates issued by that CA, including the TSA signing certificate. The CRL has a validity period of one year and is normally reissued before it expires. As it is not updated frequently, OCSP should be preferred for current revocation status.

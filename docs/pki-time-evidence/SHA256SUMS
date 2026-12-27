@@ -1,6 +1,7 @@
 9ac31dc6ccf8958b3afeece5db2c49b8671ba72e543f0a936261bc592c525ab0  corpus-descriptor-2026-12-27.json
 160bbc8ddb89d717461eccac11acb80a6db9e6a0f5cfc455646e0a29ed98950e  corpus-refs-2026-12-27.txt
-5221f0187617efa9c77a37591da7e6227c134504d4c08214dff4d352050a261e  tsa-pins-2026-12-27.json
+70854051722b59be74fdf09c21662db6aab18c0a090ce4e118a444aa55d06db3  tsa-pins-2026-12-27.json
+ac34b02b295c509d0505b39b388310d359e59464d596c132643655051a5ee417  stamper-pins.sha256
 2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438  tsa-anchors/freetsa-ca.pem
 8bfb0305bb64e2571ca507552ef3245cb1c2fee8728e0ff8689225081ea13467  tsa-anchors/freetsa-tsa.crt
 6ecbe41c3daa9188d6ca2a51cd30f98db141ae4b7a76a2bc9462633952350312  tsa-anchors/stamper-ca.pem
@@ -9,3 +10,17 @@
 353323187ad6eb9d981c3819834a953c60776dac6d7b350d9b168e98259643d3  commit-evidence-manifest-DRAFT-2026-12-27.jsonl
 f2720638dddd7db71213784a3dd873b3c68983f6275c9876f7f3bc1a99ab1bf3  commit-evidence-manifest-UNIT2-ALREADY-EXPIRED-2026-12-27.jsonl
 d035aef2fba52d99132a7ddc3a5a8bba8dbe8e273da83909e06edc673d60de47  commit-evidence-manifest-UNIT3-EXPIRES-LATER-2026-12-27.jsonl
+2b945e3ab3db0550538ac41c940477965fbd281595a2bd4ad2c3e9d03015f3ea  requests/probe-random-2026-12-27.bin
+956ba0f7e89013ffef493e213e70c47ad8ba97832306cc8b6c9eae36cbdf6c64  requests/probe-stamper-2026-12-27.tsq
+25dcc399fad2cea28b93432036321efa649f963c4edb8e9bae667bd86a296921  requests/request-freetsa-2026-12-27.tsq
+46c72d4d5b9ebfc2858593493aaba909540f8603441fea698f23834df9af6ebf  requests/request-stamper-2026-12-27.tsq
+33214806e190c740de68544f722c880c77233b89bedcbce4f6c26db34aab0482  policy-snapshots/freetsa.html.2026-12-27.html
+a81a4622dbbefbdb5b68de6cff556cde6094c4f09707fa2a72723be37b9a3ce8  policy-snapshots/freetsa-policy-text-diff-pin-2026-12-17-vs-2026-12-27.txt
+d000f46fd7d76a42b5cd903e25d60e1bad977c30a1f7868cdae88ad0f2ad9e7a  policy-snapshots/freetsa-root_ca.crl
+ee4d654156429351fae32dca47cce9c19a43f1e69bac8c932449c08bca585031  policy-snapshots/stamper-home.html
+39b663c468a18f95409ba8d9ecd17a9341006499b4d0b9bdcdb34e665361cd5d  policy-snapshots/stamper-stamp-tsa.html
+27702d048a17d450bf1370afae85e8aa13e94c4642e270ca6d37a8206d7d99fa  policy-snapshots/stamper-terms.html
+6fbfcc444efccc860e503918efc0c696b14df771eb10a72eb1c5631264a7e2b4  go-record-freetsa-DRAFT-2026-12-27.yaml
+9e49ef818783dcc5483e5e5c233a6c483aeda4f57938ef7daddef6cf67785798  go-record-stamper-probe-TEMPLATE-2026-12-27.yaml
+bb80341ed402fb96a2108aa370fe1ebaf3c1a275a58ac5ab778f615267f3992b  go-record-stamper-TEMPLATE-2026-12-27.yaml
+15a8c93e981a1de805bac52c14e28d4f963669a3d3c7310cd6abe0274fcc0433  negative-controls-2026-12-27.txt

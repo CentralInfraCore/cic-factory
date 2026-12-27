@@ -1,0 +1,22 @@
+# OWNER GO RECORD TEMPLATE (probe: needs its OWN owner GO). It is NOT a GO until the owner sets `approved: true` and fills the three <...> fields.
+# The send blocks check these lines EXACTLY (whole-line match); comment lines like this one are ignored.
+# Copy to $HOME/pki-stamps/commit-evidence-2026-12-27/go-record-probe.yaml and edit there. The package copy stays a template.
+go_format: 1
+approved: false
+stated_by: owner
+date: <UTC date of the GO>
+authority: Stamper
+endpoint: https://timestamp.stamper.itconsult.co.uk/stamp-tsa
+unit: unit_1_first
+manifest_sha256: 3d3ee0274365cfaede85d7a5ed3e8e01b7d6d838584da62f3b325ac2c3ae6e0a
+manifest_lines: 3694
+request_file: requests/probe-stamper-2026-12-27.tsq
+request_bytes: 70
+request_sha256: 956ba0f7e89013ffef493e213e70c47ad8ba97832306cc8b6c9eae36cbdf6c64
+request_nonce: 0x8B0A805AD100C9E7
+max_requests: 1
+probe_random_file: requests/probe-random-2026-12-27.bin
+probe_purpose: 32 random bytes, same request shape; shows the nonce is echoed; if it fails the real request must not start
+send_not_before: <UTC time, e.g. 2026-12-28T06:00:00Z>
+package_commit: <the full 40-hex id of the commit that holds this package>
+deadline_utc: 2026-12-31T13:22:39Z

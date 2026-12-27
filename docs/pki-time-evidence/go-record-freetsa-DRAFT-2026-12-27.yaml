@@ -1,0 +1,30 @@
+# DRAFT GO record, one authority, bound to the FULL request digest. approved: false - it is NOT a GO until the owner states the provider-specific GO.
+# Gate (specification): docs/commit-idobelyegzes-kapu-es-tarolas-2026-12-27.md. No sender exists for this gate (new system function: HOLD).
+go_format: 1
+gate: commit-evidence-stamp-unit1
+approved: false
+stated_by: null
+date: null
+reference: null
+authority: FreeTSA
+endpoint: https://freetsa.org/tsr
+unit: unit_1_first
+manifest_file: commit-evidence-manifest-CANDIDATE-2026-12-27.jsonl
+manifest_sha256: 3d3ee0274365cfaede85d7a5ed3e8e01b7d6d838584da62f3b325ac2c3ae6e0a
+manifest_lines: 3694
+corpus_refs_sha256: 160bbc8ddb89d717461eccac11acb80a6db9e6a0f5cfc455646e0a29ed98950e
+request_file: requests/request-freetsa-2026-12-27.tsq
+request_sha256: 25dcc399fad2cea28b93432036321efa649f963c4edb8e9bae667bd86a296921   # SHA-256 of the WHOLE DER request file (70 bytes): message imprint + nonce + certReq
+request_nonce: "0xE1D48DABCB22F51D"
+request_message_imprint: sha256:3d3ee0274365cfaede85d7a5ed3e8e01b7d6d838584da62f3b325ac2c3ae6e0a
+max_requests: 1
+redirect_follow: false
+retry: false
+pins_file: tsa-pins-2026-12-27.json
+deadline_utc: "2026-12-31T13:22:39Z"   # the genTime must be before this; the send must be >= 12 h before it (gate rule)
+chain_boundaries_measured: {leaf_5ef739dc: "2026-12-31T13:22:45Z last valid second (Developer CA ends 13:22:46)", leaf_97053f43: "2026-12-31T14:23:10Z last valid second (leaf ends 14:23:11)"}
+verification: [message_imprint, nonce, tsa_signature, signer_equals_pinned_tsa_certificate, chain_to_pinned_root_only, revocation_where_available, genTime_within_attempt_window, genTime_before_deadline]
+policy_pages_pinned: false   # freetsa.html served 33214806... differs from the 2026-12-17 pin a5c13d9f...
+x509_strict: false
+revocation: CRL (served 2026-12-22, nextUpdate 2027-12-22, verified by the pinned root, signer not listed)
+blocked: true   # the policy-page pin differs; needs an owner decision on a new pin (never an automatic update) before any GO

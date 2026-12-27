@@ -29,7 +29,29 @@
    },
    "known_limits": [
     "anchor is self-published (research C-SP-3 open)",
-    "policy-page digest for Stamper is NOT pinned in the repository: it must be measured and recorded by the send gate before the GO, not assumed"
+    "policy-page digests pinned by the final preflight of 2026-12-27 (read-only GET); the 2026-12-11 research digests (16-hex prefixes) are equal"
+   ],
+   "policy_pages": [
+    {
+     "url": "https://stamper.itconsult.co.uk/",
+     "sha256_pinned_2026-12-27": "ee4d654156429351fae32dca47cce9c19a43f1e69bac8c932449c08bca585031",
+     "unchanged_since": "2026-12-11 (research digest prefix equal)"
+    },
+    {
+     "url": "https://stamper.itconsult.co.uk/terms.html",
+     "sha256_pinned_2026-12-27": "27702d048a17d450bf1370afae85e8aa13e94c4642e270ca6d37a8206d7d99fa",
+     "unchanged_since": "2026-12-11"
+    },
+    {
+     "url": "https://stamper.itconsult.co.uk/stamp-tsa.html",
+     "sha256_pinned_2026-12-27": "39b663c468a18f95409ba8d9ecd17a9341006499b4d0b9bdcdb34e665361cd5d",
+     "unchanged_since": "2026-12-11"
+    },
+    {
+     "url": "https://stamper.itconsult.co.uk/keys/stamper-ca.pem",
+     "sha256_pinned_2026-12-27": "6ecbe41c3daa9188d6ca2a51cd30f98db141ae4b7a76a2bc9462633952350312",
+     "equals": "tsa-anchors/stamper-ca.pem"
+    }
    ]
   },
   {
@@ -67,6 +89,26 @@
     "x509_strict": false,
     "trust": "pinned root only",
     "skew_seconds": 300
+   },
+   "policy_page_status_2026-12-27": {
+    "https://freetsa.org/freetsa.html": {
+     "pinned_2026-12-17": "a5c13d9f7931d4f641c5bd23446df24400e41cc3f734c1f8c96e1939c0359dba",
+     "served_2026-12-27": "33214806e190c740de68544f722c880c77233b89bedcbce4f6c26db34aab0482",
+     "state": "DIFFERS (third change: 2026-12-15, 2026-12-17 pin, 2026-12-27) - NOT re-pinned; the gate stops for FreeTSA until an owner decision",
+     "diff": "policy-snapshots/freetsa-policy-text-diff-pin-2026-12-17-vs-2026-12-27.txt (8 text-line differences: disclaimer wording now also names accuracy; clock-sync sentence reworded; CRL mirror URL added)"
+    },
+    "https://www.freetsa.org/freetsa_cps.pdf": {
+     "served_2026-12-27": "50a2728c7d044479116acf50393ca9505698ebbf77f281a3a73e5c1414ca5a8c",
+     "state": "EQUAL to the pin"
+    },
+    "certificates": "cacert.pem and tsa.crt served == pinned files (sha256 equal)",
+    "crl": {
+     "served_sha256": "d000f46fd7d76a42b5cd903e25d60e1bad977c30a1f7868cdae88ad0f2ad9e7a",
+     "lastUpdate": "2026-12-22T12:20:32Z",
+     "nextUpdate": "2027-12-22T12:20:32Z",
+     "signature_by_pinned_root": "verify OK",
+     "revoked_certificates": 0
+    }
    }
   }
  ],
