@@ -1,0 +1,16 @@
+OK    manifest digest equals the descriptor (3d3ee0274365cfaede85d7a5ed3e8e01b7d6d838584da62f3b325ac2c3ae6e0a)
+OK    refs-file digest equals the descriptor
+OK    SHA256SUMS holds for all listed files
+OK    3694 lines, all unique commit SHAs
+OK    sorted by (committer time claimed, sha)
+OK    every line has math-valid signatures (all blocks)
+OK    pins file present and its four anchor files match the recorded sha256
+OK    certificates only 5ef739dc.. / 97053f43..
+OK    the four known v1-manifest findings are present and marked
+OK    all 160 unbound commits are kept with a verdict (159 v1 + 1 v4, v4 ticketed)
+INFO  verdicts: {'BOUND': 3534, 'UNBOUND_V1_DIGEST': 159, 'UNBOUND_V4_BINDING': 1}
+OK    a local RFC 3161 request over the manifest digest builds and carries exactly that digest (throwaway, not kept, not sent)
+INFO  time to the chain boundary 2026-12-31T13:22:39Z: 99 h 19 min
+OK    the boundary has not passed
+NOTE  authority pins, the sender, the gate and the owner GO are NOT part of this preflight: sending stays HOLD
+PREFLIGHT: CANDIDATE CONSISTENT (sending: HOLD, needs the owner GO)

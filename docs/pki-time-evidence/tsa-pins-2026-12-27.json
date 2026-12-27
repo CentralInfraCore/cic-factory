@@ -1,0 +1,74 @@
+{
+ "pins_format": 1,
+ "status": "FINAL for the candidate; NOT USED (no request sent)",
+ "source": "cic-primitives origin/devel @ cf2b1badb (docs/evidence/time-second-stamp/pins.json, docs/evidence/time-tsa-research/stamper/, t3-first-stamp-record-2026-12-11.md); files copied here byte-identical, sha256 matches the recorded pins",
+ "selection": "two independent authorities, both already used for the 92-record manifest (Stamper 2026-12-11, FreeTSA 2026-12-17); DigiCert is NOT pinned (terms not verified, certificates not in this package)",
+ "authorities": [
+  {
+   "id": "stamper",
+   "name": "Stamper (I T Consultancy Ltd, JE)",
+   "endpoint": "https://timestamp.stamper.itconsult.co.uk/stamp-tsa",
+   "policy": "tsa_policy1",
+   "ca": {
+    "file": "tsa-anchors/stamper-ca.pem",
+    "sha256": "6ecbe41c3daa9188d6ca2a51cd30f98db141ae4b7a76a2bc9462633952350312",
+    "cert_fingerprint_sha256": "39:21:CA:82:34:C2:0F:AC:E7:D7:62:A1:66:AE:BA:85:A9:EA:0D:3B:D0:42:34:45:1B:5E:73:D4:CB:1D:2C:8D",
+    "not_after": "2055-12-12T11:31:49Z"
+   },
+   "tsa": {
+    "file": "tsa-anchors/stamper-tsa.pem",
+    "sha256": "886c1db2c966652899291c3d88aebd7114d327b0f4f91d4b7c09c12fd950f1b0",
+    "cert_fingerprint_sha256": "9E:39:B3:5E:15:38:4A:70:7B:B1:EF:56:F0:8F:EB:64:9C:DD:7D:7C:EC:5E:D3:2B:06:A9:E5:57:BF:1F:68:60",
+    "not_after": "2055-12-12T11:33:37Z"
+   },
+   "revocation": "none: the certificates name no CRL or OCSP (recorded 2026-12-11); a key compromise could not be learnt from them",
+   "check": {
+    "x509_strict": true,
+    "trust": "pinned root only",
+    "skew_seconds": 300
+   },
+   "known_limits": [
+    "anchor is self-published (research C-SP-3 open)",
+    "policy-page digest for Stamper is NOT pinned in the repository: it must be measured and recorded by the send gate before the GO, not assumed"
+   ]
+  },
+  {
+   "id": "freetsa",
+   "name": "FreeTSA",
+   "endpoint": "https://freetsa.org/tsr",
+   "ca": {
+    "file": "tsa-anchors/freetsa-ca.pem",
+    "sha256": "2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438",
+    "cert_fingerprint_sha256": "A6:37:9E:7C:EC:C0:5F:AA:3C:BF:07:60:13:D7:45:E3:27:BB:BA:A3:8C:0B:9A:F2:24:69:D4:70:1D:18:AA:BC",
+    "not_after": "2041-03-07T01:52:13Z"
+   },
+   "tsa": {
+    "file": "tsa-anchors/freetsa-tsa.crt",
+    "sha256": "8bfb0305bb64e2571ca507552ef3245cb1c2fee8728e0ff8689225081ea13467",
+    "cert_fingerprint_sha256": "32:E8:41:A9:5C:C1:16:41:01:FF:DE:41:29:8E:F2:FC:75:C1:C4:37:2E:F0:95:E8:8A:6B:BD:47:DF:B1:91:FC",
+    "not_after": "2040-02-02T19:44:22Z"
+   },
+   "crl": {
+    "url": "https://freetsa.org/crl/root_ca.crl",
+    "rule": "fetched at the gate preflight, archived with the evidence, signer must not be on it"
+   },
+   "policy_pages": [
+    {
+     "url": "https://freetsa.org/freetsa.html",
+     "sha256_pinned_2026-12-17": "a5c13d9f7931d4f641c5bd23446df24400e41cc3f734c1f8c96e1939c0359dba"
+    },
+    {
+     "url": "https://www.freetsa.org/freetsa_cps.pdf",
+     "sha256_pinned_2026-12-17": "50a2728c7d044479116acf50393ca9505698ebbf77f281a3a73e5c1414ca5a8c"
+    }
+   ],
+   "policy_page_rule": "these digests changed on 2026-12-15 and 2026-12-17: the gate re-measures them read-only before the GO; a difference stops the send and needs a new pin decision, never an automatic update",
+   "check": {
+    "x509_strict": false,
+    "trust": "pinned root only",
+    "skew_seconds": 300
+   }
+  }
+ ],
+ "pin_change_rule": "a pin changes only by a recorded owner decision; the sender never updates a pin"
+}

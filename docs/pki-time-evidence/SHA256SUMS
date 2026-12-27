@@ -1,0 +1,11 @@
+9ac31dc6ccf8958b3afeece5db2c49b8671ba72e543f0a936261bc592c525ab0  corpus-descriptor-2026-12-27.json
+160bbc8ddb89d717461eccac11acb80a6db9e6a0f5cfc455646e0a29ed98950e  corpus-refs-2026-12-27.txt
+5221f0187617efa9c77a37591da7e6227c134504d4c08214dff4d352050a261e  tsa-pins-2026-12-27.json
+2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438  tsa-anchors/freetsa-ca.pem
+8bfb0305bb64e2571ca507552ef3245cb1c2fee8728e0ff8689225081ea13467  tsa-anchors/freetsa-tsa.crt
+6ecbe41c3daa9188d6ca2a51cd30f98db141ae4b7a76a2bc9462633952350312  tsa-anchors/stamper-ca.pem
+886c1db2c966652899291c3d88aebd7114d327b0f4f91d4b7c09c12fd950f1b0  tsa-anchors/stamper-tsa.pem
+3d3ee0274365cfaede85d7a5ed3e8e01b7d6d838584da62f3b325ac2c3ae6e0a  commit-evidence-manifest-CANDIDATE-2026-12-27.jsonl
+353323187ad6eb9d981c3819834a953c60776dac6d7b350d9b168e98259643d3  commit-evidence-manifest-DRAFT-2026-12-27.jsonl
+f2720638dddd7db71213784a3dd873b3c68983f6275c9876f7f3bc1a99ab1bf3  commit-evidence-manifest-UNIT2-ALREADY-EXPIRED-2026-12-27.jsonl
+d035aef2fba52d99132a7ddc3a5a8bba8dbe8e273da83909e06edc673d60de47  commit-evidence-manifest-UNIT3-EXPIRES-LATER-2026-12-27.jsonl

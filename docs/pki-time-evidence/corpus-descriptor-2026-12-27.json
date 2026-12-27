@@ -1,0 +1,74 @@
+{
+ "binding_check": "cic-factory-core tools/verify-signatures.sh @ 6edef71a8 (origin/main 2026-12-27), GIT_DIR=<bare clone>, --range --all",
+ "chain_boundary_used": "2026-12-31T13:22:39Z (earliest end, Source CA); the chain of cert 97053f43 (issuer CIC Root CA directly) was NOT measured",
+ "clone_method": "gh repo clone <repo> -- --bare (fresh, 2026-12-27 ~09:2x UTC); refs = refs/heads/* + refs/tags/*; NOT included: refs/pull/*, unpushed local commits, local worktrees, forks outside the organization",
+ "commit_records_all": 8413,
+ "created_utc": "2026-12-27",
+ "descriptor_format": 1,
+ "known_findings": "the four v1-manifest mismatches of docs/commit-v1-manifest-elteresek-2026-12-27.md carry known_finding; the corpus contains further digest mismatches (see tree_digest_binding)",
+ "manifest_file": "commit-evidence-manifest-CANDIDATE-2026-12-27.jsonl",
+ "manifest_sha256": "3d3ee0274365cfaede85d7a5ed3e8e01b7d6d838584da62f3b325ac2c3ae6e0a",
+ "manifest_unit": "unique commit SHA (a SHA present in several repositories is one line, repos[] lists them)",
+ "organization": "github.com/CentralInfraCore",
+ "purpose": "time-stamping candidate; NOT SENT",
+ "record_states_all": {
+  "merge_unsigned": 1284,
+  "non_merge_no_signing_metadata": 870,
+  "signed_math_valid": 6259
+ },
+ "refs_file": "corpus-refs-2026-12-27.txt",
+ "refs_file_sha256": "160bbc8ddb89d717461eccac11acb80a6db9e6a0f5cfc455646e0a29ed98950e",
+ "repositories": "all 41 repositories listed by `gh repo list CentralInfraCore --limit 200` on 2026-12-27 (archived included, private included)",
+ "scope_excluded": {
+  "non_merge_without_signing_metadata": 870,
+  "signed_cert_expired_before_2026-12-27": "38c34caa442c (notAfter 2026-10-05) 1799 records, 2d2bacaf1656 (2025-09-05) 140 records",
+  "signed_cert_expires_later": "fe0237c7417d (2027-03-19) 1 record",
+  "unsigned_merges": 1284
+ },
+ "scope_rule": "signed commits (signing metadata + certificate) whose embedded certificate expires on 2026-12-31 (DER sha256 5ef739dc91cf... 13:22:59Z, 97053f438da7... 14:23:11Z)",
+ "signature_math": "all blocks of every line verified (ECDSA P-256 prehashed, cryptography library); cross-checked with openssl on 297 earlier",
+ "tsa_pins_file": "tsa-pins-2026-12-27.json",
+ "unique_commit_shas_all": 5541,
+ "units": {
+  "unit_1_first": {
+   "bytes": 2073368,
+   "file": "commit-evidence-manifest-CANDIDATE-2026-12-27.jsonl",
+   "lines": 3694,
+   "note": "the first time-stamping unit",
+   "scope": "certs expiring 2026-12-31 (5ef739dc.., 97053f43..)",
+   "sha256": "3d3ee0274365cfaede85d7a5ed3e8e01b7d6d838584da62f3b325ac2c3ae6e0a",
+   "verdicts": {
+    "BOUND": 3534,
+    "UNBOUND_V1_DIGEST": 159,
+    "UNBOUND_V4_BINDING": 1
+   }
+  },
+  "unit_2_separate": {
+   "bytes": 236311,
+   "file": "commit-evidence-manifest-UNIT2-ALREADY-EXPIRED-2026-12-27.jsonl",
+   "lines": 367,
+   "scope": "certs already expired before 2026-12-27 (38c34caa.. 2026-10-05, 2d2bacaf.. 2025-09-05) - the stamp can show existence from stamping, NOT chain validity before expiry; owner decides if and when (D2)",
+   "sha256": "f2720638dddd7db71213784a3dd873b3c68983f6275c9876f7f3bc1a99ab1bf3",
+   "verdicts": {
+    "BOUND": 340,
+    "UNBOUND_V1_DIGEST": 27
+   }
+  },
+  "unit_3_separate": {
+   "bytes": 551,
+   "file": "commit-evidence-manifest-UNIT3-EXPIRES-LATER-2026-12-27.jsonl",
+   "lines": 1,
+   "scope": "cert fe0237c7.. expires 2027-03-19; no pre-expiry urgency",
+   "sha256": "d035aef2fba52d99132a7ddc3a5a8bba8dbe8e273da83909e06edc673d60de47",
+   "verdicts": {
+    "BOUND": 1
+   }
+  }
+ },
+ "verdict_values": {
+  "BOUND": "digest equals the commit's own tree digest (core verifier)",
+  "UNBOUND_V1_DIGEST": "v1/pre-manifest digest does not match the tree; signature math valid",
+  "UNBOUND_V4_BINDING": "v4 digest does not bind the commit (ticket CentralInfraCore/CIC_Relay#344)",
+  "note": "all 160 unbound commits of unit 1 stay in the manifest"
+ }
+}

@@ -3,6 +3,10 @@
 **Javaslat, nem végrehajtás. Külső bélyegzés: HOLD.** Nem kértem bélyeget, nem használtam kulcsot, nem küldtem
 semmit külső szolgáltatásnak. A mellékelt manifest helyi vázlat.
 
+> **FRISSÍTÉS (2026-12-27, később):** a 297-es vázlat **elavult** (csak az `origin/main` utolsó 400 commitja). A végleges
+> jelölt a teljes szervezeti korpuszra készült: lásd `commit-idobelyegzes-jelolt-es-preflight-2026-12-27.md`. A vázlat
+> manifestet megtartom (commitolt), de nem azt kell bélyegezni.
+
 ## 1. Miért és mi a határ
 
 - A 297 commit aláírása matematikailag érvényes, a lánc a commit idején érvényes — de a commit-idő a committer
