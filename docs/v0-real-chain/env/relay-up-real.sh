@@ -13,7 +13,11 @@ STORE=$HOME/.local/share/cic-m1; CONF=$STORE/plain/config
 eval "ENGINE_BIN=$ENGINE_BIN"
 NAME=cic-real-relay; NET=cic-real-net
 [ "$PHASE" = read ] || [ "$PHASE" = write ] || { echo "phase is read or write" >&2; exit 2; }
-[ "$PHASE" = read ] || { echo "REFUSED: the write phase is started only after the owner's write GO (re-run with the GO's pins)" >&2; exit 2; }
+if [ "$PHASE" = write ]; then
+  # the owner's write GO of 2026-12-28 names these pins; anything else is refused
+  [ "$(sha256sum "$REAL_INSTANCE_PARAMS" | cut -d' ' -f1)" = 15e501ca6c1d024e9d303b290672422562158f402ae48fdf72337cf887a5bcd0 ] || { echo "REFUSED: instance parameters are not the GO's pin" >&2; exit 2; }
+  [ "$(git -C "$RELAY_TREE" rev-parse HEAD)" = d98f1b3ab5d7bd504a31c555990fbd1133c5a7ee ] || { echo "REFUSED: relay tree is not the GO's pin" >&2; exit 2; }
+fi
 mountpoint -q "$STORE/plain" || { echo "STOP: the store is not open" >&2; exit 1; }
 [ -z "$(swapon --noheadings --show=NAME)" ] || { echo "STOP: swap is on" >&2; exit 1; }
 [ -f "$REL/relay.env" ] || { echo "no release $REL" >&2; exit 2; }
@@ -39,7 +43,7 @@ APITOKEN=$(openssl rand -hex 24)
 {
   grep -vE '^(CIC_REAL_INSTANCE_PARAMS|CIC_OCI_SIGN_MOUNT|CIC_OCI_SIGN_KEY|CIC_ABI_ALLOWED_EFFECTS)=' "$REL/relay.env"
   grep -E '^(VAULT_ADDR|VAULT_TOKEN|CIC_OCI_SIGN_MOUNT|CIC_OCI_SIGN_KEY|CIC_VAULT_MOUNT|CIC_VAULT_KEY)=' "$CONF/vault-writer.env"
-  printf 'VAULT_CACERT=/pki/vault-ca.pem\nCIC_ABI_ALLOWED_EFFECTS=local,external-read\n'
+  printf 'VAULT_CACERT=/pki/vault-ca.pem\nCIC_ABI_ALLOWED_EFFECTS=%s\n' "$([ "$PHASE" = write ] && echo local,external-read,external-write || echo local,external-read)"
   printf 'CIC_TRACE_V2_DIR=/run-demo/trace\nCIC_AUDIT_REPO_PATH=/run-demo/audit\nCIC_API_TOKEN=%s\nCIC_API_PRINCIPAL_ID=real-1\nCIC_API_PRINCIPAL_TYPE=service\n' "$APITOKEN"
 } | docker exec -i "$NAME" sh -c 'cat >/secret/env'
 printf 'Authorization: Bearer %s\n' "$APITOKEN" | docker exec -i "$NAME" sh -c 'cat >/secret/auth && touch /secret/go'
