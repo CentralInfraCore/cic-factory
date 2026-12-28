@@ -1,0 +1,1 @@
+ok   ./pkg/trustbundle: killed 46, timed out 0, lived 0, not covered 1; efficacy 100.00 (need 90.0), coverage 97.87 (need 90.0) [default]

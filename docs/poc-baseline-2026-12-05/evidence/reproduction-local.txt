@@ -1,0 +1,25 @@
+# reproduce.sh from fresh public clones, 2026-12-05, on the development host (not a third party). Exit code 0.
+oracle module commit: a59e0fc473dbc8073dba64c5ba7caf9bf48d69c3
+oracle module wasm: sha256:88ff6b03befeb87630b7e34611ec34455b7f82cda83828757836301f96f408eb
+engine commit: 109d3e2b57b7b21bef3c5e29e2f2335e422b9860
+engine binary: sha256:758b214766992984fd93e0a88c266bc163395532ac4f11d5e943b8898f10268a
+binding module: sha256:1a3fcd8cec56976e689713c0b1da7130f6d8be53dd11ca917457cc2b2af050db
+reference module: sha256:66b86e5f221c7e91d4334273d57af33c01f3116df1a4f9f35c7fdfa10d2d57e0
+verifier: sha256:7ba5ff8a090538b5c1d4cd81a23c4b6892499f50252bf4e9d8f51abd13814e13
+PASS: full-general-conformant: a grammar file changed by one byte refuses the full acceptance
+PASS: full-general-conformant: the published primitive release under the synthetic trust refuses the full acceptance
+PASS: full-general-drift: a grammar file changed by one byte refuses the full acceptance
+PASS: full-general-drift: the published primitive release under the synthetic trust refuses the full acceptance
+PASS: full-oracle-conformant: a grammar file changed by one byte refuses the full acceptance
+PASS: full-oracle-conformant: the published primitive release under the synthetic trust refuses the full acceptance
+PASS: full-oracle-drift: a grammar file changed by one byte refuses the full acceptance
+PASS: full-oracle-drift: the published primitive release under the synthetic trust refuses the full acceptance
+WP4 VERTICAL SLICE ACCEPTANCE: PASS
+PASS: o1verify is the baseline's sha256:7ba5ff8a090538b5c1d4cd81a23c4b6892499f50252bf4e9d8f51abd13814e13
+PASS: bind.wasm is the baseline's sha256:1a3fcd8cec56976e689713c0b1da7130f6d8be53dd11ca917457cc2b2af050db
+PASS: reference.wasm is the baseline's sha256:66b86e5f221c7e91d4334273d57af33c01f3116df1a4f9f35c7fdfa10d2d57e0
+PASS: full-general-conformant: verified, every mandatory claim established, full acceptance
+PASS: full-general-drift: verified, every mandatory claim established, full acceptance
+PASS: full-oracle-conformant: verified, every mandatory claim established, full acceptance
+PASS: full-oracle-drift: verified, every mandatory claim established, full acceptance
+ARCHIVED PACKAGES: PASS

@@ -1,0 +1,306 @@
+go: downloading github.com/stretchr/testify v1.11.1
+go: downloading gopkg.in/yaml.v3 v3.0.1
+go: downloading github.com/pmezard/go-difflib v1.0.0
+go: downloading github.com/davecgh/go-spew v1.1.1
+=== RUN   TestEveryCandidateAndEveryReplacedReleaseHasADeterminableIdentity
+--- PASS: TestEveryCandidateAndEveryReplacedReleaseHasADeterminableIdentity (0.01s)
+=== RUN   TestTheReplacedReleaseIsRefusedAndTheCandidateIsAdmitted
+--- PASS: TestTheReplacedReleaseIsRefusedAndTheCandidateIsAdmitted (0.05s)
+=== RUN   TestTheCandidatesOwnRecordDecidesAndTheChainIsEnforced
+--- PASS: TestTheCandidatesOwnRecordDecidesAndTheChainIsEnforced (0.07s)
+=== RUN   TestAbsenceOfARecordIsNotARefusal
+--- PASS: TestAbsenceOfARecordIsNotARefusal (0.00s)
+=== RUN   TestRealSignaturesAreAdmittedAndEveryTamperingIsNamed
+=== RUN   TestRealSignaturesAreAdmittedAndEveryTamperingIsNamed/ed25519
+=== RUN   TestRealSignaturesAreAdmittedAndEveryTamperingIsNamed/ecdsa
+=== RUN   TestRealSignaturesAreAdmittedAndEveryTamperingIsNamed/mixed
+--- PASS: TestRealSignaturesAreAdmittedAndEveryTamperingIsNamed (0.00s)
+    --- PASS: TestRealSignaturesAreAdmittedAndEveryTamperingIsNamed/ed25519 (0.00s)
+    --- PASS: TestRealSignaturesAreAdmittedAndEveryTamperingIsNamed/ecdsa (0.00s)
+    --- PASS: TestRealSignaturesAreAdmittedAndEveryTamperingIsNamed/mixed (0.00s)
+=== RUN   TestNoSignatureCanBeClaimedValidWithoutTheCryptography
+=== RUN   TestNoSignatureCanBeClaimedValidWithoutTheCryptography/chain_not_ending_at_an_anchor
+=== RUN   TestNoSignatureCanBeClaimedValidWithoutTheCryptography/no_verifier_configured
+=== RUN   TestNoSignatureCanBeClaimedValidWithoutTheCryptography/payload_changed_after_signing
+=== RUN   TestNoSignatureCanBeClaimedValidWithoutTheCryptography/algorithm_relabelled
+=== RUN   TestNoSignatureCanBeClaimedValidWithoutTheCryptography/signer_id_is_not_the_key
+=== RUN   TestNoSignatureCanBeClaimedValidWithoutTheCryptography/a_valid_signature_by_a_key_the_bundle_does_not_authorise
+=== RUN   TestNoSignatureCanBeClaimedValidWithoutTheCryptography/junk_key_material
+=== RUN   TestNoSignatureCanBeClaimedValidWithoutTheCryptography/countersignature_missing
+=== RUN   TestNoSignatureCanBeClaimedValidWithoutTheCryptography/signature_value_flipped
+=== RUN   TestNoSignatureCanBeClaimedValidWithoutTheCryptography/signature_of_another_artifact
+=== RUN   TestNoSignatureCanBeClaimedValidWithoutTheCryptography/role_swapped_(domain_separation)
+=== RUN   TestNoSignatureCanBeClaimedValidWithoutTheCryptography/signer_id_forged_to_the_authorised_key,_another_key_presented
+--- PASS: TestNoSignatureCanBeClaimedValidWithoutTheCryptography (0.00s)
+    --- PASS: TestNoSignatureCanBeClaimedValidWithoutTheCryptography/chain_not_ending_at_an_anchor (0.00s)
+    --- PASS: TestNoSignatureCanBeClaimedValidWithoutTheCryptography/no_verifier_configured (0.00s)
+    --- PASS: TestNoSignatureCanBeClaimedValidWithoutTheCryptography/payload_changed_after_signing (0.00s)
+    --- PASS: TestNoSignatureCanBeClaimedValidWithoutTheCryptography/algorithm_relabelled (0.00s)
+    --- PASS: TestNoSignatureCanBeClaimedValidWithoutTheCryptography/signer_id_is_not_the_key (0.00s)
+    --- PASS: TestNoSignatureCanBeClaimedValidWithoutTheCryptography/a_valid_signature_by_a_key_the_bundle_does_not_authorise (0.00s)
+    --- PASS: TestNoSignatureCanBeClaimedValidWithoutTheCryptography/junk_key_material (0.00s)
+    --- PASS: TestNoSignatureCanBeClaimedValidWithoutTheCryptography/countersignature_missing (0.00s)
+    --- PASS: TestNoSignatureCanBeClaimedValidWithoutTheCryptography/signature_value_flipped (0.00s)
+    --- PASS: TestNoSignatureCanBeClaimedValidWithoutTheCryptography/signature_of_another_artifact (0.00s)
+    --- PASS: TestNoSignatureCanBeClaimedValidWithoutTheCryptography/role_swapped_(domain_separation) (0.00s)
+    --- PASS: TestNoSignatureCanBeClaimedValidWithoutTheCryptography/signer_id_forged_to_the_authorised_key,_another_key_presented (0.00s)
+=== RUN   TestTheAuthorityOfAKeyComesFromTheBundleNotFromTheKey
+--- PASS: TestTheAuthorityOfAKeyComesFromTheBundleNotFromTheKey (0.00s)
+=== RUN   TestRotationNeedsARealSignatureOverTheNewBundle
+--- PASS: TestRotationNeedsARealSignatureOverTheNewBundle (0.00s)
+=== RUN   TestSignedBytesAreDomainSeparatedAndKeyIdentityIsTheSPKIDigest
+--- PASS: TestSignedBytesAreDomainSeparatedAndKeyIdentityIsTheSPKIDigest (0.00s)
+=== RUN   TestAKeyCannotHoldTwoSeparatedRolesAndAKeyIDIsUnique
+--- PASS: TestAKeyCannotHoldTwoSeparatedRolesAndAKeyIDIsUnique (0.00s)
+=== RUN   TestStatusVectorsMatchTheReference
+=== RUN   TestStatusVectorsMatchTheReference/V01
+=== RUN   TestStatusVectorsMatchTheReference/V02
+=== RUN   TestStatusVectorsMatchTheReference/V03
+=== RUN   TestStatusVectorsMatchTheReference/V04
+=== RUN   TestStatusVectorsMatchTheReference/V05
+=== RUN   TestStatusVectorsMatchTheReference/V06
+=== RUN   TestStatusVectorsMatchTheReference/V07
+=== RUN   TestStatusVectorsMatchTheReference/V08
+=== RUN   TestStatusVectorsMatchTheReference/V09
+=== RUN   TestStatusVectorsMatchTheReference/V10
+=== RUN   TestStatusVectorsMatchTheReference/V11
+=== RUN   TestStatusVectorsMatchTheReference/V12
+=== RUN   TestStatusVectorsMatchTheReference/V13
+=== RUN   TestStatusVectorsMatchTheReference/V14
+=== RUN   TestStatusVectorsMatchTheReference/V15
+=== RUN   TestStatusVectorsMatchTheReference/V16
+=== RUN   TestStatusVectorsMatchTheReference/V17
+=== RUN   TestStatusVectorsMatchTheReference/V18
+=== RUN   TestStatusVectorsMatchTheReference/V19
+=== RUN   TestStatusVectorsMatchTheReference/V20
+=== RUN   TestStatusVectorsMatchTheReference/V21
+--- PASS: TestStatusVectorsMatchTheReference (0.00s)
+    --- PASS: TestStatusVectorsMatchTheReference/V01 (0.00s)
+    --- PASS: TestStatusVectorsMatchTheReference/V02 (0.00s)
+    --- PASS: TestStatusVectorsMatchTheReference/V03 (0.00s)
+    --- PASS: TestStatusVectorsMatchTheReference/V04 (0.00s)
+    --- PASS: TestStatusVectorsMatchTheReference/V05 (0.00s)
+    --- PASS: TestStatusVectorsMatchTheReference/V06 (0.00s)
+    --- PASS: TestStatusVectorsMatchTheReference/V07 (0.00s)
+    --- PASS: TestStatusVectorsMatchTheReference/V08 (0.00s)
+    --- PASS: TestStatusVectorsMatchTheReference/V09 (0.00s)
+    --- PASS: TestStatusVectorsMatchTheReference/V10 (0.00s)
+    --- PASS: TestStatusVectorsMatchTheReference/V11 (0.00s)
+    --- PASS: TestStatusVectorsMatchTheReference/V12 (0.00s)
+    --- PASS: TestStatusVectorsMatchTheReference/V13 (0.00s)
+    --- PASS: TestStatusVectorsMatchTheReference/V14 (0.00s)
+    --- PASS: TestStatusVectorsMatchTheReference/V15 (0.00s)
+    --- PASS: TestStatusVectorsMatchTheReference/V16 (0.00s)
+    --- PASS: TestStatusVectorsMatchTheReference/V17 (0.00s)
+    --- PASS: TestStatusVectorsMatchTheReference/V18 (0.00s)
+    --- PASS: TestStatusVectorsMatchTheReference/V19 (0.00s)
+    --- PASS: TestStatusVectorsMatchTheReference/V20 (0.00s)
+    --- PASS: TestStatusVectorsMatchTheReference/V21 (0.00s)
+=== RUN   TestAdmissionVectorsMatchTheReference
+=== RUN   TestAdmissionVectorsMatchTheReference/AD01
+=== RUN   TestAdmissionVectorsMatchTheReference/AD02
+=== RUN   TestAdmissionVectorsMatchTheReference/AD03
+=== RUN   TestAdmissionVectorsMatchTheReference/AD04
+=== RUN   TestAdmissionVectorsMatchTheReference/AD05
+=== RUN   TestAdmissionVectorsMatchTheReference/AD06
+=== RUN   TestAdmissionVectorsMatchTheReference/AD07
+=== RUN   TestAdmissionVectorsMatchTheReference/AD08
+=== RUN   TestAdmissionVectorsMatchTheReference/AD09
+=== RUN   TestAdmissionVectorsMatchTheReference/AD10
+=== RUN   TestAdmissionVectorsMatchTheReference/AD11
+=== RUN   TestAdmissionVectorsMatchTheReference/AD12
+=== RUN   TestAdmissionVectorsMatchTheReference/AD13
+=== RUN   TestAdmissionVectorsMatchTheReference/AD14
+=== RUN   TestAdmissionVectorsMatchTheReference/AD15
+=== RUN   TestAdmissionVectorsMatchTheReference/AD16
+=== RUN   TestAdmissionVectorsMatchTheReference/AD17
+=== RUN   TestAdmissionVectorsMatchTheReference/AD18
+=== RUN   TestAdmissionVectorsMatchTheReference/AD19
+=== RUN   TestAdmissionVectorsMatchTheReference/AD20
+=== RUN   TestAdmissionVectorsMatchTheReference/AD21
+=== RUN   TestAdmissionVectorsMatchTheReference/AD22
+=== RUN   TestAdmissionVectorsMatchTheReference/AD23
+=== RUN   TestAdmissionVectorsMatchTheReference/AD24
+=== RUN   TestAdmissionVectorsMatchTheReference/AD25
+=== RUN   TestAdmissionVectorsMatchTheReference/AD26
+=== RUN   TestAdmissionVectorsMatchTheReference/AD27
+=== RUN   TestAdmissionVectorsMatchTheReference/AD28
+=== RUN   TestAdmissionVectorsMatchTheReference/AD29
+=== RUN   TestAdmissionVectorsMatchTheReference/AD30
+=== RUN   TestAdmissionVectorsMatchTheReference/AD31
+=== RUN   TestAdmissionVectorsMatchTheReference/AD32
+=== RUN   TestAdmissionVectorsMatchTheReference/AD33
+=== RUN   TestAdmissionVectorsMatchTheReference/AD34
+=== RUN   TestAdmissionVectorsMatchTheReference/AD35
+=== RUN   TestAdmissionVectorsMatchTheReference/AD36
+=== RUN   TestAdmissionVectorsMatchTheReference/AD37
+--- PASS: TestAdmissionVectorsMatchTheReference (0.01s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD01 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD02 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD03 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD04 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD05 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD06 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD07 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD08 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD09 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD10 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD11 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD12 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD13 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD14 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD15 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD16 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD17 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD18 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD19 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD20 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD21 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD22 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD23 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD24 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD25 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD26 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD27 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD28 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD29 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD30 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD31 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD32 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD33 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD34 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD35 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD36 (0.00s)
+    --- PASS: TestAdmissionVectorsMatchTheReference/AD37 (0.00s)
+=== RUN   TestRotationVectorsMatchTheReference
+=== RUN   TestRotationVectorsMatchTheReference/RT01
+=== RUN   TestRotationVectorsMatchTheReference/RT02
+=== RUN   TestRotationVectorsMatchTheReference/RT03
+=== RUN   TestRotationVectorsMatchTheReference/RT04
+=== RUN   TestRotationVectorsMatchTheReference/RT05
+=== RUN   TestRotationVectorsMatchTheReference/RT06
+=== RUN   TestRotationVectorsMatchTheReference/RT07
+=== RUN   TestRotationVectorsMatchTheReference/RT08
+=== RUN   TestRotationVectorsMatchTheReference/RT09
+--- PASS: TestRotationVectorsMatchTheReference (0.00s)
+    --- PASS: TestRotationVectorsMatchTheReference/RT01 (0.00s)
+    --- PASS: TestRotationVectorsMatchTheReference/RT02 (0.00s)
+    --- PASS: TestRotationVectorsMatchTheReference/RT03 (0.00s)
+    --- PASS: TestRotationVectorsMatchTheReference/RT04 (0.00s)
+    --- PASS: TestRotationVectorsMatchTheReference/RT05 (0.00s)
+    --- PASS: TestRotationVectorsMatchTheReference/RT06 (0.00s)
+    --- PASS: TestRotationVectorsMatchTheReference/RT07 (0.00s)
+    --- PASS: TestRotationVectorsMatchTheReference/RT08 (0.00s)
+    --- PASS: TestRotationVectorsMatchTheReference/RT09 (0.00s)
+=== RUN   TestInvariants
+--- PASS: TestInvariants (0.00s)
+=== RUN   TestCanonicalFormIsPythonsSortedCompactJSON
+--- PASS: TestCanonicalFormIsPythonsSortedCompactJSON (0.00s)
+=== RUN   TestRecordValidationNamesItsFailure
+--- PASS: TestRecordValidationNamesItsFailure (0.00s)
+=== RUN   TestStrictTimestamps
+--- PASS: TestStrictTimestamps (0.00s)
+=== RUN   TestHeadChecksAreFailClosed
+--- PASS: TestHeadChecksAreFailClosed (0.00s)
+=== RUN   TestChainRules
+--- PASS: TestChainRules (0.00s)
+=== RUN   TestBundleParsingAndTheNilBundle
+--- PASS: TestBundleParsingAndTheNilBundle (0.00s)
+=== RUN   TestIdentityOfTheSpec
+--- PASS: TestIdentityOfTheSpec (0.00s)
+=== RUN   TestTheFirstOfEqualSequencesDecidesApplicability
+--- PASS: TestTheFirstOfEqualSequencesDecidesApplicability (0.00s)
+=== RUN   TestBundleVersionBoundary
+--- PASS: TestBundleVersionBoundary (0.00s)
+=== RUN   TestStrictYAMLProfileAgreesWithTheIndependentPythonImplementation
+--- PASS: TestStrictYAMLProfileAgreesWithTheIndependentPythonImplementation (0.00s)
+=== RUN   TestStrictYAMLProfileTheOwnersCorpus
+--- PASS: TestStrictYAMLProfileTheOwnersCorpus (0.00s)
+PASS
+ok  	centralrelay/pkg/releaseadmission	0.175s
+=== RUN   TestAdmitsThePinnedBundleAndReadsItsContent
+--- PASS: TestAdmitsThePinnedBundleAndReadsItsContent (0.00s)
+=== RUN   TestProfileSignIsAnIndependentRole
+--- PASS: TestProfileSignIsAnIndependentRole (0.00s)
+=== RUN   TestAKeyHoldingTwoAuthorityRolesIsRefused
+--- PASS: TestAKeyHoldingTwoAuthorityRolesIsRefused (0.00s)
+=== RUN   TestAttestRolesAreIndependent
+--- PASS: TestAttestRolesAreIndependent (0.00s)
+=== RUN   TestNotPinned
+--- PASS: TestNotPinned (0.00s)
+=== RUN   TestAnUnpinnedBundleIsNotParsed
+--- PASS: TestAnUnpinnedBundleIsNotParsed (0.00s)
+=== RUN   TestInvalidWire
+=== RUN   TestInvalidWire/unknown_key
+=== RUN   TestInvalidWire/wrong_kind
+=== RUN   TestInvalidWire/string_version
+=== RUN   TestInvalidWire/bad_issued_at
+=== RUN   TestInvalidWire/duplicate_key_id
+=== RUN   TestInvalidWire/duplicate_profile_id
+=== RUN   TestInvalidWire/duplicate_key
+=== RUN   TestInvalidWire/trailing_data
+=== RUN   TestInvalidWire/negative_version
+=== RUN   TestInvalidWire/bad_profile_id
+=== RUN   TestInvalidWire/missing_key
+=== RUN   TestInvalidWire/unknown_role
+=== RUN   TestInvalidWire/case-variant_key
+=== RUN   TestInvalidWire/fractional_version
+=== RUN   TestInvalidWire/bad_key_id
+=== RUN   TestInvalidWire/bad_profile_digest
+--- PASS: TestInvalidWire (0.00s)
+    --- PASS: TestInvalidWire/unknown_key (0.00s)
+    --- PASS: TestInvalidWire/wrong_kind (0.00s)
+    --- PASS: TestInvalidWire/string_version (0.00s)
+    --- PASS: TestInvalidWire/bad_issued_at (0.00s)
+    --- PASS: TestInvalidWire/duplicate_key_id (0.00s)
+    --- PASS: TestInvalidWire/duplicate_profile_id (0.00s)
+    --- PASS: TestInvalidWire/duplicate_key (0.00s)
+    --- PASS: TestInvalidWire/trailing_data (0.00s)
+    --- PASS: TestInvalidWire/negative_version (0.00s)
+    --- PASS: TestInvalidWire/bad_profile_id (0.00s)
+    --- PASS: TestInvalidWire/missing_key (0.00s)
+    --- PASS: TestInvalidWire/unknown_role (0.00s)
+    --- PASS: TestInvalidWire/case-variant_key (0.00s)
+    --- PASS: TestInvalidWire/fractional_version (0.00s)
+    --- PASS: TestInvalidWire/bad_key_id (0.00s)
+    --- PASS: TestInvalidWire/bad_profile_digest (0.00s)
+=== RUN   TestStaleBelowTheOperatorMinimum
+--- PASS: TestStaleBelowTheOperatorMinimum (0.00s)
+=== RUN   TestRollbackBelowTheHighWatermark
+--- PASS: TestRollbackBelowTheHighWatermark (0.00s)
+=== RUN   TestSameVersionDifferentContentIsAConflict
+--- PASS: TestSameVersionDifferentContentIsAConflict (0.00s)
+=== RUN   TestFreshness
+--- PASS: TestFreshness (0.00s)
+=== RUN   TestIssuedInTheFuture
+--- PASS: TestIssuedInTheFuture (0.00s)
+=== RUN   TestCheckOrder
+--- PASS: TestCheckOrder (0.00s)
+=== RUN   TestCodeOf
+--- PASS: TestCodeOf (0.00s)
+=== RUN   TestStateLifecycle
+--- PASS: TestStateLifecycle (0.01s)
+=== RUN   TestAZeroStateFileIsAValidFirstStart
+--- PASS: TestAZeroStateFileIsAValidFirstStart (0.00s)
+=== RUN   TestACorruptStateIsNeverAReset
+--- PASS: TestACorruptStateIsNeverAReset (0.00s)
+=== RUN   TestCommitOfTheSameVersionWritesNothing
+--- PASS: TestCommitOfTheSameVersionWritesNothing (0.00s)
+=== RUN   TestCommitFailsLoudly
+--- PASS: TestCommitFailsLoudly (0.00s)
+=== RUN   TestLockAllowsOneAdmissionPerStateFile
+--- PASS: TestLockAllowsOneAdmissionPerStateFile (0.00s)
+=== RUN   TestCommitFlushesTheFileBeforeAndTheDirectoryAfterTheRename
+--- PASS: TestCommitFlushesTheFileBeforeAndTheDirectoryAfterTheRename (0.01s)
+=== RUN   TestAFailedFlushIsNotSwallowed
+=== RUN   TestAFailedFlushIsNotSwallowed/file
+=== RUN   TestAFailedFlushIsNotSwallowed/dir
+--- PASS: TestAFailedFlushIsNotSwallowed (0.00s)
+    --- PASS: TestAFailedFlushIsNotSwallowed/file (0.00s)
+    --- PASS: TestAFailedFlushIsNotSwallowed/dir (0.00s)
+=== RUN   TestSyncDirReportsAMissingDirectory
+--- PASS: TestSyncDirReportsAMissingDirectory (0.00s)
+=== RUN   TestClip
+--- PASS: TestClip (0.00s)
+PASS
+ok  	centralrelay/pkg/trustbundle	0.036s

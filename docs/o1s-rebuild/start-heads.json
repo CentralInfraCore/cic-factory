@@ -1,0 +1,27 @@
+{
+ "main": "3fca71a243781a2a486a91d18c04ecfce6fab5a6",
+ "heads": {
+  "chore/engine-pin-wp3-acceptance": "389d2f71f86c607e8323ecd48ad0a549c5be9ddd",
+  "docs/wp4-evaluation-evidence-contract": "83126df2dc8da2fb83883899e53ab337dd08e6dd",
+  "feature/o1-wp00-vector-reproduction": "e8aa888623172009fe45706c248792bfacbef9bd",
+  "feature/o1-wp02-relay-artifact-admission": "87bb1e364b4dfc90d5f67ca4f986d361d138ce9e",
+  "feature/o1-wp04-sign-send": "2a645a9bd32a0c39cb6ff416ed2b1c9fc380b3a5",
+  "feature/poc-a2-release-admission-go": "7a90e9221ff3041b6819299780c13ca6c3ee026a",
+  "feature/wp3d-protocol2-cross-repo": "285b31b9152d20b94375212064c9548877dae71d",
+  "feature/wp4-acceptance": "b5a75c839d4eef09ac94227ae1d400592822244d",
+  "feature/wp4-binding-module": "6c388aebc94f2127755fa4fa6ab9c9fd913d5acc",
+  "feature/wp4-evaluate-boundary": "aa8c0628d6ddbfdf469248b07b6aedeb4ad5040d",
+  "feature/wp4-evaluate-host": "b48dc680702a37dad7f50aec53df42652175ffa0",
+  "feature/wp4-evaluate-wiring": "756ba4ed11005cfff5489a863bf4b2a93cb1da06",
+  "feature/wp4-evidence-store": "b7788ee16cf83e6148ad5e4591be26cd5ae40639",
+  "feature/wp4-execution-identity": "6e4ffc79e06417138dc97245f41072f137fc3fd7",
+  "feature/wp4-initialize-lifecycle": "9d558021663b11116cf04a4130876d32c7a5b389",
+  "feature/wp4-memory-limit": "7f41cae41b60a241d95c59d620cb6062163a2066",
+  "feature/wp4-rejected-after-allow": "eca442c618382d462fb10f8ed73cd259e2bce023",
+  "feature/wp4-request-map-bound-record": "2462196f8ef554c3dab079c3378ba645852d5295",
+  "feature/wp4-verifier": "671e8c253f50d4afe82398b0eca8f882849eecaa",
+  "feature/wp4-vertical-slice": "e8fae5f39d31313ab8dbecfb20b68237f3c63432",
+  "integration/o1": "1a8f6f932b68ad9d61c7f3749bd94237ca3746bf",
+  "wp3-protocol2-gate": "9365c1c0dcde0f0312e6532b0dc88a7a0ea46371"
+ }
+}

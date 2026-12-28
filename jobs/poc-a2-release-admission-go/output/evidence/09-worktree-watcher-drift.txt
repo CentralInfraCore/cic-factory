@@ -1,0 +1,10 @@
+### the watcher that rewrites the companion yaml sidecars in the working tree
+$USER    340073  5.6  7.5 12189140 2406160 ?    Sl   Dec02  43:48 MCPs/base/p_venv/bin/python MCPs/base/mcp-server/kb_watch.py --source <cic-factory> --kb-dir MCPs/cic-relay-mcp/kb_data/pkl
+$USER    345908  5.6  5.9 12161356 1901292 pts/33 Sl+ Dec02  43:42 MCPs/base/p_venv/bin/python MCPs/base/mcp-server/kb_watch.py --source <cic-factory> --kb-dir MCPs/cic-relay-mcp/kb_data/pkl
+$USER    764592 86.7  6.4 12214728 2057832 pts/37 Sl+ 08:26  43:39 MCPs/base/p_venv/bin/python MCPs/base/mcp-server/kb_watch.py --source <cic-factory> --kb-dir MCPs/cic-relay-mcp/kb_data/pkl
+$USER    797744  333 10.8 10575900 3474936 ?    Sl   09:09  23:46 MCPs/base/p_venv/bin/python MCPs/base/mcp-server/kb_watch.py --source $WORKTREE/factory-run --kb-dir MCPs/cic-relay-mcp/kb_data/pkl
+
+### non-.go drift it caused (count)
+321
+### .go / testdata drift (must be 0)
+0

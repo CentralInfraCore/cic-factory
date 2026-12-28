@@ -1,0 +1,56 @@
+# Milestone record. NOT SIGNED: signing it is a separate owner approval.
+record: cic-milestone/2026-12-05-full-acceptance
+date: 2026-12-05
+status: measured_in_synthetic_trust
+signature: null
+statement_by: owner
+statement: >-
+  First time every mandatory acceptance condition of the integrated observation and semantic evaluation proof chain over
+  published infrastructure schemas held within the stated measurement scope, and was accepted by the standalone verifier
+  without network access.
+established_claims:
+  - proof_chain_integrity
+  - evaluator_authorization
+  - evaluation_binding
+  - intent_origin
+  - forms_materialization
+  - schema_release_admission
+  - expected_schema_release
+  - observation_response_binding
+  - step_input_composition
+  - workflow_input_origin
+  - provider_correspondence
+  - grammar_release_identity
+results:
+  - {schema: NetworkSpace, verdict: CONFORMANT, full_acceptance: ACCEPTED, package: full-general-conformant}
+  - {schema: NetworkSpace, verdict: DRIFT, full_acceptance: ACCEPTED, package: full-general-drift}
+  - {schema: NetworkSpaceOracleCloud, verdict: CONFORMANT, full_acceptance: ACCEPTED, package: full-oracle-conformant}
+  - {schema: NetworkSpaceOracleCloud, verdict: DRIFT, full_acceptance: ACCEPTED, package: full-oracle-drift}
+limits:
+  trust: synthetic
+  provider: simulated_oci_responses
+  evaluator_and_module: real_pinned
+  mapped_fields: [cidr_block, secondary_cidr_blocks, dns_label, tags]
+  not_established:
+    - live_oci_operation
+    - release_admission_under_real_pki
+    - full_oracle_schema_coverage
+    - active_infrastructure_change
+    - production_readiness
+    - third_party_reproduction
+  open: [stronger_binding_of_forms_grammar_pin]
+evidence:
+  relay_pull_request: https://github.com/CentralInfraCore/CIC_Relay/pull/299
+  relay_head: addd0d4eaca32cc9600da6518681002d788a5705
+  relay_main: c823610fde198107c350ee094e94859bb29671c7
+  acceptance_run: https://github.com/CentralInfraCore/CIC_Relay/actions/runs/47512320321
+  verifier_version: "10"
+  tests: cmd/relay/e2e_acceptance_test.go
+  offline_check: scripts/wp4_verify_packages.py
+  measurement_document: docs/hu/concept/teljes_acceptance_meres.md
+baseline:
+  path: docs/poc-baseline-2026-12-05
+  merge_commit: b5617c054f6da456aedfc67cd0c39fdd96b1772d
+  sha256sums: sha256:e7b3e07d8823232fcac1fcf7ac60260200a8e7a6bad6fb99b499e8c931e49ecf
+  manifest: sha256:96a2f6e1600790fb10a6016195cf4fc70916ad62f9ed5f03c015b6a0bd2a57dc
+  immutable_by_decision: true

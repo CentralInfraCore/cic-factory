@@ -112,6 +112,15 @@ def load_options(path):
     return opts
 
 
+def behind_of(get, repo, base, head):
+    """How many commits `head` is behind `base`, or None when the comparison gives no usable count. A merge guard fails closed: a missing,
+    null, boolean, non-integer or negative behind_by is no answer, it is not "0 behind"; every caller must refuse on None."""
+    behind = get("repos/%s/compare/%s...%s" % (repo, base, head)).get("behind_by")
+    if not isinstance(behind, int) or isinstance(behind, bool) or behind < 0:
+        return None
+    return behind
+
+
 def read(get, repo, n, head, required, advisory=()):
     """What the PR is right now, as far as this head is concerned."""
     pr = get("repos/%s/pulls/%d" % (repo, n))
@@ -120,7 +129,7 @@ def read(get, repo, n, head, required, advisory=()):
            "mergeable": {True: "yes", False: "no", None: "unknown"}[pr.get("mergeable")],
            "base_sha": get("repos/%s/git/ref/heads/%s" % (repo, pr["base"]["ref"]))["object"]["sha"]}
     # how far the head is behind its base: a CI that ran on a stale base says nothing about the merge result
-    out["behind"] = get("repos/%s/compare/%s...%s" % (repo, pr["base"]["ref"], now)).get("behind_by", 0)
+    out["behind"] = behind_of(get, repo, pr["base"]["ref"], now)  # None: no usable count, merge() and land() refuse
     if now != head:
         out["verdict"] = "HEAD-MOVED"
         return out
@@ -184,9 +193,9 @@ def fresh(get, repo, n, head, allow_behind=False, say=print):
     if pr.get("mergeable") is not True:
         say("REFUSED: GitHub says #%d is not mergeable (mergeable=%s)" % (n, pr.get("mergeable")))
         return 1
-    behind = get("repos/%s/compare/%s...%s" % (repo, pr["base"]["ref"], now)).get("behind_by")
-    if not isinstance(behind, int) or isinstance(behind, bool) or behind < 0:
-        # a merge guard fails closed: a comparison without a usable behind_by is not "0 behind", it is no answer at all, and --allow-behind does not cover it
+    behind = behind_of(get, repo, pr["base"]["ref"], now)
+    if behind is None:
+        # a comparison without a usable behind_by is not "0 behind", it is no answer at all, and --allow-behind does not cover it
         say("REFUSED: the comparison of #%d with %s has no usable behind_by (%r); the freshness cannot be shown" % (n, pr["base"]["ref"], behind))
         return 1
     if behind and not allow_behind:
@@ -240,10 +249,32 @@ def watch(get, repo, n, head, required, interval, max_wait, advisory=(), sleep=t
         sleep(interval)
 
 
+# The owner's order when the repository allows more than one: a merge commit keeps the commits of the PR (and the signing block in their
+# messages) as they are; a squash or a rebase writes new ones.
+MERGE_METHODS = (("merge", "allow_merge_commit"), ("squash", "allow_squash_merge"), ("rebase", "allow_rebase_merge"))
+
+
+def pick_merge_method(get, repo, wanted=None):
+    """The merge method for `gh pr merge`, read from the repository's own settings: (method, why). `wanted` is the owner's explicit
+    choice and is honoured only when the repository allows it. Nothing is guessed: settings that cannot be read, or a repository that
+    allows no method, give (None, why) and the caller refuses."""
+    settings = get("repos/%s" % repo)
+    if not any(key in settings for _, key in MERGE_METHODS):
+        return None, "the settings of %s do not say which merge methods are allowed (a token without push access does not see them)" % repo
+    allowed = [m for m, key in MERGE_METHODS if settings.get(key) is True]
+    if not allowed:
+        return None, "%s allows no merge method" % repo
+    if wanted:
+        if wanted in allowed:
+            return wanted, "merge method %s (asked for, allowed)" % wanted
+        return None, "merge method %s is not allowed on %s (allowed: %s)" % (wanted, repo, ", ".join(allowed))
+    return allowed[0], "merge method %s (the first allowed of: %s)" % (allowed[0], ", ".join(allowed))
+
+
 SNAPSHOT = ("head_now", "state", "base", "base_sha", "behind", "draft", "mergeable", "verdict", "failing", "waiting")
 
 
-def merge(get, repo, n, head, required, approvers, dry_run=False, gh=run_gh, say=print, advisory=()):
+def merge(get, repo, n, head, required, approvers, dry_run=False, gh=run_gh, say=print, advisory=(), merge_method=None):
     """Merge exactly `head`, or refuse and say why. Returns the exit status."""
     ok, why = approval(get, repo, n, head, approvers)
     say(why)
@@ -261,6 +292,9 @@ def merge(get, repo, n, head, required, approvers, dry_run=False, gh=run_gh, say
     if r["mergeable"] != "yes":
         say("REFUSED: GitHub says mergeable=%s" % r["mergeable"])
         return 1
+    if r["behind"] is None:
+        say("REFUSED: the comparison of #%d with %s has no usable behind_by; the freshness cannot be shown" % (n, r["base"]))
+        return 1
     if r["behind"]:
         say("REFUSED: the head is %d commit(s) behind %s; its CI does not describe the merge result" % (r["behind"], r["base"]))
         return 1
@@ -273,7 +307,12 @@ def merge(get, repo, n, head, required, approvers, dry_run=False, gh=run_gh, say
     if not approval(get, repo, n, head, approvers)[0]:
         say("REFUSED: the approval was withdrawn between the readings")
         return 1
-    cmd = ["pr", "merge", str(n), "--repo", repo, "--squash", "--match-head-commit", head]
+    method, why = pick_merge_method(get, repo, merge_method)
+    if method is None:
+        say("REFUSED: " + why)
+        return 1
+    say(why)
+    cmd = ["pr", "merge", str(n), "--repo", repo, "--" + method, "--match-head-commit", head]
     if dry_run:
         say("DRY RUN: gh " + " ".join(cmd))
         return 0
@@ -291,7 +330,7 @@ def merge(get, repo, n, head, required, approvers, dry_run=False, gh=run_gh, say
 
 
 def land(get, repo, n, required, approvers, after=(), keep_current=False, post_merge_required=None, interval=60, max_wait=14400,
-         advisory=(), dry_run=False, gh=run_gh, sleep=time.sleep, now=time.monotonic, say=print):
+         advisory=(), dry_run=False, gh=run_gh, sleep=time.sleep, now=time.monotonic, say=print, merge_method=None):
     """Follow one PR to its merge, as far as the policy allows, and stop where it does not. No head is given: it follows the head
     the PR has, and the approval (head-bound, read from GitHub) is what pins the commit that may be merged. Each round:
 
@@ -339,7 +378,10 @@ def land(get, repo, n, required, approvers, after=(), keep_current=False, post_m
         if pr.get("mergeable") is False:
             say("STOPPED: GitHub cannot merge %s into %s (conflict): resolve it, then land again" % (head[:12], base))
             return 1
-        behind = get("repos/%s/compare/%s...%s" % (repo, base, head)).get("behind_by", 0)  # also read() and merge() look at it
+        behind = behind_of(get, repo, base, head)  # read() and merge() use the same strict count
+        if behind is None:
+            say("REFUSED: the comparison of #%d with %s has no usable behind_by; the freshness cannot be shown" % (n, base))
+            return 1
         if behind and not pending_dep:
             if not keep_current:
                 say("REFUSED: the head %s is %d commit(s) behind %s; its CI does not describe the merge result (use --keep-current)" % (head[:12], behind, base))
@@ -378,7 +420,7 @@ def land(get, repo, n, required, approvers, after=(), keep_current=False, post_m
             if stop is not None:
                 return stop
             continue
-        code = merge(get, repo, n, head, required, approvers, dry_run, gh, say, advisory)
+        code = merge(get, repo, n, head, required, approvers, dry_run, gh, say, advisory, merge_method)
         if code != 0 or dry_run:
             return code
         merged = get("repos/%s/pulls/%d" % (repo, n))
@@ -456,6 +498,7 @@ def main(argv=None, get=ps.gh_get, gh=run_gh, sleep=time.sleep):
             p.add_argument("--max-wait", type=int, default=3600)
         if name == "merge":
             p.add_argument("--approver", action="append", required=True, help="GitHub login whose approval of this head counts")
+            p.add_argument("--merge-method", choices=[m for m, _ in MERGE_METHODS], help="default: the first method the repository allows (merge, squash, rebase)")
             p.add_argument("--dry-run", action="store_true")
     p = sub.add_parser("fresh")
     p.add_argument("pr")
@@ -468,6 +511,7 @@ def main(argv=None, get=ps.gh_get, gh=run_gh, sleep=time.sleep):
     p.add_argument("--after", action="append", default=[], metavar="OWNER/REPO#M", help="a PR that must be merged first")
     p.add_argument("--keep-current", action="store_true", help="merge the base into the PR branch when it is behind (the head moves)")
     p.add_argument("--post-merge-from", help="the post-merge profile: after the merge, wait for it on the merge commit")
+    p.add_argument("--merge-method", choices=[m for m, _ in MERGE_METHODS], help="default: the first method the repository allows (merge, squash, rebase)")
     p.add_argument("--interval", type=int, default=60)
     p.add_argument("--max-wait", type=int, default=14400)
     p.add_argument("--dry-run", action="store_true")
@@ -493,9 +537,9 @@ def main(argv=None, get=ps.gh_get, gh=run_gh, sleep=time.sleep):
         if a.cmd == "land":
             return land(get, repo, n, required, set(a.approver), [target(x) for x in a.after], a.keep_current,
                         load_required(a.post_merge_from)[0] if a.post_merge_from else None, a.interval, a.max_wait, advisory,
-                        a.dry_run, gh, sleep)
+                        a.dry_run, gh, sleep, merge_method=a.merge_method)
         if a.cmd == "merge":
-            return merge(get, repo, n, a.head, required, set(a.approver), a.dry_run, gh, advisory=advisory)
+            return merge(get, repo, n, a.head, required, set(a.approver), a.dry_run, gh, advisory=advisory, merge_method=a.merge_method)
         r = (watch(get, repo, n, a.head, required, a.interval, a.max_wait, advisory, sleep) if a.cmd == "watch"
              else read(get, repo, n, a.head, required, advisory))
     except ps.ReadError as e:

@@ -1,0 +1,338 @@
+=== positive control: honest tree, the test must pass ===
+ok  	centralrelay/pkg/releaseadmission	0.002s
+
+########## SEEDED DEFECT: D1 - the profile name is dropped (this is the defect gremlins reported as NOT COVERED at strictyaml.go:32)
+32:func (r *Refusal) Error() string { return r.Code }
+--- FAIL: TestARefusalRendersTheProfileAndItsCategory (0.00s)
+    releaseadmission_test.go:571: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:571
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: AMBIGUOUS_SCALAR"
+        	            	actual  : "AMBIGUOUS_SCALAR"
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: AMBIGUOUS_SCALAR
+        	            	+AMBIGUOUS_SCALAR
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	AMBIGUOUS_SCALAR
+    releaseadmission_test.go:572: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:572
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: AMBIGUOUS_SCALAR"
+        	            	actual  : "AMBIGUOUS_SCALAR"
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: AMBIGUOUS_SCALAR
+        	            	+AMBIGUOUS_SCALAR
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	AMBIGUOUS_SCALAR
+    releaseadmission_test.go:571: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:571
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: DUPLICATE_KEY"
+        	            	actual  : "DUPLICATE_KEY"
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: DUPLICATE_KEY
+        	            	+DUPLICATE_KEY
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	DUPLICATE_KEY
+    releaseadmission_test.go:572: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:572
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: DUPLICATE_KEY"
+        	            	actual  : "DUPLICATE_KEY"
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: DUPLICATE_KEY
+        	            	+DUPLICATE_KEY
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	DUPLICATE_KEY
+    releaseadmission_test.go:571: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:571
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: ANCHOR"
+        	            	actual  : "ANCHOR"
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: ANCHOR
+        	            	+ANCHOR
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	ANCHOR
+    releaseadmission_test.go:572: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:572
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: ANCHOR"
+        	            	actual  : "ANCHOR"
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: ANCHOR
+        	            	+ANCHOR
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	ANCHOR
+    releaseadmission_test.go:571: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:571
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: NON_STRING_KEY"
+        	            	actual  : "NON_STRING_KEY"
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: NON_STRING_KEY
+        	            	+NON_STRING_KEY
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	NON_STRING_KEY
+    releaseadmission_test.go:572: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:572
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: NON_STRING_KEY"
+        	            	actual  : "NON_STRING_KEY"
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: NON_STRING_KEY
+        	            	+NON_STRING_KEY
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	NON_STRING_KEY
+FAIL
+FAIL	centralrelay/pkg/releaseadmission	0.005s
+FAIL
+
+########## SEEDED DEFECT: D2 - the category is dropped, only the profile name is rendered
+32:func (r *Refusal) Error() string { return "CICYAMLv1: " }
+--- FAIL: TestARefusalRendersTheProfileAndItsCategory (0.00s)
+    releaseadmission_test.go:571: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:571
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: AMBIGUOUS_SCALAR"
+        	            	actual  : "CICYAMLv1: "
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: AMBIGUOUS_SCALAR
+        	            	+CICYAMLv1: 
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	AMBIGUOUS_SCALAR
+    releaseadmission_test.go:572: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:572
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: AMBIGUOUS_SCALAR"
+        	            	actual  : "CICYAMLv1: "
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: AMBIGUOUS_SCALAR
+        	            	+CICYAMLv1: 
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	AMBIGUOUS_SCALAR
+    releaseadmission_test.go:571: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:571
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: DUPLICATE_KEY"
+        	            	actual  : "CICYAMLv1: "
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: DUPLICATE_KEY
+        	            	+CICYAMLv1: 
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	DUPLICATE_KEY
+    releaseadmission_test.go:572: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:572
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: DUPLICATE_KEY"
+        	            	actual  : "CICYAMLv1: "
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: DUPLICATE_KEY
+        	            	+CICYAMLv1: 
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	DUPLICATE_KEY
+    releaseadmission_test.go:571: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:571
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: ANCHOR"
+        	            	actual  : "CICYAMLv1: "
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: ANCHOR
+        	            	+CICYAMLv1: 
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	ANCHOR
+    releaseadmission_test.go:572: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:572
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: ANCHOR"
+        	            	actual  : "CICYAMLv1: "
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: ANCHOR
+        	            	+CICYAMLv1: 
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	ANCHOR
+    releaseadmission_test.go:571: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:571
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: NON_STRING_KEY"
+        	            	actual  : "CICYAMLv1: "
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: NON_STRING_KEY
+        	            	+CICYAMLv1: 
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	NON_STRING_KEY
+    releaseadmission_test.go:572: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:572
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: NON_STRING_KEY"
+        	            	actual  : "CICYAMLv1: "
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: NON_STRING_KEY
+        	            	+CICYAMLv1: 
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	NON_STRING_KEY
+FAIL
+FAIL	centralrelay/pkg/releaseadmission	0.004s
+FAIL
+
+########## SEEDED DEFECT: D3 - the profile is misnamed
+32:func (r *Refusal) Error() string { return "CICYAML: " + r.Code }
+--- FAIL: TestARefusalRendersTheProfileAndItsCategory (0.00s)
+    releaseadmission_test.go:571: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:571
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: AMBIGUOUS_SCALAR"
+        	            	actual  : "CICYAML: AMBIGUOUS_SCALAR"
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: AMBIGUOUS_SCALAR
+        	            	+CICYAML: AMBIGUOUS_SCALAR
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	AMBIGUOUS_SCALAR
+    releaseadmission_test.go:572: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:572
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: AMBIGUOUS_SCALAR"
+        	            	actual  : "CICYAML: AMBIGUOUS_SCALAR"
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: AMBIGUOUS_SCALAR
+        	            	+CICYAML: AMBIGUOUS_SCALAR
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	AMBIGUOUS_SCALAR
+    releaseadmission_test.go:571: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:571
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: DUPLICATE_KEY"
+        	            	actual  : "CICYAML: DUPLICATE_KEY"
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: DUPLICATE_KEY
+        	            	+CICYAML: DUPLICATE_KEY
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	DUPLICATE_KEY
+    releaseadmission_test.go:572: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:572
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: DUPLICATE_KEY"
+        	            	actual  : "CICYAML: DUPLICATE_KEY"
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: DUPLICATE_KEY
+        	            	+CICYAML: DUPLICATE_KEY
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	DUPLICATE_KEY
+    releaseadmission_test.go:571: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:571
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: ANCHOR"
+        	            	actual  : "CICYAML: ANCHOR"
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: ANCHOR
+        	            	+CICYAML: ANCHOR
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	ANCHOR
+    releaseadmission_test.go:572: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:572
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: ANCHOR"
+        	            	actual  : "CICYAML: ANCHOR"
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: ANCHOR
+        	            	+CICYAML: ANCHOR
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	ANCHOR
+    releaseadmission_test.go:571: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:571
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: NON_STRING_KEY"
+        	            	actual  : "CICYAML: NON_STRING_KEY"
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: NON_STRING_KEY
+        	            	+CICYAML: NON_STRING_KEY
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	NON_STRING_KEY
+    releaseadmission_test.go:572: 
+        	Error Trace:	/src/pkg/releaseadmission/releaseadmission_test.go:572
+        	Error:      	Not equal: 
+        	            	expected: "CICYAMLv1: NON_STRING_KEY"
+        	            	actual  : "CICYAML: NON_STRING_KEY"
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -1 +1 @@
+        	            	-CICYAMLv1: NON_STRING_KEY
+        	            	+CICYAML: NON_STRING_KEY
+        	Test:       	TestARefusalRendersTheProfileAndItsCategory
+        	Messages:   	NON_STRING_KEY
+FAIL
+FAIL	centralrelay/pkg/releaseadmission	0.003s
+FAIL
+
+=== tree restored: .go drift must be only the new test ===
+pkg/releaseadmission/releaseadmission_test.go

@@ -1,0 +1,103 @@
+PASS: every required package was exported
+PASS: conformant: verified, ACCEPTED
+PASS: conformant: the unproven origins stay open and the full acceptance is refused
+PASS: conformant: the evaluation is established
+PASS: drift: verified, ACCEPTED
+PASS: drift: the unproven origins stay open and the full acceptance is refused
+PASS: drift: the evaluation is established
+PASS: ungranted-module: verified, NOT_ACCEPTED
+PASS: ungranted-module: the unproven origins stay open and the full acceptance is refused
+PASS: same-input-0: verified, ACCEPTED
+PASS: same-input-0: the unproven origins stay open and the full acceptance is refused
+PASS: same-input-0: the evaluation is established
+PASS: same-input-1: verified, ACCEPTED
+PASS: same-input-1: the unproven origins stay open and the full acceptance is refused
+PASS: same-input-1: the evaluation is established
+PASS: second-evaluator: verified, ACCEPTED
+PASS: second-evaluator: the unproven origins stay open and the full acceptance is refused
+PASS: second-evaluator: the evaluation is established
+PASS: second-evaluator-refused: verified, NOT_ACCEPTED
+PASS: second-evaluator-refused: the unproven origins stay open and the full acceptance is refused
+PASS: observed: verified, ACCEPTED
+PASS: observed: the unproven origins stay open and the full acceptance is refused
+PASS: observed: the observation binding is ESTABLISHED
+PASS: observed: the evaluation is established
+PASS: observed-foreign: verified, ACCEPTED
+PASS: observed-foreign: the unproven origins stay open and the full acceptance is refused
+PASS: observed-foreign: the observation binding is NOT_ESTABLISHED
+PASS: observed-foreign: the evaluation is established
+PASS: composed-conformant: verified, ACCEPTED
+PASS: composed-conformant: the unproven origins stay open and the full acceptance is refused
+PASS: composed-conformant: the observation binding is ESTABLISHED
+PASS: composed-conformant: the composition of the evaluated input is established
+PASS: composed-conformant: the evaluated schema is an admitted synthetic release
+PASS: composed-conformant: the authored intent, the expected schema, the materialisation and the workflow input are established
+PASS: composed-conformant: without the operator's pins none is established
+PASS: composed-conformant: the evaluation is established
+PASS: composed-drift: verified, ACCEPTED
+PASS: composed-drift: the unproven origins stay open and the full acceptance is refused
+PASS: composed-drift: the observation binding is ESTABLISHED
+PASS: composed-drift: the composition of the evaluated input is established
+PASS: composed-drift: the evaluated schema is an admitted synthetic release
+PASS: composed-drift: the authored intent, the expected schema, the materialisation and the workflow input are established
+PASS: composed-drift: without the operator's pins none is established
+PASS: composed-drift: the evaluation is established
+PASS: mapped-conformant: verified, ACCEPTED
+PASS: mapped-conformant: the unproven origins stay open and the full acceptance is refused
+PASS: mapped-conformant: the observation binding is ESTABLISHED
+PASS: mapped-conformant: the composition of the evaluated input is established
+PASS: mapped-conformant: the evaluated schema is an admitted synthetic release
+PASS: mapped-conformant: the authored intent, the expected schema, the materialisation and the workflow input are established
+PASS: mapped-conformant: without the operator's pins none is established
+PASS: mapped-conformant: the evaluation is established
+PASS: mapped-drift: verified, ACCEPTED
+PASS: mapped-drift: the unproven origins stay open and the full acceptance is refused
+PASS: mapped-drift: the observation binding is ESTABLISHED
+PASS: mapped-drift: the composition of the evaluated input is established
+PASS: mapped-drift: the evaluated schema is an admitted synthetic release
+PASS: mapped-drift: the authored intent, the expected schema, the materialisation and the workflow input are established
+PASS: mapped-drift: without the operator's pins none is established
+PASS: mapped-drift: the evaluation is established
+PASS: full-general-conformant: verified, ACCEPTED
+PASS: full-general-conformant: every mandatory claim is established and the full acceptance holds
+PASS: full-general-conformant: a grammar file changed by one byte refuses the full acceptance
+PASS: full-general-conformant: the published primitive release under the synthetic trust refuses the full acceptance
+PASS: full-general-conformant: the observation binding is ESTABLISHED
+PASS: full-general-conformant: the composition of the evaluated input is established
+PASS: full-general-conformant: the evaluated schema is an admitted synthetic release
+PASS: full-general-conformant: the authored intent, the expected schema, the materialisation and the workflow input are established
+PASS: full-general-conformant: without the operator's pins none is established
+PASS: full-general-conformant: the evaluation is established
+PASS: full-general-drift: verified, ACCEPTED
+PASS: full-general-drift: every mandatory claim is established and the full acceptance holds
+PASS: full-general-drift: a grammar file changed by one byte refuses the full acceptance
+PASS: full-general-drift: the published primitive release under the synthetic trust refuses the full acceptance
+PASS: full-general-drift: the observation binding is ESTABLISHED
+PASS: full-general-drift: the composition of the evaluated input is established
+PASS: full-general-drift: the evaluated schema is an admitted synthetic release
+PASS: full-general-drift: the authored intent, the expected schema, the materialisation and the workflow input are established
+PASS: full-general-drift: without the operator's pins none is established
+PASS: full-general-drift: the evaluation is established
+PASS: full-oracle-conformant: verified, ACCEPTED
+PASS: full-oracle-conformant: every mandatory claim is established and the full acceptance holds
+PASS: full-oracle-conformant: a grammar file changed by one byte refuses the full acceptance
+PASS: full-oracle-conformant: the published primitive release under the synthetic trust refuses the full acceptance
+PASS: full-oracle-conformant: the observation binding is ESTABLISHED
+PASS: full-oracle-conformant: the composition of the evaluated input is established
+PASS: full-oracle-conformant: the evaluated schema is an admitted synthetic release
+PASS: full-oracle-conformant: the authored intent, the expected schema, the materialisation and the workflow input are established
+PASS: full-oracle-conformant: without the operator's pins none is established
+PASS: full-oracle-conformant: the evaluation is established
+PASS: full-oracle-drift: verified, ACCEPTED
+PASS: full-oracle-drift: every mandatory claim is established and the full acceptance holds
+PASS: full-oracle-drift: a grammar file changed by one byte refuses the full acceptance
+PASS: full-oracle-drift: the published primitive release under the synthetic trust refuses the full acceptance
+PASS: full-oracle-drift: the observation binding is ESTABLISHED
+PASS: full-oracle-drift: the composition of the evaluated input is established
+PASS: full-oracle-drift: the evaluated schema is an admitted synthetic release
+PASS: full-oracle-drift: the authored intent, the expected schema, the materialisation and the workflow input are established
+PASS: full-oracle-drift: without the operator's pins none is established
+PASS: full-oracle-drift: the evaluation is established
+PASS: a package without its step output is refused
+PASS: a reused execution identity is refused
+PASS: two executions of one input claim different identities

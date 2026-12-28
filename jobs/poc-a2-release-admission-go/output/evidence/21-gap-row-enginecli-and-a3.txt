@@ -1,0 +1,62 @@
+### the A3 three PoC schemas in the package
+17:var a3Schemas = []string{"network-space", "subnet", "network-interface"}
+159:	s := "subnet"
+
+### pkg/enginecli: the gap-analysis row, re-measured verbose
+TestAnEngineThatBindsItsAnswerIsAccepted
+--- PASS: TestAnEngineThatBindsItsAnswerIsAccepted (0.02s)
+TestConfigurationIsNeverDefaulted
+--- PASS: TestConfigurationIsNeverDefaulted (0.00s)
+TestOnlyThePinnedBytesRun
+--- PASS: TestOnlyThePinnedBytesRun (0.00s)
+TestTheRequestIsBounded
+--- PASS: TestTheRequestIsBounded (0.01s)
+TestATimeoutKillsTheWholeProcessGroup
+--- PASS: TestATimeoutKillsTheWholeProcessGroup (2.30s)
+TestAnOversizedResponseIsCutOffAndRefused
+--- PASS: TestAnOversizedResponseIsCutOffAndRefused (0.03s)
+TestExitCodesAndCrashes
+--- PASS: TestExitCodesAndCrashes (0.01s)
+TestEveryBindingOfTheAnswerIsChecked
+--- PASS: TestEveryBindingOfTheAnswerIsChecked (0.03s)
+TestTheResponseIsReadStrictly
+--- PASS: TestTheResponseIsReadStrictly (0.02s)
+TestTheEngineGetsAnEmptyEnvironment
+--- PASS: TestTheEngineGetsAnEmptyEnvironment (0.01s)
+TestTheStagedCopyIsRemoved
+--- PASS: TestTheStagedCopyIsRemoved (0.01s)
+TestErrorRendering
+--- PASS: TestErrorRendering (0.00s)
+TestLimitedBufferKeepsExactlyTheLimit
+--- PASS: TestLimitedBufferKeepsExactlyTheLimit (0.00s)
+TestADescendantThatOutlivesAnExitedEngineIsKilled
+--- PASS: TestADescendantThatOutlivesAnExitedEngineIsKilled (2.08s)
+TestClipBoundary
+--- PASS: TestClipBoundary (0.00s)
+TestAProtocol2AnswerIsAccepted
+--- PASS: TestAProtocol2AnswerIsAccepted (0.01s)
+TestTheProtocolIsNamedAndTheLegacyIsNotThePoC
+--- PASS: TestTheProtocolIsNamedAndTheLegacyIsNotThePoC (0.00s)
+TestARequestOfAnotherProtocolNeverStartsTheEngine
+--- PASS: TestARequestOfAnotherProtocolNeverStartsTheEngine (0.00s)
+TestNoDowngradeAndNoUpgrade
+--- PASS: TestNoDowngradeAndNoUpgrade (0.01s)
+TestAProtocol2AnswerMustEchoTheSchemesAndTheVerdictMustBeV2
+--- PASS: TestAProtocol2AnswerMustEchoTheSchemesAndTheVerdictMustBeV2 (0.03s)
+TestTheSideOfAnIdentityRefusalReachesTheCaller
+--- PASS: TestTheSideOfAnIdentityRefusalReachesTheCaller (0.00s)
+TestAProtocol1AnswerMayNotCarryProtocol2Members
+--- PASS: TestAProtocol1AnswerMayNotCarryProtocol2Members (0.00s)
+TestTheRealEngineGivesThePinnedVerdictOfEveryDifferentialVector
+--- SKIP: TestTheRealEngineGivesThePinnedVerdictOfEveryDifferentialVector (0.00s)
+TestTheRealEngineRefusalsReachTheClientWithTheirCodes
+--- SKIP: TestTheRealEngineRefusalsReachTheClientWithTheirCodes (0.00s)
+TestTheRealEngineDoesNotConflateLargeIntegers
+--- SKIP: TestTheRealEngineDoesNotConflateLargeIntegers (0.00s)
+TestRealEngineV2TheAsymmetricPairsUnderBothOrders
+--- SKIP: TestRealEngineV2TheAsymmetricPairsUnderBothOrders (0.00s)
+TestRealEngineV2AConformantKeyedListAndTheProfile
+--- SKIP: TestRealEngineV2AConformantKeyedListAndTheProfile (0.00s)
+TestRealEngineV2TheLegacyProtocolIsRefusedBeforeTheEngineStarts
+--- SKIP: TestRealEngineV2TheLegacyProtocolIsRefusedBeforeTheEngineStarts (0.00s)
+ok  	centralrelay/pkg/enginecli	4.566s

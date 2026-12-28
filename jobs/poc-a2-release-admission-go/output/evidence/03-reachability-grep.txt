@@ -1,0 +1,23 @@
+### grep -rn 'centralrelay/pkg/releaseadmission' --include=*.go .
+(no match)
+
+### same, excluding _test.go
+(no match)
+
+### grep -rn 'centralrelay/pkg/trustbundle' --include=*.go . | grep -v _test.go
+cmd/relay/bootstrap.go:4:	"centralrelay/pkg/trustbundle"
+cmd/o1verify/main.go:31:	"centralrelay/pkg/trustbundle"
+cmd/relay/trust_bundle_load.go:12:	"centralrelay/pkg/trustbundle"
+
+### grep -rn 'centralrelay/pkg/enginecli' --include=*.go . | grep -v _test.go
+(no match)
+
+### exported symbol references outside the package (non-test)
+-- Admit
+(no match)
+-- AdmitRelease
+(no match)
+-- Decide
+(no match)
+-- Evaluate
+(no match)

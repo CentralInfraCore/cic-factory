@@ -1,0 +1,249 @@
+go: downloading github.com/google/uuid v1.6.0
+go: downloading github.com/sirupsen/logrus v1.9.4
+go: downloading github.com/stretchr/testify v1.11.1
+go: downloading github.com/tetratelabs/wabin v0.0.0-20230304001439-f6f874872834
+go: downloading github.com/tetratelabs/wazero v1.9.0
+go: downloading golang.org/x/time v0.12.0
+go: downloading gopkg.in/yaml.v3 v3.0.1
+go: downloading github.com/hashicorp/vault/api v1.22.0
+go: downloading golang.org/x/sys v0.49.0
+go: downloading github.com/hashicorp/golang-lru/v2 v2.0.7
+go: downloading golang.org/x/sync v0.24.0
+go: downloading github.com/davecgh/go-spew v1.1.1
+go: downloading github.com/pmezard/go-difflib v1.0.0
+go: downloading github.com/stretchr/objx v0.5.2
+go: downloading github.com/CentralInfraCore/cic-primitive-forms/go v0.0.0-20261204192251-f12801700f4d
+go: downloading github.com/cenkalti/backoff/v4 v4.3.0
+go: downloading github.com/go-jose/go-jose/v4 v4.1.6
+go: downloading github.com/hashicorp/errwrap v1.1.0
+go: downloading github.com/hashicorp/go-cleanhttp v0.5.2
+go: downloading github.com/hashicorp/go-multierror v1.1.1
+go: downloading github.com/hashicorp/go-retryablehttp v0.7.8
+go: downloading github.com/hashicorp/go-rootcerts v1.0.2
+go: downloading github.com/hashicorp/go-secure-stdlib/parseutil v0.2.0
+go: downloading github.com/hashicorp/go-secure-stdlib/strutil v0.1.2
+go: downloading github.com/hashicorp/hcl v1.0.1-vault-7
+go: downloading github.com/mitchellh/mapstructure v1.5.0
+go: downloading golang.org/x/net v0.62.0
+go: downloading github.com/hashicorp/go-sockaddr v1.0.7
+go: downloading github.com/ryanuber/go-glob v1.0.0
+go: downloading golang.org/x/text v0.43.0
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpace
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT
+    e2e_acceptance_test.go:138: oracle module raw sha256:88ff6b03befeb87630b7e34611ec34455b7f82cda83828757836301f96f408eb executed sha256:df0ba46d533da4484c1ea183a3210a5646ff588cd76adc6b4c3b6c782ae3c61e
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/no_primitive_release
+    e2e_acceptance_test.go:233: no primitive release: grammar_release_identity NO_PRIMITIVE_RELEASE, acceptance ACCEPTED, full NOT_ACCEPTED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/no_primitive_release_policy
+    e2e_acceptance_test.go:233: no primitive release policy: grammar_release_identity NO_PRIMITIVE_RELEASE_POLICY, acceptance ACCEPTED, full NOT_ACCEPTED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/a_grammar_file_changed_by_one_byte
+    e2e_acceptance_test.go:233: a grammar file changed by one byte: grammar_release_identity GRAMMAR_FILES_MISMATCH, acceptance ACCEPTED, full NOT_ACCEPTED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/a_grammar_file_missing
+    e2e_acceptance_test.go:233: a grammar file missing: grammar_release_identity GRAMMAR_FILES_MISMATCH, acceptance ACCEPTED, full NOT_ACCEPTED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/the_published_record_under_the_synthetic_trust
+    e2e_acceptance_test.go:233: the published record under the synthetic trust: grammar_release_identity PRIMITIVE_RELEASE_REFUSED, acceptance ACCEPTED, full NOT_ACCEPTED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/no_materialisation_trust
+    e2e_acceptance_test.go:233: no materialisation trust: intent_origin NO_MATERIALIZATION_TRUST, acceptance ACCEPTED, full NOT_ACCEPTED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/another_authored_document
+    e2e_acceptance_test.go:233: another authored document: forms_materialization DOCUMENT_MISMATCH, acceptance ACCEPTED, full NOT_ACCEPTED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/no_release_policy
+    e2e_acceptance_test.go:233: no release policy: schema_release_admission NO_RELEASE_POLICY, acceptance ACCEPTED, full NOT_ACCEPTED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/no_pinned_step_text
+    e2e_acceptance_test.go:233: no pinned step text: step_input_composition STEP_TEXT_NOT_PINNED, acceptance ACCEPTED, full NOT_ACCEPTED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/no_accepted_send_policy
+    e2e_acceptance_test.go:233: no accepted send policy: observation_response_binding SEND_POLICY_NOT_PINNED, acceptance ACCEPTED, full NOT_ACCEPTED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/no_accepted_evaluator_policy
+    e2e_acceptance_test.go:233: no accepted evaluator policy: evaluator_authorization EVIDENCE_NOT_VERIFIED, acceptance NOT_EVALUATED, full NOT_EVALUATED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/no_evidence
+    e2e_acceptance_test.go:233: no evidence: proof_chain_integrity EVIDENCE_NOT_VERIFIED, acceptance NOT_EVALUATED, full NOT_EVALUATED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpace/DRIFT
+    e2e_acceptance_test.go:138: oracle module raw sha256:88ff6b03befeb87630b7e34611ec34455b7f82cda83828757836301f96f408eb executed sha256:df0ba46d533da4484c1ea183a3210a5646ff588cd76adc6b4c3b6c782ae3c61e
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpace/defined_tags_held
+    e2e_acceptance_test.go:177: oracle module raw sha256:88ff6b03befeb87630b7e34611ec34455b7f82cda83828757836301f96f408eb executed sha256:df0ba46d533da4484c1ea183a3210a5646ff588cd76adc6b4c3b6c782ae3c61e
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpace/defined_tags_not_observed
+    e2e_acceptance_test.go:177: oracle module raw sha256:88ff6b03befeb87630b7e34611ec34455b7f82cda83828757836301f96f408eb executed sha256:df0ba46d533da4484c1ea183a3210a5646ff588cd76adc6b4c3b6c782ae3c61e
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpace/the_published_schema_release,_which_the_synthetic_trust_does_not_admit
+    e2e_acceptance_test.go:274: oracle module raw sha256:88ff6b03befeb87630b7e34611ec34455b7f82cda83828757836301f96f408eb executed sha256:df0ba46d533da4484c1ea183a3210a5646ff588cd76adc6b4c3b6c782ae3c61e
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpace/a_correspondence_the_manifest_does_not_name
+    e2e_acceptance_test.go:274: oracle module raw sha256:88ff6b03befeb87630b7e34611ec34455b7f82cda83828757836301f96f408eb executed sha256:df0ba46d533da4484c1ea183a3210a5646ff588cd76adc6b4c3b6c782ae3c61e
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpace/a_workflow_input_member_the_author_did_not_approve
+    e2e_acceptance_test.go:274: oracle module raw sha256:88ff6b03befeb87630b7e34611ec34455b7f82cda83828757836301f96f408eb executed sha256:df0ba46d533da4484c1ea183a3210a5646ff588cd76adc6b4c3b6c782ae3c61e
+--- PASS: TestComposedE2E_FullAcceptanceNetworkSpace (38.10s)
+    --- PASS: TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT (4.87s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/no_primitive_release (0.02s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/no_primitive_release_policy (0.02s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/a_grammar_file_changed_by_one_byte (0.02s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/a_grammar_file_missing (0.02s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/the_published_record_under_the_synthetic_trust (0.03s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/no_materialisation_trust (0.01s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/another_authored_document (0.01s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/no_release_policy (0.02s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/no_pinned_step_text (0.02s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/no_accepted_send_policy (0.03s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/no_accepted_evaluator_policy (0.01s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpace/CONFORMANT/no_evidence (0.00s)
+    --- PASS: TestComposedE2E_FullAcceptanceNetworkSpace/DRIFT (4.63s)
+    --- PASS: TestComposedE2E_FullAcceptanceNetworkSpace/defined_tags_held (4.17s)
+    --- PASS: TestComposedE2E_FullAcceptanceNetworkSpace/defined_tags_not_observed (4.16s)
+    --- PASS: TestComposedE2E_FullAcceptanceNetworkSpace/the_published_schema_release,_which_the_synthetic_trust_does_not_admit (4.69s)
+    --- PASS: TestComposedE2E_FullAcceptanceNetworkSpace/a_correspondence_the_manifest_does_not_name (4.59s)
+    --- PASS: TestComposedE2E_FullAcceptanceNetworkSpace/a_workflow_input_member_the_author_did_not_approve (4.62s)
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT
+    e2e_acceptance_test.go:138: oracle module raw sha256:88ff6b03befeb87630b7e34611ec34455b7f82cda83828757836301f96f408eb executed sha256:df0ba46d533da4484c1ea183a3210a5646ff588cd76adc6b4c3b6c782ae3c61e
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/no_primitive_release
+    e2e_acceptance_test.go:233: no primitive release: grammar_release_identity NO_PRIMITIVE_RELEASE, acceptance ACCEPTED, full NOT_ACCEPTED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/no_primitive_release_policy
+    e2e_acceptance_test.go:233: no primitive release policy: grammar_release_identity NO_PRIMITIVE_RELEASE_POLICY, acceptance ACCEPTED, full NOT_ACCEPTED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/a_grammar_file_changed_by_one_byte
+    e2e_acceptance_test.go:233: a grammar file changed by one byte: grammar_release_identity GRAMMAR_FILES_MISMATCH, acceptance ACCEPTED, full NOT_ACCEPTED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/a_grammar_file_missing
+    e2e_acceptance_test.go:233: a grammar file missing: grammar_release_identity GRAMMAR_FILES_MISMATCH, acceptance ACCEPTED, full NOT_ACCEPTED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/the_published_record_under_the_synthetic_trust
+    e2e_acceptance_test.go:233: the published record under the synthetic trust: grammar_release_identity PRIMITIVE_RELEASE_REFUSED, acceptance ACCEPTED, full NOT_ACCEPTED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/no_materialisation_trust
+    e2e_acceptance_test.go:233: no materialisation trust: intent_origin NO_MATERIALIZATION_TRUST, acceptance ACCEPTED, full NOT_ACCEPTED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/another_authored_document
+    e2e_acceptance_test.go:233: another authored document: forms_materialization DOCUMENT_MISMATCH, acceptance ACCEPTED, full NOT_ACCEPTED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/no_release_policy
+    e2e_acceptance_test.go:233: no release policy: schema_release_admission NO_RELEASE_POLICY, acceptance ACCEPTED, full NOT_ACCEPTED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/no_pinned_step_text
+    e2e_acceptance_test.go:233: no pinned step text: step_input_composition STEP_TEXT_NOT_PINNED, acceptance ACCEPTED, full NOT_ACCEPTED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/no_accepted_send_policy
+    e2e_acceptance_test.go:233: no accepted send policy: observation_response_binding SEND_POLICY_NOT_PINNED, acceptance ACCEPTED, full NOT_ACCEPTED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/no_accepted_evaluator_policy
+    e2e_acceptance_test.go:233: no accepted evaluator policy: evaluator_authorization EVIDENCE_NOT_VERIFIED, acceptance NOT_EVALUATED, full NOT_EVALUATED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/no_evidence
+    e2e_acceptance_test.go:233: no evidence: proof_chain_integrity EVIDENCE_NOT_VERIFIED, acceptance NOT_EVALUATED, full NOT_EVALUATED
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/DRIFT
+    e2e_acceptance_test.go:138: oracle module raw sha256:88ff6b03befeb87630b7e34611ec34455b7f82cda83828757836301f96f408eb executed sha256:df0ba46d533da4484c1ea183a3210a5646ff588cd76adc6b4c3b6c782ae3c61e
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/defined_tags_held
+    e2e_acceptance_test.go:177: oracle module raw sha256:88ff6b03befeb87630b7e34611ec34455b7f82cda83828757836301f96f408eb executed sha256:df0ba46d533da4484c1ea183a3210a5646ff588cd76adc6b4c3b6c782ae3c61e
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/defined_tags_not_observed
+    e2e_acceptance_test.go:177: oracle module raw sha256:88ff6b03befeb87630b7e34611ec34455b7f82cda83828757836301f96f408eb executed sha256:df0ba46d533da4484c1ea183a3210a5646ff588cd76adc6b4c3b6c782ae3c61e
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/the_published_schema_release,_which_the_synthetic_trust_does_not_admit
+    e2e_acceptance_test.go:274: oracle module raw sha256:88ff6b03befeb87630b7e34611ec34455b7f82cda83828757836301f96f408eb executed sha256:df0ba46d533da4484c1ea183a3210a5646ff588cd76adc6b4c3b6c782ae3c61e
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/a_correspondence_the_manifest_does_not_name
+    e2e_acceptance_test.go:274: oracle module raw sha256:88ff6b03befeb87630b7e34611ec34455b7f82cda83828757836301f96f408eb executed sha256:df0ba46d533da4484c1ea183a3210a5646ff588cd76adc6b4c3b6c782ae3c61e
+=== RUN   TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/a_workflow_input_member_the_author_did_not_approve
+    e2e_acceptance_test.go:274: oracle module raw sha256:88ff6b03befeb87630b7e34611ec34455b7f82cda83828757836301f96f408eb executed sha256:df0ba46d533da4484c1ea183a3210a5646ff588cd76adc6b4c3b6c782ae3c61e
+--- PASS: TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud (31.99s)
+    --- PASS: TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT (4.83s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/no_primitive_release (0.02s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/no_primitive_release_policy (0.02s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/a_grammar_file_changed_by_one_byte (0.02s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/a_grammar_file_missing (0.02s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/the_published_record_under_the_synthetic_trust (0.03s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/no_materialisation_trust (0.01s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/another_authored_document (0.01s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/no_release_policy (0.03s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/no_pinned_step_text (0.03s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/no_accepted_send_policy (0.03s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/no_accepted_evaluator_policy (0.01s)
+        --- PASS: TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/CONFORMANT/no_evidence (0.00s)
+    --- PASS: TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/DRIFT (4.63s)
+    --- PASS: TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/defined_tags_held (4.15s)
+    --- PASS: TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/defined_tags_not_observed (4.16s)
+    --- PASS: TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/the_published_schema_release,_which_the_synthetic_trust_does_not_admit (4.70s)
+    --- PASS: TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/a_correspondence_the_manifest_does_not_name (4.68s)
+    --- PASS: TestComposedE2E_FullAcceptanceNetworkSpaceOracleCloud/a_workflow_input_member_the_author_did_not_approve (4.65s)
+=== RUN   TestWP4E2E_RealEngineBindingModule
+=== RUN   TestWP4E2E_RealEngineBindingModule/CONFORMANT
+=== RUN   TestWP4E2E_RealEngineBindingModule/DRIFT
+--- PASS: TestWP4E2E_RealEngineBindingModule (4.84s)
+    --- PASS: TestWP4E2E_RealEngineBindingModule/CONFORMANT (2.31s)
+    --- PASS: TestWP4E2E_RealEngineBindingModule/DRIFT (2.33s)
+=== RUN   TestWP4E2E_RealEngineUngrantedModule
+--- PASS: TestWP4E2E_RealEngineUngrantedModule (0.35s)
+=== RUN   TestWP4E2E_RealEngineTwoExecutionsOfOneInput
+--- PASS: TestWP4E2E_RealEngineTwoExecutionsOfOneInput (4.82s)
+=== RUN   TestWP4E2E_RealEngineAnotherInputWithTheSameVerdict
+--- PASS: TestWP4E2E_RealEngineAnotherInputWithTheSameVerdict (0.03s)
+=== RUN   TestWP4E2E_RealEngineSecondBinaryNeedsAPolicyEntry
+--- PASS: TestWP4E2E_RealEngineSecondBinaryNeedsAPolicyEntry (4.74s)
+=== RUN   TestComposedE2E_RealEngineAndOracleModule
+=== RUN   TestComposedE2E_RealEngineAndOracleModule/CONFORMANT
+    e2e_composed_test.go:322: oracle module raw sha256:88ff6b03befeb87630b7e34611ec34455b7f82cda83828757836301f96f408eb executed sha256:df0ba46d533da4484c1ea183a3210a5646ff588cd76adc6b4c3b6c782ae3c61e
+=== RUN   TestComposedE2E_RealEngineAndOracleModule/DRIFT
+    e2e_composed_test.go:322: oracle module raw sha256:88ff6b03befeb87630b7e34611ec34455b7f82cda83828757836301f96f408eb executed sha256:df0ba46d533da4484c1ea183a3210a5646ff588cd76adc6b4c3b6c782ae3c61e
+=== RUN   TestComposedE2E_RealEngineAndOracleModule/mapped_CONFORMANT
+    e2e_composed_test.go:390: oracle module raw sha256:88ff6b03befeb87630b7e34611ec34455b7f82cda83828757836301f96f408eb executed sha256:df0ba46d533da4484c1ea183a3210a5646ff588cd76adc6b4c3b6c782ae3c61e
+=== RUN   TestComposedE2E_RealEngineAndOracleModule/mapped_DRIFT
+    e2e_composed_test.go:390: oracle module raw sha256:88ff6b03befeb87630b7e34611ec34455b7f82cda83828757836301f96f408eb executed sha256:df0ba46d533da4484c1ea183a3210a5646ff588cd76adc6b4c3b6c782ae3c61e
+=== RUN   TestComposedE2E_RealEngineAndOracleModule/a_member_the_author_did_not_approve_is_composed_in,_and_only_the_input_approval_stays_open
+    e2e_composed_test.go:423: oracle module raw sha256:88ff6b03befeb87630b7e34611ec34455b7f82cda83828757836301f96f408eb executed sha256:df0ba46d533da4484c1ea183a3210a5646ff588cd76adc6b4c3b6c782ae3c61e
+=== RUN   TestComposedE2E_RealEngineAndOracleModule/a_schema_altered_after_signing_is_bound_with,_and_not_admitted
+    e2e_composed_test.go:435: oracle module raw sha256:88ff6b03befeb87630b7e34611ec34455b7f82cda83828757836301f96f408eb executed sha256:df0ba46d533da4484c1ea183a3210a5646ff588cd76adc6b4c3b6c782ae3c61e
+=== RUN   TestComposedE2E_RealEngineAndOracleModule/a_number_in_the_provider's_answer_stops_the_run_before_the_evaluation
+    e2e_composed_test.go:450: oracle module raw sha256:88ff6b03befeb87630b7e34611ec34455b7f82cda83828757836301f96f408eb executed sha256:df0ba46d533da4484c1ea183a3210a5646ff588cd76adc6b4c3b6c782ae3c61e
+--- PASS: TestComposedE2E_RealEngineAndOracleModule (26.73s)
+    --- PASS: TestComposedE2E_RealEngineAndOracleModule/CONFORMANT (4.11s)
+    --- PASS: TestComposedE2E_RealEngineAndOracleModule/DRIFT (4.10s)
+    --- PASS: TestComposedE2E_RealEngineAndOracleModule/mapped_CONFORMANT (4.13s)
+    --- PASS: TestComposedE2E_RealEngineAndOracleModule/mapped_DRIFT (4.16s)
+    --- PASS: TestComposedE2E_RealEngineAndOracleModule/a_member_the_author_did_not_approve_is_composed_in,_and_only_the_input_approval_stays_open (4.07s)
+    --- PASS: TestComposedE2E_RealEngineAndOracleModule/a_schema_altered_after_signing_is_bound_with,_and_not_admitted (4.05s)
+    --- PASS: TestComposedE2E_RealEngineAndOracleModule/a_number_in_the_provider's_answer_stops_the_run_before_the_evaluation (1.91s)
+=== RUN   TestWP4E2E_RealEngineNetworkLists
+=== RUN   TestWP4E2E_RealEngineNetworkLists/an_extra_tag
+=== RUN   TestWP4E2E_RealEngineNetworkLists/empty,_observed_empty
+=== RUN   TestWP4E2E_RealEngineNetworkLists/an_intended_block_repeated
+=== RUN   TestWP4E2E_RealEngineNetworkLists/an_intended_tag_repeated
+=== RUN   TestWP4E2E_RealEngineNetworkLists/defined_tags_of_another_type
+=== RUN   TestWP4E2E_RealEngineNetworkLists/same_elements
+=== RUN   TestWP4E2E_RealEngineNetworkLists/a_missing_tag
+=== RUN   TestWP4E2E_RealEngineNetworkLists/another_tag_value
+=== RUN   TestWP4E2E_RealEngineNetworkLists/tags_not_observed
+=== RUN   TestWP4E2E_RealEngineNetworkLists/a_missing_block
+=== RUN   TestWP4E2E_RealEngineNetworkLists/the_primary_swapped
+=== RUN   TestWP4E2E_RealEngineNetworkLists/empty_intent,_extra_elements
+=== RUN   TestWP4E2E_RealEngineNetworkLists/the_primary_repeated
+=== RUN   TestWP4E2E_RealEngineNetworkLists/the_intended_primary_repeated
+=== RUN   TestWP4E2E_RealEngineNetworkLists/no_block_at_all
+=== RUN   TestWP4E2E_RealEngineNetworkLists/defined_tags_held
+=== RUN   TestWP4E2E_RealEngineNetworkLists/defined_tags_not_observed
+=== RUN   TestWP4E2E_RealEngineNetworkLists/another_order
+=== RUN   TestWP4E2E_RealEngineNetworkLists/an_extra_block
+=== RUN   TestWP4E2E_RealEngineNetworkLists/blocks_not_observed
+=== RUN   TestWP4E2E_RealEngineNetworkLists/tags_null
+=== RUN   TestWP4E2E_RealEngineNetworkLists/a_block_repeated
+=== RUN   TestWP4E2E_RealEngineNetworkLists/a_tag_value_that_is_not_a_string
+--- PASS: TestWP4E2E_RealEngineNetworkLists (0.19s)
+    --- PASS: TestWP4E2E_RealEngineNetworkLists/an_extra_tag (0.01s)
+    --- PASS: TestWP4E2E_RealEngineNetworkLists/empty,_observed_empty (0.01s)
+    --- PASS: TestWP4E2E_RealEngineNetworkLists/an_intended_block_repeated (0.00s)
+    --- PASS: TestWP4E2E_RealEngineNetworkLists/an_intended_tag_repeated (0.00s)
+    --- PASS: TestWP4E2E_RealEngineNetworkLists/defined_tags_of_another_type (0.00s)
+    --- PASS: TestWP4E2E_RealEngineNetworkLists/same_elements (0.01s)
+    --- PASS: TestWP4E2E_RealEngineNetworkLists/a_missing_tag (0.02s)
+    --- PASS: TestWP4E2E_RealEngineNetworkLists/another_tag_value (0.02s)
+    --- PASS: TestWP4E2E_RealEngineNetworkLists/tags_not_observed (0.00s)
+    --- PASS: TestWP4E2E_RealEngineNetworkLists/a_missing_block (0.02s)
+    --- PASS: TestWP4E2E_RealEngineNetworkLists/the_primary_swapped (0.02s)
+    --- PASS: TestWP4E2E_RealEngineNetworkLists/empty_intent,_extra_elements (0.01s)
+    --- PASS: TestWP4E2E_RealEngineNetworkLists/the_primary_repeated (0.00s)
+    --- PASS: TestWP4E2E_RealEngineNetworkLists/the_intended_primary_repeated (0.00s)
+    --- PASS: TestWP4E2E_RealEngineNetworkLists/no_block_at_all (0.00s)
+    --- PASS: TestWP4E2E_RealEngineNetworkLists/defined_tags_held (0.00s)
+    --- PASS: TestWP4E2E_RealEngineNetworkLists/defined_tags_not_observed (0.00s)
+    --- PASS: TestWP4E2E_RealEngineNetworkLists/another_order (0.02s)
+    --- PASS: TestWP4E2E_RealEngineNetworkLists/an_extra_block (0.01s)
+    --- PASS: TestWP4E2E_RealEngineNetworkLists/blocks_not_observed (0.00s)
+    --- PASS: TestWP4E2E_RealEngineNetworkLists/tags_null (0.00s)
+    --- PASS: TestWP4E2E_RealEngineNetworkLists/a_block_repeated (0.00s)
+    --- PASS: TestWP4E2E_RealEngineNetworkLists/a_tag_value_that_is_not_a_string (0.00s)
+=== RUN   TestWP4E2E_RealEngineNetworkBindingModule
+--- PASS: TestWP4E2E_RealEngineNetworkBindingModule (3.10s)
+=== RUN   TestWP4E2E_RealEngineObservationOrigin
+=== RUN   TestWP4E2E_RealEngineObservationOrigin/the_observation_of_the_recorded_response_is_established
+=== RUN   TestWP4E2E_RealEngineObservationOrigin/a_guest_that_states_another_observation_than_the_provider_answered_is_not_established
+=== RUN   TestWP4E2E_RealEngineObservationOrigin/a_repeated_key_in_the_provider's_answer_is_not_established
+--- PASS: TestWP4E2E_RealEngineObservationOrigin (7.14s)
+    --- PASS: TestWP4E2E_RealEngineObservationOrigin/the_observation_of_the_recorded_response_is_established (2.30s)
+    --- PASS: TestWP4E2E_RealEngineObservationOrigin/a_guest_that_states_another_observation_than_the_provider_answered_is_not_established (2.33s)
+    --- PASS: TestWP4E2E_RealEngineObservationOrigin/a_repeated_key_in_the_provider's_answer_is_not_established (2.32s)
+PASS
+ok  	centralrelay/cmd/relay	122.056s
+=== RUN   TestTheRecordOfARealEvaluationVerifies
+--- PASS: TestTheRecordOfARealEvaluationVerifies (0.04s)
+PASS
+ok  	centralrelay/pkg/boundrecord	0.041s

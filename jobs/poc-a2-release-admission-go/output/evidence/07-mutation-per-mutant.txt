@@ -1,0 +1,203 @@
+##### ./pkg/releaseadmission
+Starting...
+Gathering coverage... done in 757.734361ms
+      KILLED ARITHMETIC_BASE at canonical.go:26:19
+      KILLED CONDITIONALS_NEGATION at canonical.go:22:39
+      KILLED CONDITIONALS_BOUNDARY at canonical.go:63:9
+      KILLED CONDITIONALS_NEGATION at canonical.go:47:9
+      KILLED CONDITIONALS_NEGATION at canonical.go:50:40
+      KILLED CONDITIONALS_BOUNDARY at canonical.go:47:9
+      KILLED CONDITIONALS_NEGATION at canonical.go:68:43
+      KILLED ARITHMETIC_BASE at crypto.go:30:131
+      KILLED ARITHMETIC_BASE at crypto.go:30:137
+      KILLED CONDITIONALS_NEGATION at canonical.go:63:9
+      KILLED ARITHMETIC_BASE at crypto.go:30:113
+      KILLED ARITHMETIC_BASE at crypto.go:30:84
+      KILLED ARITHMETIC_BASE at crypto.go:30:105
+      KILLED ARITHMETIC_BASE at crypto.go:30:77
+      KILLED ARITHMETIC_BASE at crypto.go:36:19
+      KILLED ARITHMETIC_BASE at crypto.go:30:65
+      KILLED ARITHMETIC_BASE at crypto.go:30:48
+      KILLED CONDITIONALS_BOUNDARY at canonical.go:90:8
+      KILLED CONDITIONALS_NEGATION at canonical.go:90:8
+ NOT COVERED ARITHMETIC_BASE at releaseadmission.go:41:11
+      KILLED CONDITIONALS_NEGATION at crypto.go:46:16
+      KILLED CONDITIONALS_NEGATION at crypto.go:50:9
+      KILLED CONDITIONALS_NEGATION at crypto.go:62:24
+      KILLED CONDITIONALS_NEGATION at crypto.go:56:20
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:95:16
+      KILLED CONDITIONALS_NEGATION at crypto.go:56:47
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:103:32
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:134:81
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:138:44
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:142:72
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:142:46
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:142:20
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:145:12
+      KILLED CONDITIONALS_BOUNDARY at releaseadmission.go:155:52
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:155:52
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:160:39
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:177:17
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:175:12
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:179:17
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:190:48
+      KILLED CONDITIONALS_BOUNDARY at releaseadmission.go:210:24
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:210:24
+      KILLED INCREMENT_DECREMENT at releaseadmission.go:210:47
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:217:41
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:222:11
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:217:84
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:257:10
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:236:10
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:260:49
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:270:10
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:270:25
+      KILLED CONDITIONALS_BOUNDARY at releaseadmission.go:279:21
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:279:21
+      KILLED CONDITIONALS_BOUNDARY at releaseadmission.go:289:10
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:288:26
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:289:10
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:292:10
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:299:9
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:292:42
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:295:16
+      KILLED CONDITIONALS_BOUNDARY at releaseadmission.go:295:16
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:299:25
+      KILLED ARITHMETIC_BASE at releaseadmission.go:309:25
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:299:56
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:308:13
+      KILLED INVERT_NEGATIVES at releaseadmission.go:312:24
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:315:8
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:315:23
+      KILLED ARITHMETIC_BASE at releaseadmission.go:312:24
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:318:43
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:322:12
+      KILLED CONDITIONALS_BOUNDARY at releaseadmission.go:318:43
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:391:16
+      KILLED CONDITIONALS_BOUNDARY at releaseadmission.go:404:28
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:404:28
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:422:9
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:444:8
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:434:8
+      KILLED INCREMENT_DECREMENT at releaseadmission.go:423:6
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:513:9
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:513:21
+      KILLED ARITHMETIC_BASE at releaseadmission.go:528:19
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:516:15
+      KILLED CONDITIONALS_BOUNDARY at releaseadmission.go:516:15
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:537:28
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:548:19
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:542:8
+      KILLED INVERT_NEGATIVES at releaseadmission.go:548:58
+      KILLED ARITHMETIC_BASE at releaseadmission.go:548:58
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:551:29
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:551:14
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:576:9
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:555:10
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:564:11
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:585:15
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:603:13
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:603:31
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:607:8
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:614:16
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:638:9
+ NOT COVERED ARITHMETIC_BASE at strictyaml.go:32:57
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:638:29
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:638:39
+      KILLED CONDITIONALS_BOUNDARY at releaseadmission.go:641:18
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:641:18
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:63:12
+      KILLED CONDITIONALS_NEGATION at releaseadmission.go:644:23
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:66:14
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:69:30
+      KILLED CONDITIONALS_BOUNDARY at strictyaml.go:81:17
+      KILLED ARITHMETIC_BASE at strictyaml.go:82:37
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:75:37
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:81:17
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:102:27
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:83:37
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:86:14
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:92:37
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:131:11
+      KILLED CONDITIONALS_BOUNDARY at strictyaml.go:139:17
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:110:15
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:139:17
+      KILLED ARITHMETIC_BASE at strictyaml.go:140:37
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:141:14
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:152:38
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:145:11
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:178:15
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:165:35
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:178:57
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:178:86
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:173:10
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:182:37
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:186:16
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:187:34
+      KILLED CONDITIONALS_BOUNDARY at strictyaml.go:186:16
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:192:10
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:196:9
+      KILLED CONDITIONALS_NEGATION at strictyaml.go:187:64
+      KILLED ARITHMETIC_BASE at strictyaml.go:188:24
+
+Mutation testing completed in 24 seconds 247 milliseconds
+Killed: 136, Lived: 0, Not covered: 2
+Timed out: 0, Not viable: 0, Skipped: 0
+Test efficacy: 100.00%
+Mutator coverage: 98.55%
+##### ./pkg/trustbundle
+Starting...
+Gathering coverage... done in 564.827341ms
+ NOT COVERED ARITHMETIC_BASE at trustbundle.go:58:24
+      KILLED ARITHMETIC_BASE at trustbundle.go:83:55
+      KILLED ARITHMETIC_BASE at trustbundle.go:173:19
+      KILLED ARITHMETIC_BASE at trustbundle.go:83:48
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:189:41
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:185:51
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:182:9
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:192:12
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:196:9
+      KILLED INCREMENT_DECREMENT at trustbundle.go:227:9
+      KILLED CONDITIONALS_BOUNDARY at trustbundle.go:230:11
+      KILLED CONDITIONALS_BOUNDARY at trustbundle.go:252:15
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:230:11
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:252:15
+      KILLED CONDITIONALS_BOUNDARY at trustbundle.go:255:15
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:255:15
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:258:61
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:258:74
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:258:15
+      KILLED CONDITIONALS_BOUNDARY at trustbundle.go:264:16
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:264:16
+      KILLED CONDITIONALS_BOUNDARY at trustbundle.go:264:39
+      KILLED ARITHMETIC_BASE at trustbundle.go:273:17
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:264:39
+      KILLED CONDITIONALS_BOUNDARY at trustbundle.go:272:12
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:272:12
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:291:9
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:294:51
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:298:43
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:301:29
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:301:56
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:301:23
+      KILLED CONDITIONALS_BOUNDARY at trustbundle.go:301:84
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:301:84
+      KILLED CONDITIONALS_BOUNDARY at trustbundle.go:310:17
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:310:17
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:316:9
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:324:36
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:320:9
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:328:31
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:332:29
+      KILLED ARITHMETIC_BASE at trustbundle.go:365:33
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:339:45
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:335:45
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:348:9
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:366:9
+      KILLED CONDITIONALS_NEGATION at trustbundle.go:369:77
+
+Mutation testing completed in 6 seconds 711 milliseconds
+Killed: 46, Lived: 0, Not covered: 1
+Timed out: 0, Not viable: 0, Skipped: 0
+Test efficacy: 100.00%
+Mutator coverage: 97.87%

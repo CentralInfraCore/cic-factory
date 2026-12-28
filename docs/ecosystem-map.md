@@ -5,11 +5,30 @@ Forrás: `jobs/map-private-source`, `jobs/deep-inspect-private-repos` output-ok 
 
 ---
 
+## Mért állapot (2026-12-05)
+
+Négy szint külön állítás: **repóban megvalósított** (a kód létezik), **ágba integrált** (melyik ágon), **publikált
+release-ben elérhető**, **integrációs méréssel igazolt**. A lenti mérés a
+[technológiai PoC baseline](poc-baseline-2026-12-05/README.md): szintetikus bizalom, stub szolgáltató, négy leképezett
+mező, külső fél még nem reprodukálta. Egyik sor sem production-állítás.
+
+| Komponens | Ágba integrált | Publikált release | Integrációs méréssel igazolt (pin) |
+|---|---|---|---|
+| CIC_Relay | `main` | nincs GitHub Release | binding, 12 kötelező claim, `o1verify` 10 (`c823610`) |
+| cic-primitive-engine | `main` | nincs GitHub Release | evaluator, forrásból építve (`109d3e2`) |
+| cic-primitive-forms | `main`: P1–P4 első egységek, P5-1–3 (fixture receipt), keyed listák | nincs | materializáció és keyed receipt újraszámolása (`f128017`) |
+| cic-module-oracle-cloud | **`devel`**; a `main` elmarad (2026-12-05-én 79 commit) | a mért lánc nem release-t, hanem commitot pinel | megfigyelési út, committed WASM (`a59e0fc`) |
+| cic-primitives | `devel`; a `main` elmarad | `primitives/@v0.2.1` tag, envelope 3 | grammar-fájlok és release-rekord, szintetikus trust alatt |
+| cic-schema-registry | `main` | fájlonként aláírt rekordok; elfogadott bizalmi horgony szerinti admisszió nincs (HOLD) | a két NetworkSpace séma (`9560122`) |
+| cic-factory-core | `main` | `core/@` tagek (`core/@v0.5.0`-ig); GitHub Release és stabilitási szerződés nincs | nem része a baseline mérésnek |
+
+---
+
 ## Repo áttekintés
 
 | ID | Helyi path | Remote | Szerep |
 |---|---|---|---|
-| `cic-relay` | `${CIC_RELAY_PATH}` | `CIC_Relay.git` | Runtime végrehajtó (Go 1.24) |
+| `cic-relay` | `${CIC_RELAY_PATH}` | `CIC_Relay.git` | Runtime végrehajtó (Go 1.26), kötési és elfogadási lánc, önálló verifier (`o1verify`) |
 | `cic-schemas` | `.../CIC-Schemas` | `CIC_Schemas.git` | Schema compiler + Vault signing (Python) |
 | `cic-schemas/postgresql` | `.../schemas/postgresql` | `CIC_Schemas.git` (branch: postgresql) | PostgreSQL schema példa + signed release |
 | `cic-schemas/template` | `.../schemas/template` | `CIC_Schemas.git` (branch: template) | Meta-schema sablon |
@@ -22,9 +41,9 @@ Forrás: `jobs/map-private-source`, `jobs/deep-inspect-private-repos` output-ok 
 | `cic-network` | *(archivált)* | `cic-network.git` | **Archivált 2026-09-09** — tartalma migrálva: `cic-schema-registry/general/network/` |
 | `cic-storage` | *(archivált)* | `cic-storage.git` | **Archivált 2026-09-09** — tartalma migrálva: `cic-schema-registry/general/storage/` |
 | `cic-yang` | *(archivált)* | `cic-yang.git` | **Archivált 2026-09-09** — tartalma migrálva: `cic-schema-registry/standards/yang/` |
-| `cic-primitive-forms` | `.../CentralInfraCore/cic-primitive-forms` | `cic-primitive-forms.git` | Séma-vezérelt primitív-feldolgozó könyvtár (Rust + Go, egy közös corpus). **Állapot (2026-10-22):** P0–P2 kész (parse, emit, séma-kötött validáció, `expand`/`collapse`); P3-ból az egységek 1–3 mergelve (`policy_surface`, Role és alapértékek, `normalize`/`denormalize`, az érték eredetével); a `PolicyResolution` terv (#50), kód nincs; diff/patch, referencia-feloldás és materializáció nincs elkezdve. Nem hoz jogosultsági döntést, nem második engine |
+| `cic-primitive-forms` | `.../CentralInfraCore/cic-primitive-forms` | `cic-primitive-forms.git` | Séma-vezérelt primitív-feldolgozó könyvtár (Rust + Go, közös corpus); materializáció és fixture receipt. Nem hoz jogosultsági döntést, nem második engine |
 | `cic-primitive-engine` | `.../CentralInfraCore/cic-primitive-engine` | `cic-primitive-engine.git` | Conformance, drift, digest és receipt-ellenőrzés (Rust + Go); a Forms eredményét nem értelmezi újra |
-| `cic-module-oracle-cloud` | `.../CentralInfraCore/cic-module-oracle-cloud` | `cic-module-oracle-cloud.git` | OCI provider-modul (WASM); a read-only observed-state normalizálás implementált, az `Observe`-ba nincs bekötve (scaffold) |
+| `cic-module-oracle-cloud` | `.../CentralInfraCore/cic-module-oracle-cloud` | `cic-module-oracle-cloud.git` | OCI provider-modul (WASM); a képesség a `devel` ágon él |
 | `base-repo` | `.../base` | `base-repo.git` | Sablon repo: Makefile, CI, docs struktúra |
 | `ois-github` | `.../OpenIntentSign/github` | `OpenIntentSign/.github.git` | OIS trust modell spec (nem implementáció) |
 | `cic-factory` | `${CIC_WORKDIR}` | `cic-factory.git` | Agent factory (ez a repo) |

@@ -1,0 +1,47 @@
+### AC-A2-03 — A1 authority
+pkg/releaseadmission/releaseadmission_test.go:280:	assert.Equal(t, "INVALID_ISSUER", validateRecord(rec(t, func(m doc) { m["issuer"] = doc{"key": "k-other"} }), issuerK))
+pkg/releaseadmission/releaseadmission_test.go:361:	assert.Equal(t, "INVALID_ISSUER", checkChain([]any{rec(t, func(m doc) { m["issuer"] = doc{"key": "x"} })}, issuerK))
+pkg/releaseadmission/crypto_test.go:111:		"signer id is not the key": {func(in *Input) { in.Artifact.Signatures[0].Signer = counter.id }, "SIGNER_NOT_AUTHORIZED"},
+pkg/releaseadmission/crypto_test.go:117:		"a valid signature by a key the bundle does not authorise": {func(in *Input) { in.Artifact.Signatures[0] = stranger.signature("artifact:sign", art) }, "SIGNER_NOT_AUTHORIZED"},
+pkg/releaseadmission/crypto_test.go:120:		"chain not ending at an anchor": {func(in *Input) { in.Artifact.Signatures[0].Chain = []string{"leaf", "root-EMBEDDED"} }, "UNTRUSTED_ANCHOR"},
+pkg/releaseadmission/crypto_test.go:134:func TestTheAuthorityOfAKeyComesFromTheBundleNotFromTheKey(t *testing.T) {
+
+### AC-A2-04 — A3 replay / fork / stale boundaries
+324:	assert.Equal(t, "NOT_YET_VALID", check(mut(func(h doc) { h["issued_at"] = "2026-12-05T12:06:00Z" }), State{}, pol))
+325:	assert.Equal(t, "OK", check(mut(func(h doc) { h["issued_at"] = "2026-12-05T12:05:00Z" }), State{}, pol), "inside the skew")
+326:	assert.Equal(t, "STALE_EXPIRED", check(mut(func(h doc) { h["valid_until"] = "2026-12-05T11:59:59Z" }), State{}, pol))
+327:	assert.Equal(t, "OK", check(mut(func(h doc) { h["valid_until"] = "2026-12-05T12:00:00Z" }), State{}, pol), "valid until now, inclusive")
+328:	assert.Equal(t, "STALE_AGE", check(goodHead(t, records), State{}, Policy{MaxAge: 5*time.Hour + 59*time.Minute, MinimumHeadSequence: 5}))
+329:	assert.Equal(t, "OK", check(goodHead(t, records), State{}, Policy{MaxAge: 6 * time.Hour, MinimumHeadSequence: 5}), "exactly the maximum age")
+331:	assert.Equal(t, "REPLAY", check(goodHead(t, records), State{HighWaterSequence: 10, HighWaterRoot: "x"}, pol))
+332:	assert.Equal(t, "FORK", check(goodHead(t, records), State{HighWaterSequence: 9, HighWaterRoot: "sha256:" + strings.Repeat("1", 64)}, pol))
+337:	assert.Equal(t, "OK", check(goodHead(t, records), State{}, Policy{MaxAge: pol.MaxAge, MinimumHeadSequence: 9}), "exactly the minimum")
+375:	assert.Equal(t, "FAIL_CLOSED:REPLAY", Applicability("s", cd, HeadResult{Code: "REPLAY"}, nil))
+465:	assert.Equal(t, "OK", bundleClaim(b, Operator{PinnedBundleDigest: pin, MinimumBundleVersion: 5}), "exactly the minimum")
+
+### AC-A2-05 — multiple failures, every claim evaluated
+209:		assert.Equal(t, all, res.Admitted, c["id"], "admitted only if every claim is OK")
+212:			assert.Equal(t, first, res.Code, c["id"], "the code is the highest-priority failing claim")
+214:		assert.Len(t, res.Claims, len(ClaimOrder), c["id"], "every claim is evaluated, even after an earlier failure")
+
+### AC-A2-06 — the bundle does not authenticate itself / pinned digest
+pkg/releaseadmission/crypto_test.go:70:		Verifier: CryptoVerifier{}, Schema: "network-space", Head: head, Bundle: b, Operator: Operator{PinnedBundleDigest: pin, MinimumBundleVersion: 4},
+pkg/releaseadmission/crypto_test.go:142:	in.Operator.PinnedBundleDigest, _ = b.Digest()
+pkg/releaseadmission/crypto_test.go:206:		in.Operator.PinnedBundleDigest, _ = b.Digest()
+pkg/releaseadmission/crypto_test.go:217:	in2.Operator.PinnedBundleDigest, _ = bOne.Digest()
+pkg/trustbundle/trustbundle_test.go:102:func TestNotPinned(t *testing.T) {
+pkg/trustbundle/trustbundle_test.go:104:	assert.Equal(t, CodeNotPinned, code(t, other, pol(good), State{}), "a different bundle, even a valid and newer one")
+pkg/trustbundle/trustbundle_test.go:105:	assert.Equal(t, CodeNotPinned, code(t, good, Policy{}, State{}), "no pin configured is not 'accept anything'")
+pkg/trustbundle/trustbundle_test.go:106:	assert.Equal(t, CodeNotPinned, code(t, good, Policy{PinnedDigest: "sha256:XYZ"}, State{}), "a malformed pin")
+pkg/trustbundle/trustbundle_test.go:107:	assert.Equal(t, CodeNotPinned, code(t, good, Policy{PinnedDigest: strings.ToUpper(Digest([]byte(good)))}, State{}))
+pkg/trustbundle/trustbundle_test.go:111:func TestAnUnpinnedBundleIsNotParsed(t *testing.T) {
+pkg/trustbundle/trustbundle_test.go:112:	assert.Equal(t, CodeNotPinned, code(t, `not json at all`, pol(good), State{}))
+pkg/trustbundle/trustbundle_test.go:113:	assert.Equal(t, CodeNotPinned, code(t, `{"kind":"CICTrustBundle","bundle_version":1}`, pol(good), State{}))
+pkg/releaseadmission/releaseadmission_test.go:379:func TestBundleParsingAndTheNilBundle(t *testing.T) {
+pkg/releaseadmission/releaseadmission_test.go:413:	assert.Equal(t, "BUNDLE_NOT_PINNED", res.Code, "no bundle at all is not a bundle that vouches for itself")
+pkg/releaseadmission/releaseadmission_test.go:460:func TestBundleVersionBoundary(t *testing.T) {
+pkg/releaseadmission/releaseadmission_test.go:465:	assert.Equal(t, "OK", bundleClaim(b, Operator{PinnedBundleDigest: pin, MinimumBundleVersion: 5}), "exactly the minimum")
+pkg/releaseadmission/releaseadmission_test.go:466:	assert.Equal(t, "OK", bundleClaim(b, Operator{PinnedBundleDigest: pin, MinimumBundleVersion: 4}))
+pkg/releaseadmission/releaseadmission_test.go:467:	assert.Equal(t, "BUNDLE_STALE", bundleClaim(b, Operator{PinnedBundleDigest: pin, MinimumBundleVersion: 6}))
+pkg/releaseadmission/releaseadmission_test.go:468:	assert.Equal(t, "BUNDLE_NOT_PINNED", bundleClaim(b, Operator{PinnedBundleDigest: "sha256:" + strings.Repeat("0", 64), MinimumBundleVersion: 1}), "not pinned wins over any version")
+pkg/releaseadmission/releaseadmission_test.go:469:	assert.Equal(t, "BUNDLE_NOT_PINNED", bundleClaim(b, Operator{}))
