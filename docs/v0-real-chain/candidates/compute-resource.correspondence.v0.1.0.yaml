@@ -1,0 +1,23 @@
+metadata:
+  name: ComputeResourceOracleCloudCorrespondence
+  version: v0.1.0
+  description: >
+    ComputeResourceOracleCloud v0.1.0 to OCI core.Instance (cic-provider-correspondence/4). The units of cpu_cores, memory_mb and disk_gb against the real OCI answer are not measured, so no unit statement is made: those fields are declared unprovable (not-reported) and never compared. The original schema network_interfaces member is not mapped (a named gap). Signed locally, not published.
+  owner: Gabor Zoltan Sinko
+spec:
+  kind: ProviderCorrespondence
+  contract: cic-provider-correspondence/4
+  source:
+    schema: cic:compute:ComputeResourceOracleCloud
+    version: v0.1.0
+  target:
+    representation: oci:core:Instance
+    observed_kind: cic:compute:instance
+  fields:
+    - {source: cpu_cores, operation: unprovable, reason: not-reported}
+    - {source: memory_mb, operation: unprovable, reason: not-reported}
+    - {source: disk_gb, operation: unprovable, reason: not-reported}
+    - {source: spot, operation: unprovable, reason: not-reported}
+    - {source: os_image, target: sourceDetails, operation: nested, path: [imageId]}
+    - {source: availability_zone, target: availabilityDomain, operation: direct}
+    - {source: tags, target: freeformTags, operation: map-records, require_empty: [definedTags]}

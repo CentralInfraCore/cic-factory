@@ -1,0 +1,20 @@
+metadata:
+  name: SubnetOracleCloudCorrespondence
+  version: v0.1.0
+  description: >
+    SubnetOracleCloud v0.1.0 to OCI core.Subnet in the closed form the Relay reads (cic-provider-correspondence/3). Configuration fields only, all unit-free. Signed locally, not published.
+  owner: Gabor Zoltan Sinko
+spec:
+  kind: ProviderCorrespondence
+  contract: cic-provider-correspondence/3
+  source:
+    schema: cic:network:SubnetOracleCloud
+    version: v0.1.0
+  target:
+    representation: oci:core:Subnet
+    observed_kind: cic:network:subnet
+  fields:
+    - {source: network_space_ref, target: vcnId, operation: reference, parent: "cic:network:NetworkSpace"}
+    - {source: cidr_block, target: cidrBlock, operation: direct}
+    - {source: public_access, target: prohibitPublicIpOnVnic, operation: invert}
+    - {source: tags, target: freeformTags, operation: map-records, require_empty: [definedTags]}

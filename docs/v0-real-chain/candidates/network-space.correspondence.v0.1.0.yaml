@@ -1,0 +1,21 @@
+metadata:
+  name: NetworkSpaceOracleCloudCorrespondence
+  version: v0.1.0
+  description: >
+    NetworkSpaceOracleCloud v0.1.0 to OCI core.Vcn in the closed form the Relay reads
+    (cic-provider-correspondence/2). Configuration fields only; the same mapping the PoC used. Signed locally, not published.
+  owner: Gabor Zoltan Sinko
+spec:
+  kind: ProviderCorrespondence
+  contract: cic-provider-correspondence/2
+  source:
+    schema: cic:network:NetworkSpaceOracleCloud
+    version: v0.1.0
+  target:
+    representation: oci:core:Vcn
+    observed_kind: cic:network:vcn
+  fields:
+    - {source: cidr_block, target: cidrBlocks, operation: first-element}
+    - {source: secondary_cidr_blocks, target: cidrBlocks, operation: rest-records}
+    - {source: dns_label, target: dnsLabel, operation: direct}
+    - {source: tags, target: freeformTags, operation: map-records, require_empty: [definedTags]}
