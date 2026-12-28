@@ -1,4 +1,6 @@
-# v0 valódi OCI PoC — végleges, alkalmazható IAM-policy lista (2026-12-28)
+# v0 valódi OCI PoC — végleges, alkalmazható IAM-policy lista (2026-12-28, v2)
+
+**v2: az A. és B. szakasz szövege helyett a `docs/v0-oci-iam/writer.json` (12 statement, sha256 `aae2293e…ca45`) és az `observer.json` (5 statement, sha256 `a8954ea8…ee97`) az érvényes, közvetlenül a CLI `--statements file://` bemenete.** A v2 javítások a lap alján.
 
 Állapot: **előkészített szöveg, nem alkalmazva.** Az IAM létrehozását és az író identitás kulcskezelését a tulajdonos végzi; én IAM-et nem módosítok, OCI-írást nem végzek. A futtatási terv elfogadva (A1.Flex, 1 OCPU, 6 GB, 50 GB boot, `docs/v0-oci-vegleges-futtatasi-terv-2026-12-28.md`).
 
@@ -42,3 +44,9 @@ A policy-t a meglévő `cic-m1-inspect-vcns` mintájára tenancy szinten, `in co
 2. Megfigyelő: a saját kulcsával `get vcn`, `list subnets`, `list instances`, `list vnic-attachments` olvasások — a Subnet/Instance listák üresek, hibamentesek.
 3. Író: **olvasó** próba a saját kulcsával (`get vcn`), írás nincs; a negatív próba (pl. VCN törlése) **nem fut**, mert az írás.
 4. Kimenet: a végleges futtatási pin (policy-digest, terv-digest, image, intent, kulcs-ujjlenyomatok), majd az írási GO-kérés.
+
+## v2 javítások (a tulajdonos észrevétele + kódellenőrzés)
+**F-04 függőségvédelem — mit olvas valójában** (`docs/design/specs/dependents-reads.md`, Oracle-modul `88f8f105`): VCN-nél `GET subnets?vcnId=`, **Subnetnél `GET privateIps?subnetId=`**, **Instance-nál `GET volumeAttachments?instanceId=`**. Jogosultság (Oracle policy reference): `ListPrivateIps` = `PRIVATE_IP_READ`; `ListVolumeAttachments` = `VOLUME_ATTACHMENT_INSPECT` + `VOLUME_INSPECT` + `INSTANCE_INSPECT`; `ListVnicAttachments` = `VNIC_ATTACHMENT_READ` (+ `INSTANCE_INSPECT`); `ListInstances`/`GetInstance` = `INSTANCE_READ`. Hogy az éles futásban a host-olvasásokat melyik kulcs írja alá (az exportált `hostsign.json` az `list_*` olvasásokat az író kulcshoz sorolja, az F-04 olvasásokat nem nevezi), a kódból nem dönthető el, ezért **mindkét csoport megkapja** ezeket az olvasási jogokat (nem szélesít írást). A D. lépés olvasó próbái megmutatják.
+**Instance törlése csatolt kötettel:** `TerminateInstance` = `INSTANCE_DELETE` + `VNIC_DELETE` + `SUBNET_DETACH`, és ha kötet csatolt: `VOLUME_ATTACHMENT_DELETE` + `VOLUME_WRITE` + `INSTANCE_DETACH_VOLUME`. Ezek bekerültek az íróhoz (szűkítve). A PoC-ban blokk-kötet nem csatolódik; a boot volume csatolása számít-e ide, a doksi nem mondja, ezért a jog megvan.
+**Boot volume takarítás:** az Oracle-modul **nem kéri explicit** a boot volume törlését (a `module/` forrásban nincs `preserveBootVolume` sem, a terminate kérés a modul `ProposeDeleteInstance`-éből jön paraméter nélkül); a provider alapértelmezése érvényes (az OCI API szerint `preserveBootVolume` alapértéke hamis, vagyis a boot volume törlődik: **dokumentáció szerinti, nem mért**). Ha a futás után a boot volume megmarad, a tulajdonosi takarítás a PoC dokumentált, elfogadott kivétele; költsége ≈ 0,003 USD/óra. Új komponens nem készül.
+**Maradó bizonytalanság:** a `where any {request.permission = …}` szintaxis és a boot volume-csatolás olvasásának jogosultság-neve (`read instance-family` a megfigyelőnél tartaléknak) nem mért; az első alkalmazás és a D. lépés olvasásai döntik el.

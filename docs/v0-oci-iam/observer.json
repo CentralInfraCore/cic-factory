@@ -1,0 +1,7 @@
+[
+ "Allow group cic-m1-observers to read subnets in compartment cic-poc-m1",
+ "Allow group cic-m1-observers to read instance-family in compartment cic-poc-m1",
+ "Allow group cic-m1-observers to inspect private-ips in compartment cic-poc-m1",
+ "Allow group cic-m1-observers to inspect volume-attachments in compartment cic-poc-m1",
+ "Allow group cic-m1-observers to inspect volumes in compartment cic-poc-m1"
+]
