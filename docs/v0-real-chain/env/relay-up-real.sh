@@ -16,7 +16,7 @@ NAME=cic-real-relay; NET=cic-real-net
 if [ "$PHASE" = write ]; then
   # the owner's write GO of 2026-12-28 names these pins; anything else is refused
   [ "$(sha256sum "$REAL_INSTANCE_PARAMS" | cut -d' ' -f1)" = 15e501ca6c1d024e9d303b290672422562158f402ae48fdf72337cf887a5bcd0 ] || { echo "REFUSED: instance parameters are not the GO's pin" >&2; exit 2; }
-  [ "$(git -C "$RELAY_TREE" rev-parse HEAD)" = d98f1b3ab5d7bd504a31c555990fbd1133c5a7ee ] || { echo "REFUSED: relay tree is not the GO's pin" >&2; exit 2; }
+  [ "$(git -C "$RELAY_TREE" rev-parse HEAD)" = 8bd0aceedbfe1e8d52a2142fb6f7790bffe94173 ] || { echo "REFUSED: relay tree is not the GO's pin" >&2; exit 2; }
 fi
 mountpoint -q "$STORE/plain" || { echo "STOP: the store is not open" >&2; exit 1; }
 [ -z "$(swapon --noheadings --show=NAME)" ] || { echo "STOP: swap is on" >&2; exit 1; }
