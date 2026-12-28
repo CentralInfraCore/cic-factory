@@ -17,3 +17,12 @@
 A `primitives/@v0.2.1` release (`release/cic-primitives-v0.2.1.yaml`) szerzői tanúsítványa **2026-12-31 13:22:59 UTC-kor lejár**; új 2027-es kiadása a `cic-primitives` repo `make release` útján készülne (docker `builder`, verzióemelés, tag, külön PR). Két út:
 - **P-1:** a v0.2.1 marad, a primitives-policy a 2026-os gyökérre horgonyoz, a futás és az ellenőrzése **2026-12-31 13:22 UTC előtt** megtörténik (valódi aláírás, érvényességi ablakban; utána `Current` módban nem ellenőrizhető újra).
 - **P-2:** új, 2027-es primitives release (új verzió → a Relay `primitives-v0.2.1.yaml.fixture` és a pinek változnak), külön repo és PR.
+
+## Aláírás elvégezve (2026-12-28, tulajdonosi GO: a három digestre, P-1)
+Módszer: `tools.registry_sign` másolaton (szerzői Vault Transit 2027-es kulcs, tanúsítvány `fb63fa66…`; CIC Source CA 2027 ellenjegyzés), `vault-mtls-client` forrásból újrafordítva (sha256 `5bc6b560…`). Mindhárom rc=0; a countersign szervert leállítottam (8443 zárva).
+| aláírt fájl (`signed/`) | sha256 | build_hash |
+|---|---|---|
+| `network-space.correspondence.v0.1.0.yaml` | `82ffb215bf155176812da3b033cd717627635e7fa9d66742deb6d0cb7b2b66d5` | `0v8XErVE…xinkwI=` (egyezik a 2026-12-17-i aláírás build_hash-ével: azonos tartalom) |
+| `subnet.correspondence.v0.1.0.yaml` | `a50e47fedcf713a9fb6b4be423a717f8f9f483d523a41be7348c455d784ac045` | `F9y5/CL4…VAPo4=` |
+| `compute-resource.correspondence.v0.1.0.yaml` | `de6e525050c19f73e33669a4605a79c50fbe7374a2484126c39bbd14517c11cd` | `TKReDsVc…adPo=` |
+Mérés: `verify_release_signature` OK mindhárom; egy bájt módosítása után elutasítva; pontosan egy `release` és egy `cic_countersign` blokk; a Relay `registryrelease.Verify` (`Current`, ugyanaz a hívás, amit a materializáció `judgeCorrespondence` végez) az **aktív 2027-es policy-val** mindhármat befogadja, most és 2027-01-05-én. **Nem publikált** helyi kiadások (mint a 12-17-i VCN-é).
