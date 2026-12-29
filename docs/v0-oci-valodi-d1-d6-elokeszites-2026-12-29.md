@@ -1,21 +1,26 @@
-# v0 valódi OCI D1–D6 — előkészítés (2026-12-29, TERV; OCI-hívás, IAM-módosítás, írás és merge nélkül)
+# v0 valódi OCI D1–D6 — előkészítés (2026-12-29, TERV; OCI-hívás, IAM-módosítás, aláírás, írás és merge nélkül)
 
 Alap: a **Baseline 08** (cic-demonstrations PR #13, a mért tartalom `9fb857e`, nem módosul) és a 0.3-as specifikáció (vázlat, sha256 `56d187e0…`, a scratchpadben; a repóban még nincs). Ez a dokumentum **nem GO-kérés**: azt mondja meg, mi áll készen, mi dönthető, és mi nincs mérve. Minden érték „mért” csak ott, ahol a forrást megneveztem; ami nem, **[M]**-mel jelölt.
 
-## 0. Ami a kritikus úton áll: az idő
-| anyag | lejár (UTC) | most hátra |
-|---|---|---|
-| primitives `v0.2.1` rekord: szerzői tanúsítvány | 2026-12-31 13:22:59 | ≈ 40 óra 40 perc (számolva 2026-12-29 20:37 UTC-től) |
-| ugyanennek a CIC Source CA tanúsítványa | 2026-12-31 13:22:39 | ≈ 40 óra 40 perc |
-| a három `-src2027` séma és a három correspondence (szerzői / Source CA / Root) | 2027-12-30 13:50:53 / 2027-12-31 14:03:29 / 2027-12-31 23:59:59 | több mint egy év |
-A tanúsítványvégeket az aláírt fájlokba ágyazott PEM-ekből olvastam ki most (`openssl x509 -enddate`). A primitives-rekord tehát **2026-12-31 13:22:39 UTC után `Current` módban nem ellenőrizhető**: a valódi futásnak és a bizonyíték keletkezésének ezen belül kell megtörténnie (P-1), vagy új, 2027-es primitives-kiadás kell (P-2: külön repó és PR, új pinek). **Döntés (tulajdonos): P-1 a 40 órán belül, vagy P-2.** A tulajdonosi előkészítő lépések (§7) idejével együtt P-1 csak akkor reális, ha a futás 12-30-án reggel megkezdődhet.
+## 0. A határidő és a döntés: P-2 (tulajdonosi döntés, 2026-12-29)
+| anyag | lejár (UTC) |
+|---|---|
+| primitives `v0.2.1` rekord: szerzői tanúsítvány | 2026-12-31 13:22:59 |
+| ugyanennek a CIC Source CA tanúsítványa | 2026-12-31 13:22:39 |
+| a három `-src2027` séma és a három correspondence (szerzői / Source CA / Root) | 2027-12-30 13:50:53 / 2027-12-31 14:03:29 / 2027-12-31 23:59:59 |
+(az aláírt fájlokba ágyazott PEM-ekből, `openssl x509 -enddate`.) A tulajdonos **P-2-t** választott: a v0.2.1 változatlan tartalmának kiadása a 2027-es lánccal, hogy egy tanúsítvány lejárata ne szabja meg a demonstráció időpontját. A GO az **előkészítésre** szól; aláírás, Vault, IAM és valódi OCI külön GO.
+**A P-2 jelölt (aláíratlan):** ág `primitives/releases/v0.2.2` a `cic-primitives` repóban (helyi worktree: `_wt/primitives-v022`, commit `bf588fa`, nem pusholt), a `106965b` forráscommitról, amelyből a v0.2.1 készült.
+- **Mért (offline):** ezen az ágon a v0.2.1 rekord 13 spec `meta_hash`-e és 30 deklarált artifactjának digestje **mind egyezik** (0 eltérés). A `devel`-en 3 eltérés van (`P0-4-MIGRATION.md`, `release.schema.yaml`, `docs/en/RELEASE-RECORD-CONTRACT.md` hiányzik): a kiadást ezért **nem a develről** kell vágni.
+- **Szükségszerűen más:** a verzió (`0.2.2`, a fordító szigorú +1-et vár; a specekbe injektált verzió-sztring változik, a forrásfájlok bájtjai nem), a timestamp, az aláírók és a 2027-es lánc, és **a `commitment.yaml` pledge**: annak szerzői tanúsítványa szintén 2026-12-31-ig él, tehát a kiadás előtt új pledge kell (`make pledge`, Vault, 2027-es szerzői tanúsítvány). Új PKI-funkció nincs.
+- **Hátra (külön GO):** pledge, `make release`, CICSourceCA ellenjegyzés, offline ellenőrzés (`verify-release --strict`), tag, PR. **Mérendő:** hogy a `registry-trust-policy-v0-real.json` és a Relay-oldali primitives-ellenőrzés befogadja-e a v0.2.2 rekordot (a hat 2027-es elem befogadása mért, a v0.2.2 rekordé még nem).
+- A Relay-pin a rekord ideiglenes pinjét (`REAL_PRIMITIVE_RECORD`) a v0.2.2 aláírása után frissíti.
 
 ## 1. Pinek (jelölt, nem élő)
 Fájl: `docs/v0-real-chain/env/PINS.v0-d1d6.candidate.env` (titkot nem tartalmaz).
 | elem | érték | állapot |
 |---|---|---|
-| Relay | `982c4c2f636e1b74baf3a1a4665747f3dab61876` (PR #348, nem mergelve; a `17845870e6a6`-ot követő CI-javítás: hermetikus tesztek az end-binding útra, companion-YAML) | az első CI-futás (`17845870`) piros volt: companion-ellenőrzés, `cmd/relay` coverage 89,4 % (min. 90 %), és emiatt a `completeness`/`mutation-pr`. Helyben a javítás után 90,1 %, a companion-ellenőrzés tiszta. **A pin csak a `982c4c2` zöld CI-ja után végleges** |
-| Oracle modul / WASM | modul `5644888`, `oracle-module-e135.wasm` sha256 `3b8bd8f9…` (a Baseline 08 készlete) | **döntés**: a PINS.real.env a `f04o` készletet (`88f8f10`, `479fa652…`) hordozza; hogy az ismer-e `create_vcn`-t, **[M]**. A Baseline 08 készletével a VCN-létrehozás és a lezárás szintetikusan mért, **valódi OCI ellen a Relay-láncon át egyik sem** |
+| Relay | `982c4c2f636e1b74baf3a1a4665747f3dab61876` (PR #348, nem mergelve) | **a CI zöld ezen a commiton:** a PR feje `982c4c2f…`, 32 ellenőrzés, 25 sikeres, 7 kihagyott (rust), 0 nem zöld; ide tartozik a `coverage`, a `completeness`, a `mutation-pr`, a `python` (companion) és a hét go-shard. A korábbi piros futás (`17845870`) oka: companion-YAML és `cmd/relay` coverage 89,4 %, javítva |
+| Oracle modul / WASM | modul `88f8f105c8b5a9096ae608f657f154d67f58a145`, `oracle-module-f04o.wasm` sha256 `479fa652…d98aa` (a valódi lánc készlete, változatlan) | **a `create_vcn` támogatása helyben, szintetikus kontrollal igazolva (2026-12-29):** a teljes `cmd/relay` suite zöld ezzel a modullal és wasm-mal (a VCN-létrehozást és a lezárás utáni újralétrehozást futtató e2e tesztek PASS-ok, nem SKIP), és a teljes szintetikus D1–D6 is lefutott vele (9/9 csomag ACCEPTED, 3 lezárás hibátlan, S2 `MATCH`, az S3-tól 1 eltérés, provider-írás 3). Ez **szimulátoros** mérés; valódi OCI ellen a `create_vcn` a Relay-láncon át nem mért |
 | kiértékelő | `16089aba…` | mért, változatlan |
 | Go image | `golang@sha256:18ca4da3…` | változatlan |
 | séma-release (`-src2027`) | compute `368e8259…`, network-space `2b71c0af…`, subnet `4c3763b6…` | aláírt, offline mérve (12-28) |
@@ -90,8 +95,8 @@ Utána: token visszavonása és az ellenőrzése, csak azután Vault/tár zárá
 | B-1 | a Relay CI zöldítése: a javítás kész és pusholva (`982c4c2`), a CI-futás eredménye hátra | a kapuk küszöbe változatlan |
 | B-2 | a `v0-orchestration/demo/run_d1_d6.sh` valódi változata: a szimulátor-lépések (`world_edit.py`) helyett tulajdonosi szünetek a D1/D3/D4 pontokon, a driver a `drive-real.sh` útján | a szkriptek szerkezete változatlan; a harness `drive.sh` helyett `drive-real.sh` |
 | B-3 | `relay-up-real.sh` pin-sorai az új GO digestjeire | új GO |
-| D-1 | **P-1 vagy P-2** (§0) | tulajdonos |
-| D-2 | Oracle modul/WASM készlet (§1) | tulajdonos, a mérés után |
+| D-1 | **P-2 eldöntve** (§0); a kiadás aláírása külön GO | tulajdonos |
+| D-2 | Oracle modul/WASM készlet: f04o (§1), a `create_vcn` helyben igazolva | tulajdonos jóváhagyja |
 | D-3 | `VCN_DELETE` az íróra (alapértelmezés: nem) és a `VCN_CREATE` bővítés jóváhagyása (§3) | tulajdonos |
 | D-4 | a `cic-v0-vcn` név és a CIDR-ek (§2) | tulajdonos |
 Ami nem változik: a jogosultsági és bizonyítási határok, a Baseline 08, az új rendszerfunkció hiánya. **Valódi OCI-hívás, IAM-módosítás, merge: HOLD.**

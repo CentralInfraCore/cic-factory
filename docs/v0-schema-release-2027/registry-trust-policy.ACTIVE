@@ -1,0 +1,7 @@
+# v0 PoC: the operator-pinned registry trust policy (schema release admission). One line: the digest the verifier is given
+# as --release-policy-digest together with --release-policy <file>. Activated 2026-12-28 on the owner's GO after the owner
+# confirmed the 2027 root DER sha256 from the independent research-core repository.
+file=registry-trust-policy-2027.json
+digest=sha256:abb44f74e422ac805d23e152891518fe77f7dcf7eabd1938b44f0b9c77b84ad3
+root_der_sha256=450b7a9dd2de3564cf308560642631dcddd1ded7f517fd983c0447d9b620d855
+replaces=none (the 2026 policy of poc-m3-2026-12-17 stays archived, not active)
