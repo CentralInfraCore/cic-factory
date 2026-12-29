@@ -14,7 +14,7 @@ A tanúsítványvégeket az aláírt fájlokba ágyazott PEM-ekből olvastam ki 
 Fájl: `docs/v0-real-chain/env/PINS.v0-d1d6.candidate.env` (titkot nem tartalmaz).
 | elem | érték | állapot |
 |---|---|---|
-| Relay | `17845870e6a61b2d72b16c49f079d39708f053ed` (PR #348, nem mergelve) | **a CI piros**: a companion-ellenőrzés (`pkg/m5evidence/ledger_ended_test.go` companion-rekord nélkül), a `coverage` per-package küszöb és ebből következően a `completeness`/`mutation-pr`. Javítás után **új commit, új pin**; a végleges pin csak zöld CI után adható |
+| Relay | `982c4c2f636e1b74baf3a1a4665747f3dab61876` (PR #348, nem mergelve; a `17845870e6a6`-ot követő CI-javítás: hermetikus tesztek az end-binding útra, companion-YAML) | az első CI-futás (`17845870`) piros volt: companion-ellenőrzés, `cmd/relay` coverage 89,4 % (min. 90 %), és emiatt a `completeness`/`mutation-pr`. Helyben a javítás után 90,1 %, a companion-ellenőrzés tiszta. **A pin csak a `982c4c2` zöld CI-ja után végleges** |
 | Oracle modul / WASM | modul `5644888`, `oracle-module-e135.wasm` sha256 `3b8bd8f9…` (a Baseline 08 készlete) | **döntés**: a PINS.real.env a `f04o` készletet (`88f8f10`, `479fa652…`) hordozza; hogy az ismer-e `create_vcn`-t, **[M]**. A Baseline 08 készletével a VCN-létrehozás és a lezárás szintetikusan mért, **valódi OCI ellen a Relay-láncon át egyik sem** |
 | kiértékelő | `16089aba…` | mért, változatlan |
 | Go image | `golang@sha256:18ca4da3…` | változatlan |
@@ -87,7 +87,7 @@ Utána: token visszavonása és az ellenőrzése, csak azután Vault/tár zárá
 ## 8. Építendő (nem fejlesztés a v0-hoz, csak a valódi futás összekötése) és döntések
 | # | tétel | kell hozzá |
 |---|---|---|
-| B-1 | a Relay CI zöldítése (companion-rekord az új tesztfájlhoz; coverage-küszöb) → új pin | saját ágon, a CI-kapuk küszöbe változatlan |
+| B-1 | a Relay CI zöldítése: a javítás kész és pusholva (`982c4c2`), a CI-futás eredménye hátra | a kapuk küszöbe változatlan |
 | B-2 | a `v0-orchestration/demo/run_d1_d6.sh` valódi változata: a szimulátor-lépések (`world_edit.py`) helyett tulajdonosi szünetek a D1/D3/D4 pontokon, a driver a `drive-real.sh` útján | a szkriptek szerkezete változatlan; a harness `drive.sh` helyett `drive-real.sh` |
 | B-3 | `relay-up-real.sh` pin-sorai az új GO digestjeire | új GO |
 | D-1 | **P-1 vagy P-2** (§0) | tulajdonos |
