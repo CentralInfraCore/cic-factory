@@ -1,4 +1,4 @@
-# primitives v0.2.2 — aláírási előkészítés (2026-12-29; NEM aláírás, nincs Vault-hívás, nincs token)
+# primitives v0.2.2 — aláírási előkészítés és az aláírás eredménye (2026-12-29)
 
 Alap: P-2 (tulajdonosi döntés), a kiadásjelölt ág `primitives/releases/v0.2.2` (`_wt/primitives-v022`, `bf588fa`, helyi, aláíratlan), `docs/RELEASE-0.2.2.md` az ágon. A szemantikai tartalom változatlan; új PKI-funkció, automatikus rotáció, architekturális módosítás nincs. **Ez a dokumentum a GO-kérés alapja, nem az aláírásé.**
 
@@ -64,3 +64,16 @@ A docker-builder konténernek el kell érnie a 18200-as Vaultot (`host.docker.in
 
 ## 6. Ami nem része (a GO szerint)
 Új PKI-funkció, automatikus rotáció, a v0.2.1 módosítása, a `devel` forrásnak a kiadásba vétele, a v0 hatókörének bővítése. **Aláírás, token-használat, tag, push, IAM és valódi OCI: külön GO.**
+
+## 7. Az aláírás eredménye (2026-12-29, feltételes GO alapján)
+| feltétel | eredmény |
+|---|---|
+| az ellenjegyzés kompatibilis a primitives rekorddal | a `cic_countersign` blokk kulcskészlete (`authority`, `sign`, `signed_payload`, `ts`, `workflow`) és a `authority` al-kulcsai **azonosak** a v0.2.1 rekordéval; a `signed_payload` `build_hash`; a workflow `cic-primitives-release@v1`. Az új rekordon a fordító `verify-release --trust-root EEC/rootCA2027.pem` ellenőrzése: aláírás, pledge, ellenjegyzés, a lánc a kitűzött gyökérig mind ✓; a repó referencia-ellenőrzője (`release_record_conformance.py --require record,blobs,crypto`): `record`, `blobs`, `crypto` (build_hash, signature, countersign) **PASS** |
+| a Vault tanúsítványa egyezik a 2027-es pinnel | a 18200-as Vault KV-jából (`cic-my-sign-key/crt/bar`) az ujjlenyomat `FB:63:FA:66…`, sorozatszám `1459068B…`: **egyezik**; az ellenjegyző tanúsítvány `BC:E9:1C…` és a gyökér `45:0B:7A…` is egyezik a pinnel |
+| a manifest digest nem változott | `sha256:97c33019…cfea` **egyezik** a v0.2.1-ével; a 30 artifact-lista, a 13 `meta_hash`, a 3 provenance-digest egyezik; a speceken a verzió-sztringen túl **0** eltérés |
+| a pledge nem nyúlik túl a szerzői tanúsítványon | pledge `2026-12-29` → `2027-12-29`; a tanúsítvány `2027-12-30 13:50:53` UTC-ig érvényes: **belül marad** (a fordító a pledge határát dátumra, nem másodpercre hasonlítja) |
+| Relay-befogadás a jelenlegi és a 2027-01-05-i időponttal | a Relay változatlan `registryrelease.VerifyPrimitive`-je, `Current` módban, a `registry-trust-policy-v0-real.json`-nal (`5de8a199…`): **v0.2.2: admitted** 2026-12-29, 2026-12-31 13:00, **2027-01-05**, 2027-12-01; **nem** admitted 2028-01-05-én (lejárt lánc, elvárt). **v0.2.1:** admitted 2026-12-29 és 12-31 13:00, **nem** admitted 2027-01-05-től (`CHAIN_NOT_ANCHORED`, `SIGNER_NOT_AUTHORIZED`) |
+**Rekord:** `release/cic-primitives-v0.2.2.yaml` sha256 `b41dd25bec1c03eb7073fc0dd2c2fa889c3e4180957a6b99089e72f29c74ef03`, `build_hash` `0ARAJZji5aXEIZ2Edm/UE4XdTes2FFLRvl3VdIEtKIU=`, `provenance.source_commit` `b3be145221fa…` (a pledge-commit). Ág `primitives/releases/v0.2.2`, a kiadás commitja `534d8f20a05222456d1d4598ee89f6ad39e6e72a` (`bf588fa` jelölt-jegyzet, `b3be145` pledge, `534d8f2` rekord). **Helyi, nem pusholt, nincs tag.**
+Megjegyzés: `verify-release --strict` bukik (`an unproven claim remains`): a két NOT-proven sor szerkezeti (a rekord nem hordozza a pledge-et; az artifact-lista ellenőrzése a konformancia-eszköz dolga, az pedig PASS). A v0.2.1 rekordnál ugyanez a szerkezet; a v0.2.1 `--strict` futtatását nem mértem.
+**Eszközök:** új aláíró-eszköz nincs: a fordító `pledge`/`release` parancsa, a `cic-schema-registry` `registrylib.signing.get_cic_countersign` meghívása és a `cic-countersign` szolgáltatás (forrásból építve, `8ce2427`; a saját indított folyamatot leállítottam, a throwaway TLS-kulcsot töröltem). A tokenek tartalmát nem nyomtattam.
+**Következő (külön GO):** a `primitives/releases/v0.2.2` ág pusholása és a `primitives/@v0.2.2` tag (a v0.2.1 ugyanígy az `origin/primitives/releases/v0.2.1` ágon és tagen él, nincs `main`/`devel`-ben); a PR-szöveg előkészítve.
