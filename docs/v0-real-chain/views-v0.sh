@@ -10,6 +10,6 @@ tmux new-session -d -s "$S" -n views \
   "watch -n 5 'for k in \"network vcn\" \"network subnet\" \"compute instance\"; do echo \"== \$k\"; oci --profile POC \$k list --compartment-id $COMP --all --query \"data[*].{name:\\\"display-name\\\",state:\\\"lifecycle-state\\\",tags:\\\"freeform-tags\\\"}\" --output table 2>&1 | head -12; done'"
 # 2. Git: the state and intent branches of the IaC repository
 tmux split-window -h -t "$S" "watch -n 3 'git -C $IAC log --graph --all --oneline --decorate | head -30'"
-# 3. Relay: the log of the relay container and, below it, the ledger entries as they arrive
-tmux split-window -v -t "$S" "docker logs -f --tail 20 cic-real-relay 2>&1 | cut -c1-200"
+# 3. Relay: the relay writes its log to /run-demo/relay.log inside the container (docker logs shows it only after the relay stopped)
+tmux split-window -v -t "$S" "docker exec cic-real-relay tail -n 20 -F /run-demo/relay.log 2>&1 | cut -c1-200"
 tmux select-layout -t "$S" tiled; tmux attach -t "$S"

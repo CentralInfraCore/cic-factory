@@ -9,6 +9,10 @@ NAME=${1:?a name for this release directory}
 eval "RELAY_TREE=$RELAY_TREE; ORACLE_TREE=$ORACLE_TREE; ORACLE_WASM=$ORACLE_WASM; ENGINE_BIN=$ENGINE_BIN"
 [ "$(sha256sum "$ENGINE_BIN" | cut -d" " -f1)" = "$ENGINE_SHA256" ] || { echo "REFUSED: the evaluator binary is not the pinned one" >&2; exit 2; }
 [ "$(sha256sum "$REAL_POLICY" | cut -d" " -f1)" = "$REAL_POLICY_SHA256" ] || { echo "REFUSED: the combined release policy is not the pinned one" >&2; exit 2; }
+# the inputs that are used are the pinned bytes (when the pins file names a digest, it is checked here; the earlier pins name none)
+for pair in "REAL_INSTANCE_PARAMS:REAL_INSTANCE_PARAMS_SHA256" "REAL_PRIMITIVE_RECORD:REAL_PRIMITIVE_RECORD_SHA256" "ORACLE_WASM:ORACLE_WASM_SHA256"; do
+  f=${pair%%:*}; d=${pair##*:}; [ -z "${!d:-}" ] || [ "$(sha256sum "${!f}" | cut -d' ' -f1)" = "${!d}" ] || { echo "REFUSED: $f is not the pinned file ($d)" >&2; exit 2; }
+done
 for t in "$RELAY_TREE:$RELAY_COMMIT" "$ORACLE_TREE:$ORACLE_MODULE_COMMIT"; do
   d=${t%%:*}; want=${t##*:}
   [ "$(git -C "$d" rev-parse HEAD | cut -c1-${#want})" = "$want" ] || { echo "REFUSED: $d is not at the pinned commit $want" >&2; exit 2; }

@@ -3,7 +3,7 @@
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 # shellcheck source=../PINS.env
 . "${PINS_FILE:-$HERE/PINS.real.env}"
-RT=${XDG_RUNTIME_DIR:?XDG_RUNTIME_DIR is required}/cic-real
+RT=${CIC_REAL_RT:-${XDG_RUNTIME_DIR:?XDG_RUNTIME_DIR is required}/cic-real}
 VAULT_NAME=cic-m1-vault
 mkdir -p "$RT" && chmod 700 "$RT"
 # relay_log prints the relay's log: from the running container's memory, or from the container log once it has exited (the start script

@@ -14,9 +14,12 @@ eval "ENGINE_BIN=$ENGINE_BIN"
 NAME=cic-real-relay; NET=cic-real-net
 [ "$PHASE" = read ] || [ "$PHASE" = write ] || { echo "phase is read or write" >&2; exit 2; }
 if [ "$PHASE" = write ]; then
-  # the owner's write GO of 2026-12-28 names these pins; anything else is refused
-  [ "$(sha256sum "$REAL_INSTANCE_PARAMS" | cut -d' ' -f1)" = 15e501ca6c1d024e9d303b290672422562158f402ae48fdf72337cf887a5bcd0 ] || { echo "REFUSED: instance parameters are not the GO's pin" >&2; exit 2; }
-  [ "$(git -C "$RELAY_TREE" rev-parse HEAD)" = 8bd0aceedbfe1e8d52a2142fb6f7790bffe94173 ] || { echo "REFUSED: relay tree is not the GO's pin" >&2; exit 2; }
+  # the write phase runs only with the pins the owner's write GO names, and those come from the pins file: a pins file without them (the
+  # earlier real-run pins) is refused, so no old GO stays in force
+  : "${WRITE_GO_INSTANCE_PARAMS_SHA256:?REFUSED: the pins file names no write GO (WRITE_GO_INSTANCE_PARAMS_SHA256)}" "${WRITE_GO_RELAY_COMMIT:?REFUSED: the pins file names no write GO (WRITE_GO_RELAY_COMMIT)}"
+  [ "$(sha256sum "$REAL_INSTANCE_PARAMS" | cut -d' ' -f1)" = "$WRITE_GO_INSTANCE_PARAMS_SHA256" ] || { echo "REFUSED: instance parameters are not the GO's pin" >&2; exit 2; }
+  [ "$(git -C "$RELAY_TREE" rev-parse HEAD)" = "$WRITE_GO_RELAY_COMMIT" ] || { echo "REFUSED: relay tree is not the GO's pin" >&2; exit 2; }
+  [ -z "$(git -C "$RELAY_TREE" status --porcelain)" ] || { echo "REFUSED: the relay tree has local changes" >&2; exit 2; }
 fi
 mountpoint -q "$STORE/plain" || { echo "STOP: the store is not open" >&2; exit 1; }
 [ -z "$(swapon --noheadings --show=NAME)" ] || { echo "STOP: swap is on" >&2; exit 1; }
