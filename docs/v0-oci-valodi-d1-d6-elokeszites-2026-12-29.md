@@ -100,3 +100,9 @@ Utána: token visszavonása és az ellenőrzése, csak azután Vault/tár zárá
 | D-3 | `VCN_DELETE` az íróra (alapértelmezés: nem) és a `VCN_CREATE` bővítés jóváhagyása (§3) | tulajdonos |
 | D-4 | a `cic-v0-vcn` név és a CIDR-ek (§2) | tulajdonos |
 Ami nem változik: a jogosultsági és bizonyítási határok, a Baseline 08, az új rendszerfunkció hiánya. **Valódi OCI-hívás, IAM-módosítás, merge: HOLD.**
+
+## 9. Utólagos javítás és megismételt szintetikus futás (2026-12-29 este)
+- **Relay #348 mergelve** (`c6fe78b`, a `982c4c2` HEAD-hez kötve).
+- **Baseline 08 finding (külső review):** a `v0_execute_intent.py` az intent-fájlok és a forrás-snapshot digestjét ellenőrizte, de nem vezette le újra az elvárt intentet; az intent és a digestje együttes módosítása átment. **Javítás (orchestration-commit, helyi):** a promóciós logika `derive()` függvénnyé vált, a végrehajtó a forrás-snapshotból újraszámolja az egész intent-ágat (fájlok és index), és eltérésnél visszautasít. Negatív teszt: `test_an_intent_changed_together_with_its_digests_is_refused` — **a régi végrehajtón bukik, a javítotton megy** (10/10 teszt). Új Relay-funkció, új aláírási mechanizmus nincs.
+- **Megismételt D1–D6** (`runs/synth-4-f04o-recheck`, Relay `982c4c2` = a merge-elt #348 tartalma, f04o modul + wasm): D1–D5 provider-írás 0, D6 3; S2 promotálva; selected-vs-restored `MATCH`, S3-tól 1 mezőben tér el; 9 csomag ACCEPTED; 3 ending, 0 probléma. Az eredeti mérés (`synth-2`, `synth-3-f04o`) és a Baseline 08 érintetlen. A futás első két kísérlete a **saját hibám** miatt bukott (relatív run-útvonal a docker-mountban); a runner mostantól hibánál menti a konténer-naplót és egy nyers driver-kimenetet.
+- **A Baseline 08 PR (#13) szövege és a hozzá másolt orchestration-fa még a javítás előtti** (`0625e6b`): a javított script bekerüléséhez a baseline-ágra új commit kell (külön lépés).
