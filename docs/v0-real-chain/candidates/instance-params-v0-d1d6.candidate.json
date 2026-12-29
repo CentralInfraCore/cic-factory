@@ -1,0 +1,13 @@
+{
+ "availability_domain": "GZpn:EU-FRANKFURT-1-AD-1",
+ "shape": "VM.Standard.E2.1.Micro",
+ "source_details": {
+  "bootVolumeSizeInGBs": 50,
+  "imageId": "ocid1.image.oc1.eu-frankfurt-1.aaaaaaaav76fhwg3ytsgmia5jctnybgrwlbziqvkahgu6v4dvejktb3e7xya",
+  "sourceType": "image"
+ },
+ "vcn_name": "cic-v0-vcn",
+ "vnic": {
+  "assignPublicIp": false
+ }
+}

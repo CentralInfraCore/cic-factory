@@ -1,0 +1,14 @@
+[
+ "Allow group cic-poc-writers to manage vcns in compartment cic-poc-m1 where any {request.permission = 'VCN_READ', request.permission = 'VCN_CREATE', request.permission = 'VCN_ATTACH', request.permission = 'VCN_DETACH'}",
+ "Allow group cic-poc-writers to manage subnets in compartment cic-poc-m1 where any {request.permission = 'SUBNET_READ', request.permission = 'SUBNET_CREATE', request.permission = 'SUBNET_UPDATE', request.permission = 'SUBNET_DELETE', request.permission = 'SUBNET_ATTACH', request.permission = 'SUBNET_DETACH'}",
+ "Allow group cic-poc-writers to manage route-tables in compartment cic-poc-m1 where any {request.permission = 'ROUTE_TABLE_ATTACH', request.permission = 'ROUTE_TABLE_DETACH'}",
+ "Allow group cic-poc-writers to manage security-lists in compartment cic-poc-m1 where any {request.permission = 'SECURITY_LIST_ATTACH', request.permission = 'SECURITY_LIST_DETACH'}",
+ "Allow group cic-poc-writers to manage dhcp-options in compartment cic-poc-m1 where any {request.permission = 'DHCP_ATTACH', request.permission = 'DHCP_DETACH'}",
+ "Allow group cic-poc-writers to manage instances in compartment cic-poc-m1 where any {request.permission = 'INSTANCE_CREATE', request.permission = 'INSTANCE_READ', request.permission = 'INSTANCE_INSPECT', request.permission = 'INSTANCE_UPDATE', request.permission = 'INSTANCE_DELETE', request.permission = 'INSTANCE_DETACH_VOLUME'}",
+ "Allow group cic-poc-writers to manage vnics in compartment cic-poc-m1 where any {request.permission = 'VNIC_CREATE', request.permission = 'VNIC_DELETE', request.permission = 'VNIC_ATTACH'}",
+ "Allow group cic-poc-writers to manage vnic-attachments in compartment cic-poc-m1 where any {request.permission = 'VNIC_ATTACHMENT_READ'}",
+ "Allow group cic-poc-writers to manage private-ips in compartment cic-poc-m1 where any {request.permission = 'PRIVATE_IP_READ'}",
+ "Allow group cic-poc-writers to manage volume-attachments in compartment cic-poc-m1 where any {request.permission = 'VOLUME_ATTACHMENT_INSPECT', request.permission = 'VOLUME_ATTACHMENT_DELETE'}",
+ "Allow group cic-poc-writers to manage volumes in compartment cic-poc-m1 where any {request.permission = 'VOLUME_INSPECT', request.permission = 'VOLUME_WRITE'}",
+ "Allow group cic-poc-writers to read instance-images in compartment cic-poc-m1"
+]
