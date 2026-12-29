@@ -3,7 +3,7 @@
 # The owner's own OCI steps of the real v0 D1-D6 demonstration (D1 bootstrap, D3 three external changes, D4 deletion) and the independent
 # reads (audit of the writer's calls, final state). NOT RUN by the assistant: these are the owner's writes, with the owner's credentials
 # (OCI profile POC by default), never the Relay writer's identity.
-#   RUN=<absolute run dir of run_d1_d6_real.sh> ./owner-v0.sh d1|d3a|d3b|d3c|d4|cleanup|state|audit-writes
+#   RUN=<absolute run dir of run_d1_d6_real.sh> ./owner-v0.sh d1|d1b|d3a|d3b|d3c|d4|cleanup|state|audit-writes
 # Names and sizes are the pinned launch parameters (instance-params-v0-d1d6.json): cic-v0-vcn 10.0.0.0/16, prod-subnet 10.0.1.0/24 private,
 # prod-instance VM.Standard.E2.1.Micro AD-1, 50 GB boot, no public IP. --freeform-tags REPLACES the whole map: every command sends the full map.
 set -euo pipefail
@@ -28,6 +28,14 @@ case "${1:?step}" in
     INS=$(O compute instance launch --compartment-id "$SCOPE" --availability-domain "$AD" --shape "$SHAPE" --image-id "$IMAGE" --subnet-id "$SUB" --assign-public-ip false --boot-volume-size-in-gbs 50 --display-name prod-instance --freeform-tags '{"env":"prod"}' --wait-for-state RUNNING --query 'data.id' --raw-output)
     umask 077; printf 'VCN=%s\nSUB=%s\nINS=%s\nSCOPE=%s\n' "$VCN" "$SUB" "$INS" "$SCOPE" > "$ENVF"
     tag "D1 done: vcn=${VCN:0:30}… subnet=${SUB:0:30}… instance=${INS:0:30}…" ;;
+  d1b)  # D1 was interrupted after the VCN and the subnet were created (the instance launch failed): launch the instance into them and record the OCIDs; no new VCN/subnet
+    [ ! -e "$ENVF" ] || { echo "STOP: $ENVF exists: D1 was already completed" >&2; exit 2; }
+    VCN=$(O network vcn list --compartment-id "$SCOPE" --display-name "$VCN_NAME" --lifecycle-state AVAILABLE --query 'data[0].id' --raw-output)
+    SUB=$(O network subnet list --compartment-id "$SCOPE" --vcn-id "$VCN" --display-name prod-subnet --lifecycle-state AVAILABLE --query 'data[0].id' --raw-output)
+    [ -n "$VCN" ] && [ -n "$SUB" ] || { echo "STOP: the VCN or the subnet of D1 is not there" >&2; exit 2; }
+    INS=$(O compute instance launch --compartment-id "$SCOPE" --availability-domain "$AD" --shape "$SHAPE" --image-id "$IMAGE" --subnet-id "$SUB" --assign-public-ip false --boot-volume-size-in-gbs 50 --display-name prod-instance --freeform-tags '{"env":"prod"}' --wait-for-state RUNNING --query 'data.id' --raw-output)
+    umask 077; printf 'VCN=%s\nSUB=%s\nINS=%s\nSCOPE=%s\n' "$VCN" "$SUB" "$INS" "$SCOPE" > "$ENVF"
+    tag "D1 done: vcn=${VCN:0:30}… subnet=${SUB:0:30}… instance=${INS:0:30}… (instance launched by d1b after a capacity failure)" ;;
   d3a) load; O network vcn update --vcn-id "$VCN" --freeform-tags '{"env":"prod","team":"net-a"}' --force --query 'data."freeform-tags"'; tag "D3a: vcn team=net-a" ;;
   d3b) load; O compute instance update --instance-id "$INS" --freeform-tags '{"env":"stage"}' --force --query 'data."freeform-tags"'; tag "D3b: instance env=stage" ;;
   d3c) load; O network vcn update --vcn-id "$VCN" --freeform-tags '{"env":"prod","team":"net-b"}' --force --query 'data."freeform-tags"'; tag "D3c: vcn team=net-b" ;;

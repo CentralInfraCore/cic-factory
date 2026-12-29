@@ -34,5 +34,5 @@ rm -f "${RT:?}/vec/$NAME.json"
 python3 -I -B "$RELAY_TREE/scripts/real_vcn_vectors.py" "$REAL_TARGET_VCN" "$REAL_SCHEMA_VCN" "$REAL_CORR_VCN" "$REAL_POLICY" "$REAL_PRIMITIVE_RECORD" "$RT/vec/$NAME.json"
 "${GO[@]}" -v "$ORACLE_TREE:/m:ro" -v "$ORACLE_WASM:/w.wasm:ro" -v "$ENGINE_BIN:/e:ro" -v "$RT/vec/$NAME.json:/v.json:ro" -v "$RT/tpl:/tpl:ro" -v "$RT/rel:/out" -v "$REAL_INSTANCE_PARAMS:/params.json:ro" \
   -e CIC_REAL_INSTANCE_PARAMS=/params.json -e CIC_ORACLE_MODULE=/m -e CIC_ORACLE_WASM=/w.wasm -e CIC_DEMO_ENGINE_BIN=/e -e CIC_M1_VECTORS=/v.json -e CIC_DEMO_TEMPLATE_DIR=/tpl -e CIC_DEMO_MOUNT=/demo \
-  -e "CIC_DEMO_RELEASE_OUT=/out/$NAME" "$GO_IMAGE" go test -count=1 -run TestDemoWriteRelease ./cmd/relay/ </dev/null | grep -v level= | tail -5
+  -e "CIC_DEMO_RELEASE_OUT=/out/$NAME" ${CIC_DEMO_ADOPT_INSTANCE_ID:+-e CIC_DEMO_ADOPT_INSTANCE_ID} ${CIC_DEMO_ADOPT_SUBNET_ID:+-e CIC_DEMO_ADOPT_SUBNET_ID} "$GO_IMAGE" go test -count=1 -run TestDemoWriteRelease ./cmd/relay/ </dev/null | grep -v level= | tail -5
 echo "release $RT/rel/$NAME written; relay binary sha256 $(cat "$RT/bin/relay.sha256")"
