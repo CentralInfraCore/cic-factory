@@ -36,6 +36,10 @@ A valódi, Frankfurt régióbeli OCI-n lefutott a v0 D1–D6 forgatókönyv **VC
 3. **`v0_execute_intent.py` a szimulátor útvonalán keresett:** a valódi release a `CIC_REAL_RT` alatt van; a D5 száraz futása és a D6 ezen elhasalt, **a Relay hívása előtt**, így nem történt írás. A száraz futás hibáját a `| tee` elnyelte, ezért a futtató nem állt meg; javítva (hiba esetén megáll), és külön `resume_d5_real.sh` készült, hogy a D2–D4 ne ismétlődjön (a törölt objektumok nem adoptálhatók újra).
 4. **Az író token `revoke -self`-je tiltott:** a token `-no-default-policy`-val készült. A visszavonás az admin tokennel megy (`vault token revoke <token>`), az ellenőrzés a writer tokenes `vault token lookup` (`invalid token`). A `writer-vault-setup.sh` üzenete javítva.
 
+## 3a. Döntés (tulajdonos, 2026-12-30)
+
+A Subnet `prohibit-public-ip-on-vnic` eltérése **ismert korlát marad**: a Subnet-létrehozás szerződése nem viszi át, az összevetés (`MATCH`) nem fedi, a v0 hatóköre nem bővül. A korlát a v0 állításaiban kimondandó, nem javítandó ezen a szálon.
+
 ## 4. Dokumentált, nem mért
 
 - Az Oracle-modul Instance-művelete és a hozzá tartozó hostsign-olvasások (attachments, boot volume) ezen a futáson nem szerepeltek; a #349 kontrolljai ezt policy-szinten fedik, valódi adoptálással nem mértük.
@@ -43,7 +47,6 @@ A valódi, Frankfurt régióbeli OCI-n lefutott a v0 D1–D6 forgatókönyv **VC
 
 ## 5. Nyitott
 
-- A Subnet `prohibit-public-ip` kérdés: ismert korlát, vagy a szerződés bővítendő? Javaslat: **ismert korlátként dokumentálni** (a v0 hatóköre nem nő); a döntés a tulajdonosé.
 - A három objektumos valódi futás (Instance) a kapacitásra vár; a #349 javítása azon az ágon még valódi OCI-n nem ismételt.
 - A helyi commitok (workdir, orchestration) nincsenek pusholva; az evidencia a titkosított tárba még nem került át; az IAM `VCN_CREATE` bővítés bent van.
 
