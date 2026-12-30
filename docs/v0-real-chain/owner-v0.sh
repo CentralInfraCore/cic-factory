@@ -17,6 +17,8 @@ SCOPE=$(J "$TARGET" scope_id); TENANCY=$(J "$TARGET" tenancy_id); WRITER_USER=$(
 AD=$(J "$PARAMS" availability_domain); SHAPE=$(J "$PARAMS" shape); IMAGE=$(python3 -I -c "import json,sys; print(json.load(open(sys.argv[1]))['source_details']['imageId'])" "$PARAMS")
 VCN_NAME=$(J "$PARAMS" vcn_name)
 mkdir -p "$RUN/owner"; ENVF=$RUN/owner/ocids.env
+# V0_KINDS=vcn,subnet: the scenario on the network objects only: no instance is launched, changed or deleted
+TWO=0; case "${V0_KINDS:-vcn,subnet,instance}" in *instance*) ;; *) TWO=1 ;; esac; INS=
 load() { [ -s "$ENVF" ] || { echo "STOP: no $ENVF (run d1 first)" >&2; exit 2; }; . "$ENVF"; }
 tag() { echo "$(date -u +%FT%TZ) $*" | tee -a "$RUN/owner/owner-steps.log"; }
 case "${1:?step}" in
@@ -25,7 +27,7 @@ case "${1:?step}" in
     date -u +%FT%TZ > "$RUN/owner/start-time"
     VCN=$(O network vcn create --compartment-id "$SCOPE" --cidr-block 10.0.0.0/16 --display-name "$VCN_NAME" --freeform-tags '{"env":"prod","team":"net"}' --wait-for-state AVAILABLE --query 'data.id' --raw-output)
     SUB=$(O network subnet create --compartment-id "$SCOPE" --vcn-id "$VCN" --cidr-block 10.0.1.0/24 --display-name prod-subnet --prohibit-public-ip-on-vnic true --freeform-tags '{"env":"prod"}' --wait-for-state AVAILABLE --query 'data.id' --raw-output)
-    INS=$(O compute instance launch --compartment-id "$SCOPE" --availability-domain "$AD" --shape "$SHAPE" --image-id "$IMAGE" --subnet-id "$SUB" --assign-public-ip false --boot-volume-size-in-gbs 50 --display-name prod-instance --freeform-tags '{"env":"prod"}' --wait-for-state RUNNING --query 'data.id' --raw-output)
+    if [ $TWO = 0 ]; then INS=$(O compute instance launch --compartment-id "$SCOPE" --availability-domain "$AD" --shape "$SHAPE" --image-id "$IMAGE" --subnet-id "$SUB" --assign-public-ip false --boot-volume-size-in-gbs 50 --display-name prod-instance --freeform-tags '{"env":"prod"}' --wait-for-state RUNNING --query 'data.id' --raw-output); fi
     umask 077; printf 'VCN=%s\nSUB=%s\nINS=%s\nSCOPE=%s\n' "$VCN" "$SUB" "$INS" "$SCOPE" > "$ENVF"
     tag "D1 done: vcn=${VCN:0:30}… subnet=${SUB:0:30}… instance=${INS:0:30}…" ;;
   d1b)  # D1 was interrupted after the VCN and the subnet were created (the instance launch failed): launch the instance into them and record the OCIDs; no new VCN/subnet
@@ -37,17 +39,19 @@ case "${1:?step}" in
     umask 077; printf 'VCN=%s\nSUB=%s\nINS=%s\nSCOPE=%s\n' "$VCN" "$SUB" "$INS" "$SCOPE" > "$ENVF"
     tag "D1 done: vcn=${VCN:0:30}… subnet=${SUB:0:30}… instance=${INS:0:30}… (instance launched by d1b after a capacity failure)" ;;
   d3a) load; O network vcn update --vcn-id "$VCN" --freeform-tags '{"env":"prod","team":"net-a"}' --force --query 'data."freeform-tags"'; tag "D3a: vcn team=net-a" ;;
-  d3b) load; O compute instance update --instance-id "$INS" --freeform-tags '{"env":"stage"}' --force --query 'data."freeform-tags"'; tag "D3b: instance env=stage" ;;
+  d3b) load
+    if [ $TWO = 1 ]; then O network subnet update --subnet-id "$SUB" --freeform-tags '{"env":"stage"}' --force --query 'data."freeform-tags"'; tag "D3b: subnet env=stage"
+    else O compute instance update --instance-id "$INS" --freeform-tags '{"env":"stage"}' --force --query 'data."freeform-tags"'; tag "D3b: instance env=stage"; fi ;;
   d3c) load; O network vcn update --vcn-id "$VCN" --freeform-tags '{"env":"prod","team":"net-b"}' --force --query 'data."freeform-tags"'; tag "D3c: vcn team=net-b" ;;
   d4)  load
-    O compute instance terminate --instance-id "$INS" --preserve-boot-volume false --force --wait-for-state TERMINATED
+    [ $TWO = 1 ] || O compute instance terminate --instance-id "$INS" --preserve-boot-volume false --force --wait-for-state SUCCEEDED
     O network subnet delete --subnet-id "$SUB" --force --wait-for-state TERMINATED
     O network vcn delete --vcn-id "$VCN" --force --wait-for-state TERMINATED
     tag "D4 done: instance terminated (boot volume not preserved), subnet and vcn deleted" ;;
   cleanup)  # after D6: delete the three objects the Relay created (their OCIDs are in the run's objects-new.json); instance, subnet, VCN in this order
     NEW=$RUN/objects-new.json; [ -s "$NEW" ] || { echo "STOP: no $NEW (D6 did not finish)" >&2; exit 2; }
     id() { python3 -I -c "import json,sys; print([o['resource_id'] for o in json.load(open(sys.argv[1])) if o['kind']==sys.argv[2]][0])" "$NEW" "$1"; }
-    O compute instance terminate --instance-id "$(id instance)" --preserve-boot-volume false --force --wait-for-state TERMINATED
+    [ $TWO = 1 ] || O compute instance terminate --instance-id "$(id instance)" --preserve-boot-volume false --force --wait-for-state SUCCEEDED
     O network subnet delete --subnet-id "$(id subnet)" --force --wait-for-state TERMINATED
     O network vcn delete --vcn-id "$(id vcn)" --force --wait-for-state TERMINATED
     tag "cleanup done: the three objects of D6 deleted" ;;
