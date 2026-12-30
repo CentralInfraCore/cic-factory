@@ -26,4 +26,4 @@ TOKEN=$(V token create -policy=cic-poc-writer -ttl="${M1_TOKEN_TTL:-2h}" -orphan
   echo "CIC_VAULT_KEY=cic-m1-proof"
 } > "$M1_OUT/vault-writer.env"
 chmod 600 "$M1_OUT/vault-writer.env"
-echo "policy cic-poc-writer written; run token (ttl ${M1_TOKEN_TTL:-2h}) in vault-writer.env, never printed; revoke after the run (vault token revoke -self with that token)"
+echo "policy cic-poc-writer written; run token (ttl ${M1_TOKEN_TTL:-2h}) in vault-writer.env, never printed; revoke after the run with the ADMIN token (vault token revoke <writer token>; the writer policy has no default policy, so revoke-self is denied), then check: vault token lookup with the writer token must fail"

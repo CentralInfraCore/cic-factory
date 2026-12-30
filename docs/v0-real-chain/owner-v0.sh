@@ -62,7 +62,7 @@ case "${1:?step}" in
     echo "-- boot volumes"; O bv boot-volume list --compartment-id "$SCOPE" --availability-domain "$AD" --all --query 'data[].{n:"display-name",s:"lifecycle-state"}' --output table ;;
   audit-writes)  # the independent count of the Relay writer's non-read calls since D1 (the OCI audit log lags by minutes: wait before reading it as final)
     START=$(cat "$RUN/owner/start-time"); END=$(date -u +%FT%TZ)
-    O audit event list --compartment-id "$TENANCY" --start-time "$START" --end-time "$END" --all > "$RUN/owner/audit-raw.json"
+    O audit event list --compartment-id "$SCOPE" --start-time "$START" --end-time "$END" --all > "$RUN/owner/audit-raw.json"
     python3 -I - "$RUN/owner/audit-raw.json" "$WRITER_USER" <<'PY'
 import json, sys
 ev = json.load(open(sys.argv[1])).get("data", []); w = sys.argv[2]; n = {}
