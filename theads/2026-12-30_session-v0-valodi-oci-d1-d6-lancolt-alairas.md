@@ -2,7 +2,9 @@
 
 **Visszamenőleg készült**, 2026-12-30-án, a session `.jsonl` transcriptjéből (`f766a997-4892-416c-ac78-856353c8d9a1`); nem menet közben vezetett napló. A 2026-12-28 11:23 UTC utáni szakaszt tartalmazza (az előző napló, `2026-12-28_session-v0-valodi-oci-irasi-fazis.md`, ott ér véget). Csak transcript: a felhasználó üzenetei (a beillesztett külső review-k szó szerint) és a Claude szöveges válaszai időrendben, UTC. Eszközhívás és kimenet, rendszer-emlékeztető, task-notification és a kontextus-összefoglalók nincsenek benne.
 
-Lezárt állapot a napló végén: a valódi OCI D1-D6 két objektummal lefutott és publikálva van (cic-demonstrations #14, Baseline 09); az IaC láncolt aláírás a Vault-kulccsal kész (szintetikus futás); a Forms BOM-incidens mérve, a javítás a Forms szál sorában vár. A helyi commitok (orchestráció, workdir) nincsenek pusholva; a `theads` push kifejezett szót kér.
+A napló 2026-12-31 10:15 UTC-ig tart (a 2026-12-30 17:33 utáni fordulókat 2026-12-31-én pótoltam a transcriptből; a kontextus-összefoglaló üzenet kimaradt). A zárás utáni történések: a Forms #187 és #189 mergelve, a nightly zöld, a Forms #185/#186 és az Oracle #54 lezárva, a Relay #350 átnézve (GO a CI-re, megőrzési észrevétellel).
+
+Lezárt állapot a 2026-12-30-i szakasz végén: a valódi OCI D1-D6 két objektummal lefutott és publikálva van (cic-demonstrations #14, Baseline 09); az IaC láncolt aláírás a Vault-kulccsal kész (szintetikus futás); a Forms BOM-incidens mérve, a javítás a Forms szál sorában vár. A helyi commitok (orchestráció, workdir) nincsenek pusholva; a `theads` push kifejezett szót kér.
 
 ### 2026-12-28 11:23 - Felhasználó
 
@@ -6590,3 +6592,574 @@ frissítsd a memóriát és a naplót és kezd el a javítás folyamatát
 ~~~~~
 A javítás átadva a Forms szál sorába (`evt-20261230-183306-509069257`), de a szál le van állítva, ezért ott vár. Most a memóriát frissítem, utána a napló jön.
 ~~~~~
+
+### 2026-12-30 17:33 - Claude
+
+~~~~~
+A naplót a session transcriptjéből állítom elő a 12-28 11:23 UTC utáni szakaszra (csak üzenetek és válaszok, eszközhívás nélkül).
+~~~~~
+
+### 2026-12-30 17:34 - Claude
+
+~~~~~
+A memória és a napló kész, és a javítás folyamatát elindítottam: átadtam a Forms szálnak.
+
+**Memória (4 fájl):**
+- **Új:** `project_v0_real_oci_d1d6_done.md`, a valódi D1–D6 eredményével, a Baseline 09-cel (cic-demonstrations #14, `93e34ba`), a korlátokkal és a leckékkel (az `audit-writes` vakfoltja, a token visszavonása az admin tokennel).
+- **Új:** `project_forms_bom_incident.md`, a nightly bukás, a mért Rust- és Go-hiba, az átadás állapota és a javítás nélküli CIR-01 megjegyzés.
+- **Frissítve:** `project_iac_chained_signing.md`. Már Vault-aláírással kész, de a CICSourceCA-lánc nincs bekötve, és a valódi futás commitjai nem aláírtak.
+- **Index:** két új sor és a láncolt aláírás sora javítva.
+
+**Napló:** `theads/2026-12-30_session-v0-valodi-oci-d1-d6-lancolt-alairas.md`, helyi commit `3eb2b8b`, push nincs (a theads push kifejezett szót kér).
+- **Tartalom:** a 2026-12-28 11:23 UTC utáni szakasz (az előző napló ott ér véget): 416 bejegyzés, csak üzenetek és válaszok, eszközhívás nélkül.
+- **Fejléc:** kimondja, hogy visszamenőleg készült a transcriptből.
+- **Szűrés:** a fiók e-mail-címe `<account-e-mail>`-re cserélve, az OCID-k `<redacted>`-re (a tenancy-azonosítót is beleértve). Token- és privátkulcs-minta nincs benne. Egy `vault-init.json` említés csak a parancs szövege, kulcsérték nincs.
+- **Két csonka azonosító marad** (`ocid1.subnet.oc1.eu-frankfurt-…`), ezek a futónapló eleve rövidített sorai, nem teljes OCID-k.
+
+**A javítás folyamata:**
+- **Átadva:** `work send repo-cic-primitive-forms` (`evt-20261230-183306-509069257`). A szál le van állítva, ezért az esemény a sorában vár, amíg elindítod.
+- **Az üzenet tartalma:** a mért ok, a minimális seed, és a mért parserviselkedés. A Go parser az escape-elt `\uFEFF`-et dupla idézőjelben elfogadja, a nyers BOM-ot elutasítja. Így két javítási út van (tiltás, vagy escape és `EDIT_STYLE_CONFLICT` az egyszeres idézőjeles tokenre), a szerződés-döntést a Forms szálra bízom.
+- **Kötelezők:** regressziós teszt Rustban és Go-ban, a küszöbök és a fuzz-teszt érintetlenül.
+- **A crash-artifact feltöltés kimaradt**, mert az workflow-módosítás, és még nincs rá GO-d.
+
+Indítsam el a Forms szálat (`work agent start repo-cic-primitive-forms`), hogy felvegye a sorban álló javítást?
+~~~~~
+
+### 2026-12-30 17:34 - Felhasználó
+
+~~~~~
+igen indítsd el a Forms szálat
+~~~~~
+
+### 2026-12-30 17:35 - Claude
+
+~~~~~
+A Forms szál fut, és felvette a sorban álló feladatot: az eseményei függőben lévő száma 1-ről 0-ra ment, az ügynök dolgozik (`busy`).
+
+A képernyőjét a `work peek` nem mutatja a megadott névvel (`ismeretlen ticket formátum`), ezért a munka állását most nem látom. A szál a javítást a saját flow-ja szerint viszi: branch és PR a Formsban, a merge a tied marad. A kapott keretek: regressziós teszt Rustban és Go-ban a mért seeddel, a küszöbök és a fuzz-teszt érintetlenül, a `p1-proof.yml`-hez és a crash-artifact feltöltéshez nem nyúl.
+
+A képernyőt `work peek repo-cic-primitive-forms` néven próbálom megnézni, ha kéred, és jelzem, amikor a szál PR-t nyit.
+~~~~~
+
+### 2026-12-30 18:19 - Felhasználó
+
+~~~~~
+nézd már megy milyen CI folyamatok futtnak a CIC oldalon (url-ekkel)
+~~~~~
+
+### 2026-12-30 18:20 - Claude
+
+~~~~~
+A CIC oldalon (az archiválatlan CentralInfraCore repókban) most csak a Forms javítás CI-ja fut. Más repóban nincs futó vagy sorban álló futás (az ellenőrzés 18:19Z-kor készült).
+
+**Sorban áll (4 futás, mind a `fix/edit-scalar-bom` ágon, a `cic-primitive-forms`-ban):**
+
+| Workflow | Indult (UTC) | URL |
+|---|---|---|
+| `p1` | 18:07:43 | https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/52809536504 |
+| `p1-proof` | 18:07:43 | https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/52809536668 |
+| `p1` | 18:02:53 | https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/52808679285 |
+| `p1-proof` | 18:02:53 | https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/52808679280 |
+
+- **PR:** a Forms szál már nyitott egy nem draft PR-t: **#187** "fix(edit): refuse U+FEFF, U+FFFE and U+FFFF in a new value", head `347ec1ae`: https://github.com/CentralInfraCore/cic-primitive-forms/pull/187
+- **Már lefutott és zöld ugyanezen a commiton:** `docgate`, `l2-engine`, `proof-plan`, `corpus`.
+- **A két régebbi futás (18:02:53)** a PR előző pushának a futásai, a 18:07:43-asok a legutóbbiéi. Egy `p1`/`p1-proof` pár "queued" állapotban áll, de egyik sem "in progress". A `p1` a nagy kapu, ennek a futásideje ~12 perc volt eddig, és a sorban állás a runnerre várást jelenti, nem hibát.
+
+Ami nem ellenőrzött: hogy a javítás tartalma helyes-e. A PR-t még nem néztem át, és a CI zöld állapotát sem vártam meg. A merge a tied marad.
+
+Átnézzem a #187-et (a javítás tartalmát a mért seedhez és a szerződéshez, a regressziós tesztek meglétét Rustban és Go-ban), amíg a CI fut?
+~~~~~
+
+### 2026-12-30 18:38 - Felhasználó
+
+~~~~~
+megint piros lett
+~~~~~
+
+### 2026-12-30 18:38 - Claude
+
+~~~~~
+Négy ellenőrzés piros a #187 head-jén (`347ec1ae`). Megnézem a naplókat.
+~~~~~
+
+### 2026-12-30 18:38 - Claude
+
+~~~~~
+Megvan a gofmt-hiba oka, most a parity két új eltérését nézem meg, hogy mi változott.
+~~~~~
+
+### 2026-12-30 18:39 - Claude
+
+~~~~~
+A #187 négy piros ellenőrzése két külön okra megy vissza, és egyik sem a javítás lényegét (a BOM-szabályt) érinti.
+
+**1. `go` és `proof / go`: gofmt-hiba, triviális.** A `test -z "$(gofmt -l .)"` lépés bukik, mert a `go/editscalar_test.go` importjai nincsenek rendezve (`"fmt"` az `"errors"` előtt áll). A gofmt-diff helyben reprodukálva egyetlen sor. A javítás egy import-sorrend.
+
+**2. `parity` és `proof / parity`: valódi kapu, de a példák alapján valószínűleg a seed-folyam eltolódása.**
+- **Eredmény a naplóból:** `allowed (known, open): 290; changed: 0; new: 2; allowed but no longer divergent: 8`. A 2 új eltérő bemenet: `name: "alph\ra"` és `name: 'a\nlpha'`, a Rust és a Go más választ ad rájuk (a Go összefűzi, a Rust `YAML_SYNTAX`-szal elutasítja).
+- **Ami a PR-ban változott:** 5 új szerkesztési vektor a `corpus/edit/vectors.yaml`-ban (44 → 49 eset). A parity egy fix seedű futás, a bemenetei a korpuszból származnak, ezért az új vektorok eltolhatták a generált mutáns-folyamot.
+- **Amit támaszt:** a két új bemenet pontosan a `parity-known.txt` kommentjeiben leírt, már ismert eltérésosztály (az `297.` és `307.` sor: idézőjeles skalár sortöréssel, a yaml.v3 összefűzi, a saphyr elutasítja). A 8 "már nem eltérő" tétel is megfelel egy eltolódásnak.
+- **Ami nem igazolt:** hogy valóban csak eltolódásról van szó, és nem valódi regresszióról. Ehhez a kapu saját eszközével (`tools/parity/compare.py`) kellene a két toolchainnel újrafuttatni, ezt nem tettem meg.
+
+**Mit javasolnék:** az (1)-et egy commitban javítani. A (2)-nél az allowlistet (`testdata/p1/parity-known.txt`) **csak újragenerálással és indoklással** frissíteni (`compare.py --emit-allow`), a két új és a nyolc elmaradt tételt név szerint megvizsgálva. A kapu küszöbét vagy a parity-ellenőrzést nem lazítanám. Ez a Forms szál dolga, ahogy a PR is az övé, a merge pedig a tiéd.
+
+Elküldjem ezt a Forms szál sorába (az import-hibát és a parity-vizsgálat irányát), hogy felvegye?
+~~~~~
+
+### 2026-12-30 18:40 - Felhasználó
+
+~~~~~
+igen küldd el a Forms szálnak
+~~~~~
+
+### 2026-12-30 18:40 - Claude
+
+~~~~~
+Az üzenet bekerült a Forms szál sorába. A szál most `idle`, az eseményt a következő hook-ponton kapja meg.
+
+Az üzenet tartalma:
+- **gofmt:** az importsorrend javítása a `go/editscalar_test.go`-ban, egy sor.
+- **parity:** a 2 új és a 8 elmaradt eltérés megnézése név szerint, a kapu saját eszközével (`tools/parity/compare.py`, mindkét toolchainnel).
+  - Ha mind az ismert osztály eltolódása, az allowlist újragenerálása indoklással.
+  - Ha bármelyik új eltérés nem az ismert osztály, az valódi Rust/Go regresszió. Akkor megáll és jelez.
+- **Tiltás:** a küszöb, a parity-ellenőrzés és a `p1-proof.yml` nem lazítható vagy módosítható. A merge a tiéd.
+
+A parity-okot hipotézisként adtam át, nem tényként, mert ezt nem igazoltam.
+
+Figyeljem a #187 CI-ját, és szóljak, ha az új push zöld, vagy ha a parity valódi regressziót mutat?
+~~~~~
+
+### 2026-12-30 18:41 - Felhasználó
+
+~~~~~
+mint mondanál a form szálnak
+~~~~~
+
+### 2026-12-30 18:41 - Claude
+
+~~~~~
+Megnéztem a Forms szál képernyőjét, és a szál már túl van azon, amit nekem küldenem kellett volna. Én azt mondanám neki, hogy **az ő elemzése erősebb az enyémnél**, és a tulajdonos döntése (az ismert listára felvétel és issue) rendben van.
+
+**Ahol a szál előrébb jár nálam:**
+- **Mért ok:** a két új eltérés `ip:` alatti flow mapping, és a `main` parserei ugyanezekre a bemenetekre **bájtra azonos** kimenetet adnak. Tehát a hiba régi, a PR nem hozta be, csak a seed-folyam átsorsolása hozta felszínre.
+- **Az én hipotézisem** (a `name: "alph\ra"` és `name: 'a\nlpha'` bemenetek) a korábbi push naplójából származott. Ha a szál mérése mást mutat, az az érvényes.
+
+**Amit hozzátennék, három feltétel:**
+1. **Az issue előbb, a lista utána.** A `parity-known.txt` bejegyzés hivatkozzon az issue-ra, hogy a bővített engedélylista ne maradjon indoklás nélkül.
+2. **Az allowlist a kapu saját eszközével készüljön** (`compare.py --emit-allow`), ne kézzel. A **8 "már nem eltérő"** tételt is ki kell venni, különben a "allowed but no longer divergent" miatt a kapu a másik irányból bukhat.
+3. **A commit és a PR rögzítse**, hogy ez az engedélylista **bővítése** (a kapu lazítása irányába mutat), és hogy az indok a főágon mért azonos kimenet.
+
+**Amit nem mondanék:** a második utat (a parserek javítása és a #187 várakoztatása) nem erőltetném. A BOM-javítás független a parser-hibától, a parser-hibát külön issue és PR kezelje.
+
+Az én korábbi, sorban álló üzenetemben az import-hiba (gofmt) is szerepelt. Ha a szál még nem javította, az továbbra is érvényes és egysoros.
+
+Küldjek a szálnak egy rövid javítást, ami visszavonja az én hipotézisemet, és rögzíti ezt a három feltételt?
+~~~~~
+
+### 2026-12-30 19:22 - Felhasználó
+
+~~~~~
+mi fut jelenleg?
+~~~~~
+
+### 2026-12-30 19:23 - Claude
+
+~~~~~
+A GitHubon 12 futás áll sorban, mind a `cic-primitive-forms`-ban, és egy sincs "in progress" állapotban. A többi CentralInfraCore repóban nincs futó vagy sorban álló futás (az ellenőrzés 19:23Z-kor készült).
+
+**1. #187: `fix/edit-scalar-bom` (4 sor, ebből 2 régi):**
+- `p1` (19:44:31): https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/52816012469
+- `p1-proof` (19:44:31): https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/52816012521
+- `p1-proof`, régebbi push (18:07:43): https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/52809536668
+- `p1-proof`, még régebbi (18:02:53): https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/52808679280
+
+**2. Új ág: `fix/parity-folded-quoted-188` (8 sor):** ezt a Forms szál az issue után nyitotta a parity-eltérés miatt.
+- `p1` (19:00:50): https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/52818799490
+- `p1-proof` (19:00:50): https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/52818799488
+- `p1` (19:15:37): https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/52821388103
+- `p1-proof` (19:15:38): https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/52821388572
+- `docgate`: https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/52821387764
+- `corpus`: https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/52821387809
+- `proof-plan`: https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/52821387989
+- `l2-engine`: https://github.com/CentralInfraCore/cic-primitive-forms/actions/runs/52821393368
+
+A sor tele van a `p1`/`p1-proof` nagy kapuival, és ezek a runner-ekre várnak. A régebbi (18:02 és 18:07) `p1-proof` futások valószínűleg elavultak, mert azóta új push követte őket.
+
+**A gépeden:**
+- **Munkaszálak:** a `repo-cic-primitive-forms` fut (`idle`), a `repo-CIC-Work` (ez a szál) `busy`.
+- **Vault:** az M1 Vault konténer (`cic-m1-vault`, 18210-es port) 21 órája fut, a lezárás a te lépésed. Két régi dev-Vault folyamat is él (kb. 2,5 napja, pid 16219 és 16613), ezeket nem én indítottam ebben a szakaszban, ezért nem nyúltam hozzájuk.
+- **Az én háttérfolyamataim:** nincs futó.
+
+Ami nem ellenőrzött: a `fix/parity-folded-quoted-188` ág tartalma és a hozzá tartozó PR. Még nem néztem meg.
+~~~~~
+
+### 2026-12-30 23:27 - Felhasználó
+
+~~~~~
+ok nézd meg hol tartunk
+~~~~~
+
+### 2026-12-30 23:28 - Claude
+
+~~~~~
+Mindkét javítás bekerült a Forms `main`-be. A nightly még nem futott le azóta, ezért azt, hogy zöld-e, még nem tudjuk.
+
+**Forms (`cic-primitive-forms`):**
+- **#187** (BOM, U+FFFE, U+FFFF visszautasítása) mergelve (`ac24ee9`).
+- **#188** lezárva. A parser-paritás javítása a **#189** PR-ban ment be, ez mergelve (`4dff9aa`). A merge előtt a HEAD (`570d2ca`) teljesen zöld volt: 146 sikeres, 10 kihagyott, bukás nincs.
+- A `main` utolsó futásai (22:58Z) mind zöldek.
+- Most nincs sem futó, sem sorban álló run. A tegnap esti sor kiürült.
+- Az utolsó nightly (`schedule`) még az a hibás, 12-30 07:29Z-s futás. A következő éjszakai futás mutatja meg, hogy a `main` rendben van-e.
+- A **#185** incidens-PR még nyitva van (draft). A Forms szál megkérdezte, lezárhatja-e. A kérdés nálad vár.
+
+**Nálam (nem változott):**
+- A Forms szálnak szánt parity-követő üzenetem tárgytalan, mert a szál saját elemzése megoldotta.
+- A YouTube-feltöltés kérdése nyitott, a videó nincs feltöltve.
+- A theads-napló helyben van (`3eb2b8b`, nincs pusholva), és az utolsó fordulókat nem tartalmazza.
+- Memória: a #187/#189 mergelés és a paritás-döntés még nincs bejegyezve.
+- A 45–60 mp-es LinkedIn-vágás és a rövid angol CIR-01 megjegyzés a BOM-ról nincs elkészítve.
+- A v0 nyitott tételei a tulajdonosnál vannak: a `real-5` evidence titkosított tárba helyezése, a Vault/tár lezárása, a `swapon`. A régi dev-Vault folyamatok és az M1 Vault konténer is futnak még.
+
+A Forms szálnak mondjam meg, hogy zárja le a #185-öt? Közben frissíteném a memóriát (#187/#189 mergelve, paritás-döntés) és a naplót is, a naplót csak helyben.
+~~~~~
+
+### 2026-12-31 06:17 - Felhasználó
+
+~~~~~
+na nézd meg
+~~~~~
+
+### 2026-12-31 06:17 - Claude
+
+~~~~~
+Az éjszakai FULL futás még nem indult el, ezért a nightly státusza továbbra is ismeretlen. Most 06:17Z van. A főágon az utolsó futások a #189 mergelésekor (22:58Z) voltak, és mind zöldek. A 12-30-i nightly 07:29Z-kor indult, így a mai valószínűleg 07:30Z körül jön.
+
+A #185 incidens-PR nyitva van, és draft. A Forms szál nem csinált azóta semmit, a lezárásról szóló kérdésem rád vár.
+
+Fél óra múlva újra megnézem a nightly eredményét, ha szólsz. Addig a #185-öt sem zárom le, és a Forms szálnak sem küldök semmit.
+~~~~~
+
+### 2026-12-31 06:17 - Felhasználó
+
+~~~~~
+na ne még az éjszakai nem indult el mikor kellett volna kezdeni?
+~~~~~
+
+### 2026-12-31 06:17 - Claude
+
+~~~~~
+A nightly szerint 01:00 UTC-kor kellett volna indulnia (`nightly.yml`: `cron: "0 1 * * *"`). A GitHub viszont a cron-időzítést késleltetve futtatja. A múlt heti futások valódi indulása:
+
+| Nap | Valódi indulás (UTC) |
+|---|---|
+| 12-26 | 06:52 |
+| 12-27 | 06:44 |
+| 12-28 | 07:36 |
+| 12-29 | 07:48 |
+| 12-30 | 07:29 (ez bukott el) |
+
+Most 06:17Z körül van. A mai futás tehát még a megszokott késésen belül van, és 06:45–07:50Z között várható. A tegnapi hibás futás is ekkor indult.
+
+Van egy második ütemezés is, az `evidence.yml`. Ez 03:17Z-kor és 07:47Z-kor indul, de a lista szerint folyamatosan `skipped` lesz. Ez nem a nightly.
+
+Ha 08:00Z-ig nem jelenik meg a nightly, akkor az már rendellenes, és azt jelzem. Addig nem nyúlok semmihez. Szóljak 08:00Z körül, vagy te nézed meg?
+~~~~~
+
+### 2026-12-31 06:18 - Felhasználó
+
+~~~~~
+üzemezést tedd előbbre 4 órával
+~~~~~
+
+### 2026-12-31 06:19 - Claude
+
+~~~~~
+A kérést elküldtem a Forms szálnak. Az esemény sorban áll, a szál `idle`, és a következő ponton kapja meg.
+
+- **Változtatás:** a `nightly.yml` cronja `0 1 * * *`-ról `0 21 * * *`-ra változik (21:00 UTC, téli időben 22:00 Budapest).
+- **Mellette:** a fejléc-kommentet és a `docs/DELTA-DIFF-GATE.md` 4. szakaszát is igazítja, ha az időt említi.
+- **Nem érinti:** az `evidence.yml` cronjait, a `p1.yml`-t és a `p1-proof.yml`-t, a küszöbértékeket.
+- **Folyamat:** új ágon PR-t nyit, és ellenőrzi, hogy a diff csak a cron és a kommentek. A merge a tiéd.
+
+Ezt a repót én nem írom, a változtatás a Forms szál dolga.
+
+A mai nightly addig a régi időzítéssel fut. Az új időzítés a merge után a következő UTC 21:00-tól él, és a GitHub-késéssel együtt kb. 02–03Z körül várható az eredmény.
+~~~~~
+
+### 2026-12-31 07:19 - Felhasználó
+
+~~~~~
+na hol tart?
+~~~~~
+
+### 2026-12-31 07:19 - Claude
+
+~~~~~
+A Forms szál még nem vette fel a kérésedet. Az esemény sorban áll (`pending 1`, a szál `idle`), és egyetlen ágat vagy PR-t sem nyitott. Kb. 7:20Z van.
+
+A mai nightly sem indult el még. A főágon az utolsó futás a tegnap esti (22:58Z) push.
+
+Közben kiderült, hogy a kérésed már létezik: a **#184** draft PR (2026-12-22 óta) ugyanezt csinálja. Ott a cron `7 22 * * *` (22:07 UTC, 23:07 CET), tehát három órával korábbra kerül, nem négyre. Az indok is ott van: a 01:00-s futások decemberben 05:47–07:10 UTC között indultak, és a teljes óra a leglassabb. A #184 emellett egy új `security` jobot is hoz. A kipróbált futása szerint a `govulncheck` tiszta, a `cargo-deny` viszont 3 advisoryt talált a `serde_json 1.0.154`-ben, ami csak dev-függőség. Az első éjszaka ezért issue-t nyitna, amíg a `Cargo.lock` frissítése meg nem történik.
+
+A Forms szálnak szánt kérésem szükségtelen, ha a #184 megfelel. Ha mégis pontosan 4 órát (21:00 UTC) akarsz, külön PR kell, és az ütközne a #184-gyel, mert ugyanazt a sort írják.
+
+Melyik legyen:
+- **A:** a #184-et visszük tovább (22:07 UTC, security job) és a saját kérésemet visszavonom a Forms szálnál.
+- **B:** a külön, 4 órás (21:00 UTC) PR marad, és a #184 ütközését a szál kezeli.
+~~~~~
+
+### 2026-12-31 07:27 - Felhasználó
+
+~~~~~
+nézzük meg milyen PR-ok vannak a rendszerben?
+~~~~~
+
+### 2026-12-31 07:28 - Claude
+
+~~~~~
+Kilenc repóban van nyitott PR, összesen 64. Ebből 36 a `cic-scratch-212-public` kísérleti repóban van. Az alábbi lista a nem archivált repókra vonatkozik, ma 07:2xZ-kor mértem.
+
+**Friss, ready (2026-12-28 óta):**
+- **Forms #186** (`aion/edit-scalar-bom`, 12-30). Ugyanaz a BOM-javítás, mint a már mergelt #187. Valószínűleg elavult, ezt nem ellenőriztem.
+- **CIC_Relay #350** (`aion/oracle-v0-acceptance`, 12-30): a teljes `cmd/relay` suite rögzített Oracle v0 bemenetekkel.
+- **cic-primitives #78** (12-29): a primitives v0.2.2 kiadás. A Baseline 09 ezt a verziót rögzíti, a PR viszont még nyitott.
+- **CIC_Relay #347, #346**: Renovate függőségfrissítések.
+
+**Régebbi, ready:**
+- CIC_Relay #226 (Merkle DAG, 11-24)
+- CIC_Relay #218 (rs.meta.gen, 11-17)
+- cic-factory #121 (M3 demo egyoldalas, 12-17)
+- cic-factory #38 (VCN fixture v2, 10-21)
+
+**Draft:**
+- **Forms:**
+  - #185: nightly-incidens
+  - #184: security job és korábbi nightly
+  - #183: nightly lapozási javítás
+  - #179: U+FFFE/U+FFFF finding
+  - #178: ADR-0007
+- **CIC_Relay:** #337, #326, #314, #300
+- **cic-factory:** #100, #99
+- **cic-schema-registry:** #169, #167
+- **cic-factory-core:** #105
+- **cic-module-oracle-cloud:** #56, #54
+- **CIC_Schemas:** #5, #1
+- **base-repo:** #53
+- **cic-demonstrations:** #1 (a #14 Baseline 09 már mergelve)
+- **.github:** #5
+
+**`cic-scratch-212-public`:** 36 ready PR a workflow-integritás kísérletekből (2026-11-19 és 11-20). Ezek tesztfixture-ök, nem fejlesztési PR-ok.
+
+Nem néztem meg, hogy a Relay és a factory PR-jai mennyire naprakészek, és azt sem, hogy melyik CI-ja zöld.
+
+A Forms #184 és a nightly időzítés kérdése továbbra is nyitott (A: #184, 22:07 UTC, vagy B: külön 21:00 UTC PR).
+
+Melyik PR-t nézzem meg részletesen?
+~~~~~
+
+### 2026-12-31 09:32 - Felhasználó
+
+~~~~~
+egyetértek a felméréssel amit lehet ez alapján zárj le:
+
+<pasted_content id="e2f6">
+Átnéztem a GitHub aktuális állapotát. Én most nem új fejlesztési kört indítanék, hanem egy év végi PR-rendezést.
+
+A keresésem némileg eltérő számokat adott:
+Fejlesztési PR-ok30
+9 ready · 21 draft
+
+
+Kísérleti PR-ok37
+Scratch repository
+
+
+
+Összesen 67 nyitott PR-t találtam 12 nem archivált repóban.
+1. Ezekkel foglalkoznék először
+PR    Javaslat    Indok
+Relay #350    CI engedélyezése    A v0 tesztelési hiányát zárja
+Forms #183    Prioritás    Felesleges nightly futásokat szüntet meg
+Forms #184    Frissítés    Napi security ellenőrzés
+Relay #347    Prioritás    Biztonsági függőségfrissítés
+Relay #346    Rutin    Típusdefiníció-frissítés
+Relay #350 – szerintem kifejezetten értékes külső hozzájárulás
+Aion pontosan azt a hiányosságot kezeli, amelyet a v0 fejlesztése közben megtaláltunk:
+- A régi Oracle-modult továbbra is használja a meglévő WP4 ellenőrzésben.
+- Külön futtatja a teljes Relay-tesztkészletet a pinelt f04 WASM-mal.
+- Ellenőrzi a tesztleltár és a ténylegesen lefutott tesztek egyezését.
+- Öt konkrét életciklus-tesztet kötelezővé tesz.
+- Az indokolatlan SKIP eredményeket elutasítja.
+A diffet is átnéztem, a modul- és WASM-pinek egyeznek a publikált f04 baseline-nal.
+
+Mind a 11 workflow action_required állapotú. Nem futási hibáról van szó; a WP4 job még el sem indult.
+
+Engedélyezném a CI-t. Egyetlen kisebb kiegészítést javasolnék: a nyers tesztesemények és a tesztleltár megőrzését az evidencia-artifactban, a jelenlegi összesítés mellett.
+2. Ezeket már lezárnám
+PR    Javaslat
+Forms #186    Lezárás, hivatkozással a #187-re, a hozzájárulás megköszönésével
+Forms #185    Incidens lezárása az evidenciák megőrzésével
+Oracle #54    Lezárásra jelölt; a #56 deklaráltan felváltotta
+A Forms #186 esetében a redundanciát a jelenlegi main forráskódján is ellenőriztem.
+
+És van egy jó hírem:
+A mai Forms nightly sikeres
+2026. december 31. · main 4dff9aa
+
+Nightly run #52924302098
+
+A #189-ben a tegnap jelzett teljesítményproblémát is javították. A PR-ban dokumentált 4000 skaláros CRLF mérés:
+Feldolgozási időElőtte
+
+270 ms
+
+Utána
+
+15 ms
+
+18× gyorsabb
+Memóriaallokáció: 178 MB → 4,9 MB. A PR saját benchmarkadatai.
+A #187 és #189 már mergelve van.
+3. A primitives #78-at nem merge-elném közvetlenül
+A GitHub alapján a release-ág:
+- 9 committal előrébb van a közös őshöz képest;
+- 160 committal elmarad a devel ágtól;
+- 39 fájlt érint;
+- jelenleg nem merge-elhető.
+A v0.2.2 release és a tag ettől még létezik, és a Baseline 09 használja.
+
+Nem érdemes egy működő, aláírt kiadás miatt 160 commitnyi divergenciát most feloldani. A release publikálását elválasztanám a fejlesztési ág integrációjától.
+4. Amit későbbre hagynék
+- Relay #226 és #218: Merkle DAG és Rust companion-generátor. Stratégiailag fontosak, de nem v0-feltételek.
+- Relay #326: CI-pipeline konszolidáció.
+- Relay #337, #314, Factory-core #105, Schemas #5: mérési és forrásintegritási javítások. Ezeket külön prioritásként kezelném, nem dobnám el.
+- A 37 scratch PR: változatlanul hagynám, hiszen kísérleti evidenciák.
+- A régi dokumentációs draftokat az új Baseline 09 alapján felülvizsgálnám, nem merge-elném automatikusan.
+A konkrét sorrendem: #350 CI → #183 → #184 → #347 → #346 → redundáns PR-ok lezárása.
+
+A nightly időzítésnél az A változatot választanám: a meglévő #184 szerinti 22:07 UTC-t, a #183 után. Nem nyitnék ezért újabb PR-t.
+
+A felmérés olvasásos volt; a régi draftokat nem vizsgáltam végig fájlszinten, és saját tesztet nem futtattam. GitHubon semmit nem módosítottam.
+</pasted_content id="e2f6">
+~~~~~
+
+### 2026-12-31 09:33 - Claude
+
+~~~~~
+Három PR-t zártam le, mindegyiken English indoklással, az ágak megmaradtak:
+
+- **Forms #186:** redundáns. A `main` már tartalmazza ugyanezt a visszautasítást a `go/editscalar.go`-ban és a `rust/src/editscalar.rs`-ben, ezt ellenőriztem. A kommentben megköszöntem a hozzájárulást, és hivatkoztam a #187-re és #189-re.
+- **Forms #185:** a mai nightly zöld (run 52924302098, `main` 4dff9aa, 07:33Z). A komment őrzi a hibás futás (52703347926) azonosítóját. Az incidens-ág megmaradt.
+- **Oracle #54:** a #56 deklaráltan felváltja (ez szerepel a #56 leírásában), a komment erre hivatkozik.
+
+A Forms szálnak visszavontam a 21:00 UTC-s cron-kérésemet. Az A változatot választottam a beillesztett felmérés alapján, tehát a #184 marad (22:07 UTC). A szál még nem vette fel az üzenetet, és egyetlen új PR sem keletkezett.
+
+**Nem zártam le, mert nem zárás:**
+- **Relay #350:** a CI engedélyezése GitHub-felületen jóváhagyás (`action_required`). A diffet nem néztem át, a felmérés állítását (pin-egyezés, 11 workflow) nem ellenőriztem.
+- **Merge-ek:** a #183 és #184 merge-e a tiéd, és a #184 első éjszakája a `serde_json` advisory miatt issue-t nyit.
+- **primitives #78:** nem mergelem, a nyitott PR marad.
+
+A Relay #350 diffjét nézzem át, mielőtt te engedélyezed a CI-t?
+~~~~~
+
+### 2026-12-31 10:08 - Felhasználó
+
+~~~~~
+
+
+<pasted_content id="e2f6">
+Vizsgáld át a Relay #350 aktuális HEAD-jét.
+- Ellenőrizd a modul-, WASM- és evaluator-pineket.
+- Ellenőrizd a workflow jogosultságait, a credential-kezelést és a külső kód futtatásának határait.
+- Ellenőrizd, hogy a teljes cmd/relay tesztkészlet valóban lefut, és az indokolatlan SKIP megbuktatja a kaput.
+- Vizsgáld meg a nyers tesztesemények és a tesztleltár artifactként történő megőrzését.
+- A meglévő WP4 elfogadási feltételek és küszöbök maradjanak változatlanok.
+Adj HEAD-hez kötött GO/NO-GO javaslatot a CI engedélyezésére. Csak igazolt hibát javíts, új fejlesztési irányt ne nyiss.
+</pasted_content id="e2f6">
+~~~~~
+
+### 2026-12-31 10:09 - Claude
+
+~~~~~
+Közben a Relay #350 HEAD-jét (`822c964`) ellenőrzöm. A pinek stimmelnek, most a kapu logikáját és az artifact-megőrzést nézem.
+~~~~~
+
+### 2026-12-31 10:10 - Claude
+
+~~~~~
+**Relay #350, HEAD `822c9649bcc6175aba2c2a5b851a0810d4041497`: GO a CI engedélyezésére, egy észrevétellel.** A diffet teljes egészében elolvastam (240 sor, 4 fájl), a PR-t csak olvastam, a kódját nem futtattam. Egyedül a `tests/test_oracle_v0.py` (3 teszt, OK) futott le, amit előtte végigolvastam.
+
+**1. Pinek: rendben.**
+- A modul `5644888d…` megegyezik az `f04.env`-vel, és létezik.
+- A demo commit `afade8ea…` létezik. A WASM blobjának SHA-256-ja a commitban `3b8bd8f9…`, ez egyezik az `f04.env` `WASM_SHA256` értékével és a script `V0_SHA` konstansával.
+- Az evaluator pinje (`91c412d…`, `sha256:16089aba…`) változatlan. A script a v0 futás előtt ellenőrzi a binárist, és eltérésnél leáll. A v0 futás ugyanezt a binárist használja.
+- A workflow ellenőrzi mindkét új checkout HEAD-jét.
+- Apróság: a WASM SHA a scriptben fix konstans, nem az `f04.env`-ből jön. Pin-váltáskor két helyen kell változtatni.
+
+**2. Jogosultságok és külső kód: rendben.**
+- A trigger `pull_request` (nem `_target`), a jogosultság `contents: read`. Secret, Vault és felhő nincs, mindkét új checkout `persist-credentials: false`, az actionök SHA-ra vannak pinelve.
+- A PR által módosított script és a PR tesztkódja fut a runneren. Ezt a fenti diff-átnézés fedi: nincs hálózati letöltés, nincs secret-hivatkozás. A repo csak olvashatóan van mountolva.
+
+**3. A kapu valóban kapu: rendben.**
+- A mind az 5 kötelező teszt létezik, és mindegyik `t.Skip`-pel kezdi, ha hiányzik a `CIC_ORACLE_MODULE`, a `CIC_ORACLE_WASM` vagy a `CIC_ENGINE_BIN`. A verifier ezt nem engedi, mert csak a nevesített OPTIONAL tesztek skipelhetnek.
+- A 11 OPTIONAL név létezik a `cmd/relay`-ben. A 738 top-level teszt megegyezik a PR leírásával.
+- Elutasítja a hiányzó, a duplikált és a bukott eredményt, a csonka folyamot, és a skipet bármilyen mélységben.
+- A WP4 lépések és a küszöbök változatlanok. Az a lépés, amelyet átneveztek, nem státusz-check.
+
+**4. Megőrzés: itt van az eltérés.** Az artifact csak az `oracle-v0.txt`-t kapja meg (pinek és egy összegző sor). A nyers `events.jsonl` és a tesztleltár (`results/tests`) nem kerül bele, és ezért a SHA256SUMS sem fedi. A felmérés is ezt kérte. Ez nem tesz hibássá semmit, de a kritériumod szerint hiányos.
+
+A javítás két sor lenne a `WP4_OUT` másolásánál (az `events.jsonl` és a `results/tests` másolása). Csak a fork-ágra tudnám pusholni, ha a maintainer-szerkesztés engedélyezett, vagy kérhetjük a szerzőtől.
+
+**Nem ellenőriztem:**
+- Hogy mind a 738 teszt lefut-e az f04 modullal. A PR sem állítja, ezt a CI mutatja meg.
+- Az OPTIONAL skipek tényleges okát (például hogy a `TestRelayMainHelper` valóban csak gyerekfolyamatban fut).
+- Az időkorlátot: a job 30 perces, a `go test` alapértelmezett csomag-timeoutja 10 perc. Egy lassú teljes suite így hangosan, de hamisan buknál el.
+- A #348-ban jelzett 92 hibát.
+
+Mivel a CI futás az igazi bizonyíték, a jóváhagyás kockázata alacsony: a futás secret nélkül, read-only tokennel megy. Az új push új jóváhagyást kérhet, ezért a jóváhagyás előtt a HEAD-et újra egyeztetni kell.
+
+A CI-t a GitHub felületén kell jóváhagynod („Approve and run workflows"). Ha ezt rám bízod, a `822c9649…` HEAD-re kötve futtatom API-n. Az artifact-hiányról írjak egy angol review-kommentet a PR-ra?
+~~~~~
+
+### 2026-12-31 10:14 - Felhasználó
+
+~~~~~
+javaslattal:
+
+<pasted_content id="e2f6">
+**Igen, menjen az angol review-komment.** Mivel külső hozzájárulás, a javítást Aionra bíznám, nem módosítanám helyette a forkot.
+
+Javasolt komment:
+
+> Thanks for addressing the Oracle v0 acceptance coverage gap. The pinned inputs and test-completeness checks look good. One small evidence-preservation improvement: please include the raw `events.jsonl` and test inventory (`results/tests`) in the WP4 artifact, covered by `SHA256SUMS`, alongside the existing summary. This will allow independent verification of the acceptance results.
+
+A sorrend:
+
+1. Review-komment.
+2. A szerző javítása.
+3. Az új HEAD célzott ellenőrzése.
+4. CI jóváhagyása.
+5. Zöld CI esetén merge.
+
+Nem futtatnék kétszer 11 workflow-t egy kétsoros javítás miatt.
+
+**Egyébként szakmailag örülök ennek a PR-nak:** egy külső közreműködő nemcsak megtalálta a CIC egyik tesztelési hiányosságát, hanem a meglévő evidenciaalapú architektúrához igazodva javítja is. Ez jó irány.
+</pasted_content id="e2f6">
+~~~~~
+
+### 2026-12-31 10:14 - Claude
+
+~~~~~
+Az angol review-komment fent van a Relay #350-en: https://github.com/CentralInfraCore/CIC_Relay/pull/350#issuecomment-8251091891
+
+A HEAD közben nem változott (`822c9649…`). A CI jóváhagyását nem csináltam meg, a forkhoz sem nyúltam. A sorrend a javaslatod szerint megy tovább: a szerző javítása, az új HEAD célzott ellenőrzése, a CI jóváhagyása, zöld CI esetén merge. A merge a tiéd.
+
+Ha szólsz, hogy a szerző pusholt, megnézem az új HEAD-et. Csak a diffet nézem a `822c9649…` és az új HEAD között: a két cp-sort, és hogy a SHA256SUMS lefedi-e az új fájlokat.
+~~~~~
+
+### 2026-12-31 10:15 - Felhasználó
+
+~~~~~
+frissítsd a memóriát és a naplót és mehet a push
+~~~~~
+
