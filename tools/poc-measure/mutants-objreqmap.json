@@ -1,0 +1,115 @@
+{
+ "file": "objreqmap.go",
+ "mutants": [
+  {
+   "id": "sort-descending",
+   "old": "return items[i].key < items[j].key",
+   "new": "return items[i].key > items[j].key"
+  },
+  {
+   "id": "repeated-field-not-refused",
+   "old": "if seen[key] {",
+   "new": "if false {"
+  },
+  {
+   "id": "control-chars-raw",
+   "old": "case r < 0x20:",
+   "new": "case r < 0x01:"
+  },
+  {
+   "id": "backslash-not-escaped",
+   "old": "case r == '\\\\':",
+   "new": "case r == '\\\\' && false:"
+  },
+  {
+   "id": "list-without-key-allowed",
+   "old": "if len(s.keys) == 0 {",
+   "new": "if false {"
+  },
+  {
+   "id": "key-type-unchecked",
+   "old": "if f.ScalarType != \"string\" && f.ScalarType != \"integer\" {",
+   "new": "if false {"
+  },
+  {
+   "id": "element-field-unchecked",
+   "old": "if !contains(s.fields, name) {",
+   "new": "if false {"
+  },
+  {
+   "id": "leaf-for-unwritten-element-field",
+   "old": "if _, written := rec[n]; written {",
+   "new": "if true {"
+  },
+  {
+   "id": "scalar-intent-without-value",
+   "old": "if it.hasValue {\n\t\t\t\tout.Intent[it.key] = it.value",
+   "new": "if true {\n\t\t\t\tout.Intent[it.key] = it.value"
+  },
+  {
+   "id": "list-value-type-unchecked",
+   "old": "if !ok {\n\t\t\t\treturn nil, fail(CodeInput, \"%s: the value of a list is not a list\", it.key)",
+   "new": "if !ok && false {\n\t\t\t\treturn nil, fail(CodeInput, \"%s: the value of a list is not a list\", it.key)"
+  },
+  {
+   "id": "integer-key-quoted",
+   "old": "parts = append(parts, k+\"=\"+string(n))",
+   "new": "parts = append(parts, k+\"=\"+JSONString(string(n)))"
+  },
+  {
+   "id": "element-keys-in-elements",
+   "old": "if s.keyTypes[n] == \"\" {",
+   "new": "if s.keyTypes[n] != \"\" {"
+  },
+  {
+   "id": "integer-case-renamed",
+   "old": "case \"integer\":",
+   "new": "case \"integerx\":"
+  },
+  {
+   "id": "trailing-data-allowed",
+   "old": "if _, err := dec.Token(); err != io.EOF {",
+   "new": "if _, err := dec.Token(); err != io.EOF && len(raw) < 0 {"
+  },
+  {
+   "id": "object-keys-unquoted",
+   "old": "b.WriteString(JSONString(k))",
+   "new": "b.WriteString(k)"
+  },
+  {
+   "id": "object-keys-unsorted",
+   "old": "sort.Strings(names)",
+   "new": "_ = names"
+  },
+  {
+   "id": "no-fields-member-allowed",
+   "old": "if top == nil || fields == nil {",
+   "new": "if false {"
+  },
+  {
+   "id": "empty-key-allowed",
+   "old": "if m == nil || key == \"\" {",
+   "new": "if m == nil {"
+  },
+  {
+   "id": "unknown-field-allowed",
+   "old": "if _, ok := shapes[key]; !ok {",
+   "new": "if false {"
+  },
+  {
+   "id": "element-plan-paths-dropped",
+   "old": "out.PlanPaths = append(out.PlanPaths, base+\".\"+n)",
+   "new": "_ = base"
+  },
+  {
+   "id": "string-key-type-unchecked",
+   "old": "if !isStr {",
+   "new": "if !isStr && false {"
+  },
+  {
+   "id": "empty-schema-allowed",
+   "old": "if len(nodes) == 0 {",
+   "new": "if false {"
+  }
+ ]
+}

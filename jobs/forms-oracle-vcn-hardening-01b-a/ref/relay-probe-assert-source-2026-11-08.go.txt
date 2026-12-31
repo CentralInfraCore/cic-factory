@@ -1,0 +1,101 @@
+package schemacompile
+
+import (
+	"context"
+	"crypto/ecdsa"
+	"crypto/elliptic"
+	"crypto/rand"
+	"crypto/sha256"
+	"crypto/x509"
+	"crypto/x509/pkix"
+	"encoding/hex"
+	"encoding/pem"
+	"errors"
+	"fmt"
+	"math/big"
+	"testing"
+	"time"
+
+	"centralrelay/pkg/canonicaljson"
+)
+
+func mkCA(t *testing.T) (*x509.Certificate, *ecdsa.PrivateKey) {
+	k, _ := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	tpl := &x509.Certificate{SerialNumber: big.NewInt(1), Subject: pkix.Name{CommonName: "Probe CA"},
+		NotBefore: time.Now().Add(-time.Hour), NotAfter: time.Now().Add(time.Hour), IsCA: true, BasicConstraintsValid: true,
+		KeyUsage: x509.KeyUsageCertSign}
+	der, _ := x509.CreateCertificate(rand.Reader, tpl, tpl, &k.PublicKey, k)
+	c, _ := x509.ParseCertificate(der)
+	return c, k
+}
+
+func TestProbeAssert(t *testing.T) {
+	reject := func(*x509.Certificate) error { return errors.New("REJECT-ALL verifier") }
+
+	// A: no source_assertion, verifier that rejects everything.
+	out, err := NewAssertSourceFunc(reject)(context.Background(), map[string]interface{}{"schema": "x", "version": "1"})
+	fmt.Printf("PROBE A no-assertion + reject-all verifier: err=%v asserted=%v\n", err, out.(map[string]interface{})["asserted"])
+
+	// B: chain-valid cert whose private key is discarded; sign is garbage; checksum correct.
+	ca, caKey := mkCA(t)
+	lk, _ := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	ltpl := &x509.Certificate{SerialNumber: big.NewInt(2), Subject: pkix.Name{CommonName: "leaf-key-discarded"},
+		NotBefore: time.Now().Add(-time.Minute), NotAfter: time.Now().Add(30 * time.Minute),
+		KeyUsage: x509.KeyUsageDigitalSignature, ExtKeyUsage: []x509.ExtKeyUsage{x509.ExtKeyUsageCodeSigning}}
+	lder, _ := x509.CreateCertificate(rand.Reader, ltpl, ca, &lk.PublicKey, caKey)
+	lk = nil // the leaf private key is gone: no valid signature can be produced
+	leafPEM := string(pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: lder}))
+	pool := x509.NewCertPool()
+	pool.AddCert(ca)
+	realVerify := func(c *x509.Certificate) error {
+		_, e := c.Verify(x509.VerifyOptions{Roots: pool, KeyUsages: []x509.ExtKeyUsage{x509.ExtKeyUsageCodeSigning}})
+		return e
+	}
+	spec := map[string]interface{}{"a": 1}
+	sj, _ := canonicaljson.ToJSON(spec)
+	sum := sha256.Sum256(sj)
+	mk := func(sign string) string {
+		y := "metadata:\n  name: s\n  version: v1\n  checksum: " + hex.EncodeToString(sum[:]) + "\n  sign: \"" + sign + "\"\n  createdBy:\n    certificate: |\n"
+		for _, l := range splitLines(leafPEM) {
+			y += "      " + l + "\n"
+		}
+		return y + "spec:\n  a: 1\n"
+	}
+	for _, sg := range []string{"not-a-signature", ""} {
+		o, e := NewAssertSourceFunc(realVerify)(context.Background(), map[string]interface{}{"schema": "s", "version": "v1", "source_assertion": mk(sg)})
+		as := interface{}(nil)
+		if o != nil {
+			as = o.(map[string]interface{})["asserted"]
+		}
+		fmt.Printf("PROBE B chain-valid cert (key discarded), sign=%q: err=%v asserted=%v\n", sg, e, as)
+	}
+	// C: a cert that does NOT chain to the trust pool is rejected (control).
+	ca2, ca2Key := mkCA(t)
+	lk2, _ := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	l2, _ := x509.CreateCertificate(rand.Reader, ltpl, ca2, &lk2.PublicKey, ca2Key)
+	leaf2 := string(pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: l2}))
+	y := "metadata:\n  name: s\n  version: v1\n  checksum: " + hex.EncodeToString(sum[:]) + "\n  sign: \"x\"\n  createdBy:\n    certificate: |\n"
+	for _, l := range splitLines(leaf2) {
+		y += "      " + l + "\n"
+	}
+	y += "spec:\n  a: 1\n"
+	_, e := NewAssertSourceFunc(realVerify)(context.Background(), map[string]interface{}{"schema": "s", "version": "v1", "source_assertion": y})
+	fmt.Printf("PROBE C control, cert from untrusted CA: err=%v\n", e)
+}
+
+func splitLines(s string) []string {
+	var out []string
+	cur := ""
+	for _, r := range s {
+		if r == '\n' {
+			out = append(out, cur)
+			cur = ""
+		} else {
+			cur += string(r)
+		}
+	}
+	if cur != "" {
+		out = append(out, cur)
+	}
+	return out
+}
